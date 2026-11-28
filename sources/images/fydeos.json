@@ -1,0 +1,14 @@
+[
+ {
+  "id": "fydeos-x86_64",
+  "name": "FydeOS for PC",
+  "version": "23.1",
+  "channel": "stable",
+  "released": "2026-10-28",
+  "arch": "x86_64",
+  "homepage": "https://fydeos.io/",
+  "official_page": "https://fydeos.io/download/pc/",
+  "note": "Served as a ZIP archive; download from the publisher's page.",
+  "kind": "installer"
+ }
+]

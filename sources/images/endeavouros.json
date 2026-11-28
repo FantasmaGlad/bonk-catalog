@@ -1,0 +1,17 @@
+[
+ {
+  "id": "endeavouros-x86_64",
+  "name": "EndeavourOS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://endeavouros.com/",
+  "page": "https://mirror.alpix.eu/endeavouros/iso/",
+  "pattern": "href=\"(?P<url>EndeavourOS_Titan-Nova-(?P<version>[\\d.]+)\\.iso)\"",
+  "url_prefix": "https://mirror.alpix.eu/endeavouros/iso/",
+  "verify_suffix": ".sha512sum",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "live",
+  "media": "usb"
+ }
+]

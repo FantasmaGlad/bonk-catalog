@@ -1,0 +1,44 @@
+[
+ {
+  "id": "kali-rolling-installer-x86_64",
+  "name": "Kali Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.kali.org/",
+  "base": "https://cdimage.kali.org/current/",
+  "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-amd64\\.iso",
+  "edition": "installer",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "kali-rolling-netinst-x86_64",
+  "name": "Kali Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.kali.org/",
+  "base": "https://cdimage.kali.org/current/",
+  "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-netinst-amd64\\.iso",
+  "edition": "netinst",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb"
+ },
+ {
+  "id": "kali-rolling-installer-aarch64",
+  "name": "Kali Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.kali.org/",
+  "base": "https://cdimage.kali.org/current/",
+  "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-arm64\\.iso",
+  "edition": "installer",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

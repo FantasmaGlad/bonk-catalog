@@ -1,0 +1,14 @@
+[
+ {
+  "id": "macrium-reflect-x86_64",
+  "name": "Macrium Reflect X",
+  "version": "10.0.8989",
+  "channel": "stable",
+  "released": "2026-11-02",
+  "arch": "x86_64",
+  "homepage": "https://www.macrium.com/products/home",
+  "official_page": "https://www.macrium.com/products/home",
+  "note": "Paid software; its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

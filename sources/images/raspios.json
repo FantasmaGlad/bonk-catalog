@@ -1,0 +1,30 @@
+[
+ {
+  "id": "raspios-lite-aarch64",
+  "name": "Raspberry Pi OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.raspberrypi.com/software/",
+  "edition": "lite",
+  "latest": "https://downloads.raspberrypi.com/raspios_lite_arm64_latest",
+  "pattern": "(?P<url>https://\\S+/(?P<version>\\d{4}-\\d{2}-\\d{2})-raspios-\\S+\\.img\\.xz)",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
+ },
+ {
+  "id": "raspios-desktop-aarch64",
+  "name": "Raspberry Pi OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.raspberrypi.com/software/",
+  "edition": "desktop",
+  "latest": "https://downloads.raspberrypi.com/raspios_arm64_latest",
+  "pattern": "(?P<url>https://\\S+/(?P<version>\\d{4}-\\d{2}-\\d{2})-raspios-\\S+\\.img\\.xz)",
+  "hash_suffix": ".sha256",
+  "desktop": "pixel",
+  "kind": "preinstalled",
+  "media": "sd"
+ }
+]

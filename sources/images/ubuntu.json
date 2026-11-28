@@ -1,0 +1,418 @@
+[
+ {
+  "id": "ubuntu-26.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/26.04/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.04-server-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/26.04/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-live-server-amd64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/26.10/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-server-x86_64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/26.10/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-live-server-amd64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-desktop-aarch64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.10/release/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-desktop-arm64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-server-aarch64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.10/release/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-live-server-arm64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-server-riscv64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "riscv64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.10/release/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-live-server-riscv64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.10-desktop-riscv64",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "arch": "riscv64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.10/release/",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-desktop-riscv64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-24.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/24.04/",
+  "pattern": "ubuntu-(24\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-24.04-server-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/24.04/",
+  "pattern": "ubuntu-(24\\.04(?:\\.\\d+)*)-live-server-amd64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-22.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/22.04/",
+  "pattern": "ubuntu-(22\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-22.04-server-x86_64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/22.04/",
+  "pattern": "ubuntu-(22\\.04(?:\\.\\d+)*)-live-server-amd64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.04-desktop-aarch64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.04/release/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-desktop-arm64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.04-server-aarch64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.04/release/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-live-server-arm64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.04-server-riscv64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "riscv64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.04/release/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-live-server-riscv64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-26.04-desktop-riscv64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "riscv64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.04/release/",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-desktop-riscv64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-24.04-desktop-aarch64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/24.04/release/",
+  "pattern": "ubuntu-(24\\.04(?:\\.\\d+)*)-desktop-arm64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-24.04-server-aarch64",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/24.04/release/",
+  "pattern": "ubuntu-(24\\.04(?:\\.\\d+)*)-live-server-arm64\\.iso",
+  "edition": "server",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "ram_mb": 1536,
+  "ram_source": "https://ubuntu.com/server/docs/reference/installation/system-requirements/",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-20.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "end_of_life",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/20.04/",
+  "pattern": "ubuntu-(20\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-18.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "end_of_life",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://old-releases.ubuntu.com/releases/18.04/",
+  "pattern": "ubuntu-(18\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb"
+ },
+ {
+  "id": "ubuntu-16.04-desktop-x86_64",
+  "name": "Ubuntu",
+  "channel": "end_of_life",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://releases.ubuntu.com/16.04/",
+  "pattern": "ubuntu-(16\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "edition": "desktop",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "ram_mb": 6144,
+  "ram_source": "https://ubuntu.com/download/desktop",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ }
+]

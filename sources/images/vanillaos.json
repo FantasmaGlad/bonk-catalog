@@ -1,0 +1,34 @@
+[
+ {
+  "id": "vanillaos-x86_64",
+  "name": "Vanilla OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://vanillaos.org/",
+  "page": "https://api.github.com/repos/Vanilla-OS/live-iso/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/Vanilla-OS/live-iso/releases/download/[^\"/]+/Vanilla-OS-(?P<version>\\d+)-stable-amd64\\.\\d+\\.iso)\"",
+  "hash_replace": [
+   "\\.iso$",
+   ""
+  ],
+  "hash_suffix": ".sha256.txt",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "vanillaos-aarch64",
+  "name": "Vanilla OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://vanillaos.org/",
+  "page": "https://api.github.com/repos/Vanilla-OS/live-iso/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/Vanilla-OS/live-iso/releases/download/[^\"/]+/Vanilla-OS-(?P<version>\\d+)-stable-arm64\\.\\d+\\.iso)\"",
+  "hash_replace": [
+   "\\.iso$",
+   ""
+  ],
+  "hash_suffix": ".sha256.txt",
+  "kind": "live",
+  "media": "usb"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "ghostbsd-mate-x86_64",
+  "name": "GhostBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.ghostbsd.org/",
+  "page": "https://download.ghostbsd.org/releases/amd64/latest/",
+  "pattern": "href=\"(?P<url>GhostBSD-(?P<version>[\\w.]+)\\.iso)\"",
+  "edition": "mate",
+  "hash_suffix": ".sha256",
+  "desktop": "mate",
+  "kind": "live",
+  "media": "usb",
+  "url_prefix": "https://download.ghostbsd.org/releases/amd64/latest/"
+ },
+ {
+  "id": "ghostbsd-xfce-x86_64",
+  "name": "GhostBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.ghostbsd.org/",
+  "page": "https://download.ghostbsd.org/releases/amd64/latest/",
+  "pattern": "href=\"(?P<url>GhostBSD-(?P<version>[\\w.]+)-XFCE\\.iso)\"",
+  "edition": "xfce",
+  "hash_suffix": ".sha256",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "url_prefix": "https://download.ghostbsd.org/releases/amd64/latest/"
+ }
+]

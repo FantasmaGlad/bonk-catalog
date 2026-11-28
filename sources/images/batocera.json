@@ -1,0 +1,49 @@
+[
+ {
+  "id": "batocera-x86_64",
+  "name": "Batocera",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://batocera.org/download",
+  "page": "https://mirrors.o2switch.fr/batocera/x86_64/stable/last/",
+  "pattern": "href=\"(?P<url>batocera-x86_64-(?P<version>[\\d.]+)-\\d+\\.img\\.gz)\"",
+  "verify_suffix": ".md5",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb",
+  "url_prefix": "https://mirrors.o2switch.fr/batocera/x86_64/stable/last/"
+ },
+ {
+  "id": "batocera-rpi4-aarch64",
+  "name": "Batocera",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://batocera.org/download",
+  "edition": "Raspberry Pi 4",
+  "page": "https://mirrors.o2switch.fr/batocera/bcm2711/stable/last/",
+  "pattern": "href=\"(?P<url>batocera-bcm2711-(?P<version>[\\d.]+)-\\d+\\.img\\.gz)\"",
+  "verify_suffix": ".md5",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd",
+  "url_prefix": "https://mirrors.o2switch.fr/batocera/bcm2711/stable/last/"
+ },
+ {
+  "id": "batocera-rpi5-aarch64",
+  "name": "Batocera",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://batocera.org/download",
+  "edition": "Raspberry Pi 5",
+  "page": "https://mirrors.o2switch.fr/batocera/bcm2712/stable/last/",
+  "pattern": "href=\"(?P<url>batocera-bcm2712-(?P<version>[\\d.]+)-\\d+\\.img\\.gz)\"",
+  "verify_suffix": ".md5",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd",
+  "url_prefix": "https://mirrors.o2switch.fr/batocera/bcm2712/stable/last/"
+ }
+]

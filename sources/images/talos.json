@@ -1,0 +1,36 @@
+[
+ {
+  "id": "talos-amd64",
+  "name": "Talos Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.talos.dev/",
+  "page": "https://api.github.com/repos/siderolabs/talos/releases/latest",
+  "pattern": "\"browser_download_url\":\\s*\"(?P<url>https://github\\.com/siderolabs/talos/releases/download/v(?P<version>[\\d.]+)/metal-amd64\\.iso)\"",
+  "hash_replace": [
+   "[^/]+$",
+   "sha256sum.txt"
+  ],
+  "hash_suffix": "",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "talos-arm64",
+  "name": "Talos Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.talos.dev/",
+  "page": "https://api.github.com/repos/siderolabs/talos/releases/latest",
+  "pattern": "\"browser_download_url\":\\s*\"(?P<url>https://github\\.com/siderolabs/talos/releases/download/v(?P<version>[\\d.]+)/metal-arm64\\.iso)\"",
+  "hash_replace": [
+   "[^/]+$",
+   "sha256sum.txt"
+  ],
+  "hash_suffix": "",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

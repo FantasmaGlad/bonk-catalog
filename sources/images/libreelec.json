@@ -1,0 +1,15 @@
+[
+ {
+  "id": "libreelec-12-x86_64",
+  "name": "LibreELEC",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://libreelec.tv/",
+  "page": "https://releases.libreelec.tv/releases.json",
+  "pattern": ".*\"name\": \"(?P<url>LibreELEC-Generic\\.x86_64-(?P<version>1\\d\\.\\d+\\.\\d+)\\.img\\.gz)\",\\s*\"sha256\": \"(?P<sha256>[0-9a-f]{64})\",\\s*\"size\": \"(?P<size>\\d+)\"",
+  "url_prefix": "https://releases.libreelec.tv/",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb"
+ }
+]

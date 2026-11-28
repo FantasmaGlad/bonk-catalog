@@ -1,0 +1,17 @@
+[
+ {
+  "id": "linuxlite-x86_64",
+  "name": "Linux Lite",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.linuxliteos.com/",
+  "page": "https://sourceforge.net/projects/linux-lite/rss?path=/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/linux-lite-[\\d.]+-64bit\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/linux-lite/",
+  "hash_suffix": ".sha256",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "newest": true
+ }
+]

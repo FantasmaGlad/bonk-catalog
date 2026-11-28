@@ -1,0 +1,53 @@
+[
+ {
+  "id": "lubuntu-26.04-x86_64",
+  "name": "Lubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://lubuntu.me/",
+  "base": "https://cdimage.ubuntu.com/lubuntu/releases/26.04/release/",
+  "pattern": "lubuntu-(26\\.04(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "lxqt",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "lubuntu-26.10-x86_64",
+  "name": "Lubuntu",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://lubuntu.me/",
+  "base": "https://cdimage.ubuntu.com/lubuntu/releases/26.10/release/",
+  "pattern": "lubuntu-(26\\.10(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "lxqt",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "lubuntu-24.04-x86_64",
+  "name": "Lubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://lubuntu.me/",
+  "base": "https://cdimage.ubuntu.com/lubuntu/releases/24.04/release/",
+  "pattern": "lubuntu-(24\\.04(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "lxqt",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ }
+]

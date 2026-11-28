@@ -1,0 +1,32 @@
+[
+ {
+  "id": "slackware-15.0-x86_64",
+  "name": "Slackware",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.slackware.com/",
+  "page": "https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/",
+  "pattern": "href=\"(?P<url>slackware64-(?P<version>15\\.0)-install-dvd\\.iso)\"",
+  "url_prefix": "https://mirrors.slackware.com/slackware/slackware-iso/slackware64-15.0-iso/",
+  "edition": "dvd",
+  "hash_suffix": ".sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "slackware-15.0-i686",
+  "name": "Slackware",
+  "channel": "stable",
+  "arch": "i686",
+  "homepage": "https://www.slackware.com/",
+  "page": "https://mirrors.slackware.com/slackware/slackware-iso/slackware-15.0-iso/",
+  "pattern": "href=\"(?P<url>slackware-(?P<version>15\\.0)-install-dvd\\.iso)\"",
+  "url_prefix": "https://mirrors.slackware.com/slackware/slackware-iso/slackware-15.0-iso/",
+  "edition": "dvd",
+  "hash_suffix": ".sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

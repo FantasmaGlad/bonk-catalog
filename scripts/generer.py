@@ -23,6 +23,7 @@ from catalogue.construction import build, previous_catalog
 from catalogue.banc import bench_errors
 from catalogue.controles import source_errors
 from catalogue.empreintes import hash_url
+from catalogue.image_sources import image_sources
 from catalogue.proofs import checked_coverage, checked_proofs
 from catalogue.page import index_page
 from catalogue.veille import newer_releases
@@ -114,7 +115,7 @@ def main():
     args = arguments()
 
     root = Path(__file__).resolve().parent.parent
-    sources = json.loads((root / "sources/images.json").read_text())
+    sources = image_sources(root)
     families = json.loads((root / "sources/families.json").read_text())
     taxonomy = json.loads((root / "sources/taxonomy.json").read_text())
     bench = json.loads((root / "sources/banc.json").read_text())

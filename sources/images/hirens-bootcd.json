@@ -1,0 +1,14 @@
+[
+ {
+  "id": "hirens-bootcd-pe-x86_64",
+  "name": "Hiren's BootCD PE",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.hirensbootcd.org/",
+  "page": "https://www.hirensbootcd.org/download/",
+  "pattern": "BootCD PE x64 \\(v(?P<version>[\\d.]+)\\).*?(?P<url>https://www\\.hirensbootcd\\.org/files/HBCD_PE_x64\\.iso).*?ISO SHA-256</strong></td>\\s*<td[^>]*>(?P<sha256>[0-9a-f]{64})</td>",
+  "note": "Rescue environment built on Windows 10 PE; Bonk writes it as a Windows drive.",
+  "kind": "rescue",
+  "media": "usb"
+ }
+]

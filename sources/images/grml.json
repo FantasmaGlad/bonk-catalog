@@ -1,0 +1,58 @@
+[
+ {
+  "id": "grml-full-x86_64",
+  "name": "Grml",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://grml.org/",
+  "page": "https://grml.org/download/",
+  "pattern": "(?P<url>https://download\\.grml\\.org/grml-full-(?P<version>\\d{4}\\.\\d{2})-amd64\\.iso)>",
+  "edition": "full",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "grml-small-x86_64",
+  "name": "Grml",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://grml.org/",
+  "page": "https://grml.org/download/",
+  "pattern": "(?P<url>https://download\\.grml\\.org/grml-small-(?P<version>\\d{4}\\.\\d{2})-amd64\\.iso)>",
+  "edition": "small",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "grml-full-aarch64",
+  "name": "Grml",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://grml.org/",
+  "page": "https://grml.org/download/",
+  "pattern": "(?P<url>https://download\\.grml\\.org/grml-full-(?P<version>\\d{4}\\.\\d{2})-arm64\\.iso)>",
+  "edition": "full",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "grml-small-aarch64",
+  "name": "Grml",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://grml.org/",
+  "page": "https://grml.org/download/",
+  "pattern": "(?P<url>https://download\\.grml\\.org/grml-small-(?P<version>\\d{4}\\.\\d{2})-arm64\\.iso)>",
+  "edition": "small",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "media": "usb",
+  "kind": "rescue"
+ }
+]

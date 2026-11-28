@@ -1,0 +1,20 @@
+[
+ {
+  "id": "tuxedo-os-x86_64",
+  "name": "TUXEDO OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.tuxedocomputers.com/os",
+  "page": "https://os.tuxedocomputers.com/",
+  "pattern": "href=\"(?P<url>TUXEDO-OS-(?P<version>\\d{12})\\.iso)\"",
+  "url_prefix": "https://os.tuxedocomputers.com/",
+  "hash_replace": [
+   "/(TUXEDO-OS-[^/]+)$",
+   "/checksums/\\1"
+  ],
+  "hash_suffix": ".sha256",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

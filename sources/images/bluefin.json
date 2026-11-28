@@ -1,0 +1,16 @@
+[
+ {
+  "id": "bluefin-stable-x86_64",
+  "name": "Bluefin",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://projectbluefin.io/",
+  "page": "https://download.projectbluefin.io/bluefin-stable-x86_64.iso-CHECKSUM",
+  "pattern": "(?P<sha256>[0-9a-f]{64})\\s+(?P<url>bluefin-stable-x86_64\\.iso)",
+  "url_prefix": "https://download.projectbluefin.io/",
+  "version": "Stable",
+  "desktop": "gnome",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

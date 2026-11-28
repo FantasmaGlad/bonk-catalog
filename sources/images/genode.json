@@ -1,0 +1,13 @@
+[
+ {
+  "id": "genode-sculpt-x86_64",
+  "name": "Sculpt OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://genode.org/",
+  "page": "https://genode.org/download/sculpt",
+  "pattern": "href=\"(?P<url>https://genode\\.org/files/sculpt/sculpt-(?P<version>\\d+-\\d+)\\.img)\".*?SHA256 (?P<sha256>[0-9a-f]{64})",
+  "kind": "live",
+  "media": "usb"
+ }
+]

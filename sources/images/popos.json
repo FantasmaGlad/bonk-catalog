@@ -1,0 +1,28 @@
+[
+ {
+  "id": "popos-24.04-intel-x86_64",
+  "name": "Pop!_OS",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://system76.com/pop/",
+  "edition": "intel",
+  "page": "https://api.pop-os.org/builds/24.04/intel",
+  "pattern": "\"version\":\"(?P<version>[\\d.]+)\",\"url\":\"(?P<url>https://[^\"]+)\".*?\"sha_sum\":\"(?P<sha256>\\w+)\"",
+  "desktop": "cosmic",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "popos-24.04-nvidia-x86_64",
+  "name": "Pop!_OS",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://system76.com/pop/",
+  "edition": "nvidia",
+  "page": "https://api.pop-os.org/builds/24.04/nvidia",
+  "pattern": "\"version\":\"(?P<version>[\\d.]+)\",\"url\":\"(?P<url>https://[^\"]+)\".*?\"sha_sum\":\"(?P<sha256>\\w+)\"",
+  "desktop": "cosmic",
+  "kind": "live",
+  "media": "usb"
+ }
+]

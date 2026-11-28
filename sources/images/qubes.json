@@ -1,0 +1,16 @@
+[
+ {
+  "id": "qubes-4-x86_64",
+  "name": "Qubes OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.qubes-os.org/",
+  "page": "https://mirrors.edge.kernel.org/qubes/iso/",
+  "pattern": ".*href=\"(?P<url>Qubes-R(?P<version>4\\.\\d+\\.\\d+)-x86_64\\.iso)\"",
+  "url_prefix": "https://mirrors.edge.kernel.org/qubes/iso/",
+  "hash_suffix": ".DIGESTS",
+  "desktop": "xfce",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

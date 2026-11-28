@@ -1,0 +1,21 @@
+[
+ {
+  "id": "altlinux-workstation-11-x86_64",
+  "name": "ALT Workstation",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://getalt.org/en/alt-workstation/",
+  "page": "https://download.basealt.ru/pub/distributions/ALTLinux/p11/images/workstation/x86_64/",
+  "pattern": ".*href=\"(?P<url>alt-workstation-(?P<version>[\\d.]+)-x86_64\\.iso)\"",
+  "url_prefix": "https://download.basealt.ru/pub/distributions/ALTLinux/p11/images/workstation/x86_64/",
+  "hash_replace": [
+   "alt-workstation-[\\d.]+-x86_64\\.iso$",
+   ""
+  ],
+  "verify_suffix": "SHA512SUM",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ }
+]

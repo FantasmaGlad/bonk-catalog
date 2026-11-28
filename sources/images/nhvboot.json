@@ -1,0 +1,14 @@
+[
+ {
+  "id": "nhvboot-x86_64",
+  "name": "NHV BOOT",
+  "version": "V2650",
+  "channel": "stable",
+  "released": "2026-10-19",
+  "arch": "x86_64",
+  "homepage": "https://nhvboot.com/en/",
+  "official_page": "https://nhvboot.com/en/download/",
+  "note": "Served as a ZIP archive; download from the publisher's page.",
+  "kind": "rescue"
+ }
+]

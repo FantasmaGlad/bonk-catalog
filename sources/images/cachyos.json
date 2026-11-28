@@ -1,0 +1,30 @@
+[
+ {
+  "id": "cachyos-desktop-x86_64",
+  "name": "CachyOS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://cachyos.org/",
+  "edition": "desktop",
+  "page": "https://cachyos.org/download/",
+  "pattern": "https://iso\\.cachyos\\.org/desktop/(?P<version>\\d+)/cachyos-desktop-linux-\\d+\\.iso",
+  "hash_suffix": ".sha256",
+  "desktop": "choice",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "cachyos-handheld-x86_64",
+  "name": "CachyOS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://cachyos.org/",
+  "edition": "handheld",
+  "page": "https://cachyos.org/download/",
+  "pattern": "https://iso\\.cachyos\\.org/handheld/(?P<version>\\d+)/cachyos-handheld-linux-\\d+\\.iso",
+  "hash_suffix": ".sha256",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

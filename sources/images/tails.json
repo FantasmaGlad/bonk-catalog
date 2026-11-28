@@ -1,0 +1,15 @@
+[
+ {
+  "id": "tails-stable-img-x86_64",
+  "name": "Tails",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://tails.net/",
+  "edition": "USB image",
+  "page": "https://tails.net/install/v2/Tails/amd64/stable/latest.json",
+  "pattern": "\"sha256\":\\s*\"(?P<sha256>\\w+)\",\\s*\"size\":\\s*(?P<size>\\d+),\\s*\"url\":\\s*\"(?P<url>https://[^\"]+tails-amd64-(?P<version>[\\d.~a-z]+)\\.img)\"",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ }
+]

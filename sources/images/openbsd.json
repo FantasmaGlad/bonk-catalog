@@ -1,0 +1,62 @@
+[
+ {
+  "id": "openbsd-8.0-x86_64",
+  "name": "OpenBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.openbsd.org/",
+  "version": "8.0",
+  "edition": "USB image",
+  "base": "https://cdn.openbsd.org/pub/OpenBSD/8.0/amd64/",
+  "sums": "SHA256",
+  "pattern": "install(80)\\.img",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "openbsd-8.0-aarch64",
+  "name": "OpenBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.openbsd.org/",
+  "version": "8.0",
+  "edition": "USB image",
+  "base": "https://cdn.openbsd.org/pub/OpenBSD/8.0/arm64/",
+  "sums": "SHA256",
+  "pattern": "install(80)\\.img",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "openbsd-7.9-x86_64",
+  "name": "OpenBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.openbsd.org/",
+  "version": "7.9",
+  "edition": "USB image",
+  "base": "https://cdn.openbsd.org/pub/OpenBSD/7.9/amd64/",
+  "sums": "SHA256",
+  "pattern": "install(79)\\.img",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "openbsd-7.9-aarch64",
+  "name": "OpenBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.openbsd.org/",
+  "version": "7.9",
+  "edition": "USB image",
+  "base": "https://cdn.openbsd.org/pub/OpenBSD/7.9/arm64/",
+  "sums": "SHA256",
+  "pattern": "install(79)\\.img",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

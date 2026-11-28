@@ -1,0 +1,16 @@
+[
+ {
+  "id": "yunohost-12-amd64",
+  "name": "YunoHost",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://yunohost.org/",
+  "page": "https://repo.yunohost.org/images/",
+  "pattern": ".*href=\"(?P<url>yunohost-bookworm-(?P<version>12\\.\\d+)-amd64-stable\\.iso)\"",
+  "url_prefix": "https://repo.yunohost.org/images/",
+  "hash_suffix": ".sha256sum",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

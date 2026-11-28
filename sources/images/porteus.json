@@ -1,0 +1,28 @@
+[
+ {
+  "id": "porteus-xfce-x86_64",
+  "name": "Porteus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.porteus.org/",
+  "base": "https://mirrors.dotsrc.org/porteus/x86_64/current/",
+  "pattern": "Porteus-XFCE-v([\\d.]+)-x86_64\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "porteus-kde-x86_64",
+  "name": "Porteus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.porteus.org/",
+  "base": "https://mirrors.dotsrc.org/porteus/x86_64/current/",
+  "pattern": "Porteus-KDE-v([\\d.]+)-x86_64\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

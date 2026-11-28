@@ -1,0 +1,62 @@
+[
+ {
+  "id": "bodhi-standard-x86_64",
+  "name": "Bodhi Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.bodhilinux.com/",
+  "page": "https://www.bodhilinux.com/download/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/bodhi-[\\d.]+-64\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/bodhilinux/",
+  "edition": "standard",
+  "hash_suffix": ".sha256",
+  "desktop": "enlightenment",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "bodhi-hwe-x86_64",
+  "name": "Bodhi Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.bodhilinux.com/",
+  "page": "https://www.bodhilinux.com/download/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/bodhi-[\\d.]+-64-hwe\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/bodhilinux/",
+  "edition": "hwe",
+  "hash_suffix": ".sha256",
+  "desktop": "enlightenment",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "bodhi-apppack-x86_64",
+  "name": "Bodhi Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.bodhilinux.com/",
+  "page": "https://www.bodhilinux.com/download/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/bodhi-[\\d.]+-64-apppack\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/bodhilinux/",
+  "edition": "apppack",
+  "hash_suffix": ".sha256",
+  "desktop": "enlightenment",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "bodhi-s76-x86_64",
+  "name": "Bodhi Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.bodhilinux.com/",
+  "page": "https://www.bodhilinux.com/download/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/bodhi-[\\d.]+-64-s76\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/bodhilinux/",
+  "edition": "s76",
+  "hash_suffix": ".sha256",
+  "desktop": "enlightenment",
+  "kind": "live",
+  "media": "usb"
+ }
+]

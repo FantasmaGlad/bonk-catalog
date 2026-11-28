@@ -1,0 +1,53 @@
+[
+ {
+  "id": "ubuntustudio-26.04-x86_64",
+  "name": "Ubuntu Studio",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntustudio.org/",
+  "base": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.04/release/",
+  "pattern": "ubuntustudio-(26\\.04(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntustudio-26.10-x86_64",
+  "name": "Ubuntu Studio",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://ubuntustudio.org/",
+  "base": "https://cdimage.ubuntu.com/ubuntustudio/releases/26.10/release/",
+  "pattern": "ubuntustudio-(26\\.10(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntustudio-24.04-x86_64",
+  "name": "Ubuntu Studio",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntustudio.org/",
+  "base": "https://cdimage.ubuntu.com/ubuntustudio/releases/24.04/release/",
+  "pattern": "ubuntustudio-(24\\.04(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ }
+]

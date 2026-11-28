@@ -1,0 +1,34 @@
+[
+ {
+  "id": "rhino-x86_64",
+  "name": "Rhino Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://rhinolinux.org/",
+  "page": "https://sourceforge.net/projects/rhino-linux-builder/rss?path=/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/Rhino-Linux-[\\d.]+-amd64\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/rhino-linux-builder/",
+  "edition": "unicorn",
+  "hash_suffix": ".sha256",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "newest": true
+ },
+ {
+  "id": "rhino-aarch64",
+  "name": "Rhino Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://rhinolinux.org/",
+  "page": "https://sourceforge.net/projects/rhino-linux-builder/rss?path=/",
+  "pattern": "files/(?P<url>(?P<version>[\\d.]+)/Rhino-Linux-[\\d.]+-arm64\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/rhino-linux-builder/",
+  "edition": "unicorn",
+  "hash_suffix": ".sha256",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "newest": true
+ }
+]

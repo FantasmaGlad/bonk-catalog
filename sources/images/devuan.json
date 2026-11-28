@@ -1,0 +1,72 @@
+[
+ {
+  "id": "devuan-6-desktop-x86_64",
+  "name": "Devuan",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.devuan.org/",
+  "base": "https://files.devuan.org/devuan_excalibur/installer-iso/",
+  "pattern": "devuan_excalibur_(6(?:\\.\\d+)*)_amd64_desktop\\.iso",
+  "sums": "SHA256SUMS.txt",
+  "edition": "desktop",
+  "kind": "installer",
+  "media": "usb",
+  "desktop": "choice"
+ },
+ {
+  "id": "devuan-6-server-x86_64",
+  "name": "Devuan",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.devuan.org/",
+  "base": "https://files.devuan.org/devuan_excalibur/installer-iso/",
+  "pattern": "devuan_excalibur_(6(?:\\.\\d+)*)_amd64_server\\.iso",
+  "sums": "SHA256SUMS.txt",
+  "edition": "server",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "devuan-6-netinstall-x86_64",
+  "name": "Devuan",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.devuan.org/",
+  "base": "https://files.devuan.org/devuan_excalibur/installer-iso/",
+  "pattern": "devuan_excalibur_(6(?:\\.\\d+)*)_amd64_netinstall\\.iso",
+  "sums": "SHA256SUMS.txt",
+  "edition": "netinstall",
+  "kind": "netinst",
+  "media": "usb",
+  "desktop": "choice"
+ },
+ {
+  "id": "devuan-6-desktop-live-x86_64",
+  "name": "Devuan",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.devuan.org/",
+  "page": "https://files.devuan.org/devuan_excalibur/desktop-live/",
+  "pattern": "href=\"(?P<url>devuan_excalibur_(?P<version>6(?:\\.\\d+)*)_amd64_desktop-live\\.iso)\"",
+  "url_prefix": "https://files.devuan.org/devuan_excalibur/desktop-live/",
+  "edition": "desktop live",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "devuan-6-minimal-live-x86_64",
+  "name": "Devuan",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.devuan.org/",
+  "page": "https://files.devuan.org/devuan_excalibur/minimal-live/",
+  "pattern": "href=\"(?P<url>devuan_excalibur_(?P<version>6(?:\\.\\d+)*)_amd64_minimal-live\\.iso)\"",
+  "url_prefix": "https://files.devuan.org/devuan_excalibur/minimal-live/",
+  "edition": "minimal live",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "none"
+ }
+]

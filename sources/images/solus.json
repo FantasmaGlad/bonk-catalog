@@ -1,0 +1,58 @@
+[
+ {
+  "id": "solus-budgie-x86_64",
+  "name": "Solus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://getsol.us/",
+  "page": "https://getsol.us/download/",
+  "pattern": "(?P<url>https://downloads\\.getsol\\.us/isos/[\\d-]+/Solus-Budgie-Release-(?P<version>[\\d-]+)\\.iso)\\\"",
+  "edition": "budgie",
+  "hash_suffix": ".sha256sum",
+  "desktop": "budgie",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "solus-gnome-x86_64",
+  "name": "Solus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://getsol.us/",
+  "page": "https://getsol.us/download/",
+  "pattern": "(?P<url>https://downloads\\.getsol\\.us/isos/[\\d-]+/Solus-GNOME-Release-(?P<version>[\\d-]+)\\.iso)\\\"",
+  "edition": "gnome",
+  "hash_suffix": ".sha256sum",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "solus-plasma-x86_64",
+  "name": "Solus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://getsol.us/",
+  "page": "https://getsol.us/download/",
+  "pattern": "(?P<url>https://downloads\\.getsol\\.us/isos/[\\d-]+/Solus-Plasma-Release-(?P<version>[\\d-]+)\\.iso)\\\"",
+  "edition": "plasma",
+  "hash_suffix": ".sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "solus-xfce-x86_64",
+  "name": "Solus",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://getsol.us/",
+  "page": "https://getsol.us/download/",
+  "pattern": "(?P<url>https://downloads\\.getsol\\.us/isos/[\\d-]+/Solus-Xfce-Release-(?P<version>[\\d-]+)\\.iso)\\\"",
+  "edition": "xfce",
+  "hash_suffix": ".sha256sum",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb"
+ }
+]

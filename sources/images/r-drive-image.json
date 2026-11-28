@@ -1,0 +1,14 @@
+[
+ {
+  "id": "r-drive-image-x86_64",
+  "name": "R-Drive Image",
+  "version": "7.3.7314",
+  "channel": "stable",
+  "released": "2026-02-27",
+  "arch": "x86_64",
+  "homepage": "https://www.drive-image.com/",
+  "official_page": "https://www.drive-image.com/",
+  "note": "Paid software; its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

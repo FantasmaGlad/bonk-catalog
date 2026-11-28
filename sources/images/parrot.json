@@ -1,0 +1,15 @@
+[
+ {
+  "id": "parrot-home-x86_64",
+  "name": "Parrot OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://parrotsec.org/",
+  "edition": "home",
+  "latest": "https://deb.parrot.sh/parrot/iso/7.4/Parrot-home-7.4_amd64.iso",
+  "pattern": "(?P<url>https://\\S+Parrot-home-(?P<version>[\\d.]+)_amd64\\.iso)",
+  "note": "Hash computed from the publisher's file.",
+  "kind": "live",
+  "media": "usb"
+ }
+]

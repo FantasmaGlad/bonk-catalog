@@ -1,0 +1,91 @@
+[
+ {
+  "id": "q4os-plasma-x86_64",
+  "name": "Q4OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.q4os.org/",
+  "page": "https://sourceforge.net/projects/q4os/rss?path=/stable",
+  "pattern": "files/stable/(?P<url>q4os-(?P<version>[\\d.]+)-x64\\.r\\d+\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/q4os/stable/",
+  "edition": "plasma",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "md5sum.txt",
+  "note": "Hash computed from the publisher's file and checked against its MD5.",
+  "kind": "live",
+  "ram_mb": 2048,
+  "ram_source": "https://www.q4os.org/downloads1.html",
+  "media": "usb",
+  "desktop": "kde",
+  "newest": true
+ },
+ {
+  "id": "q4os-trinity-x86_64",
+  "name": "Q4OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.q4os.org/",
+  "page": "https://sourceforge.net/projects/q4os/rss?path=/stable",
+  "pattern": "files/stable/(?P<url>q4os-(?P<version>[\\d.]+)-x64-tde\\.r\\d+\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/q4os/stable/",
+  "edition": "trinity",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "md5sum.txt",
+  "note": "Hash computed from the publisher's file and checked against its MD5.",
+  "kind": "live",
+  "ram_mb": 512,
+  "ram_source": "https://www.q4os.org/downloads1.html",
+  "media": "usb",
+  "newest": true
+ },
+ {
+  "id": "q4os-trinity-install-cd-x86_64",
+  "name": "Q4OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.q4os.org/",
+  "page": "https://sourceforge.net/projects/q4os/rss?path=/stable",
+  "pattern": "files/stable/(?P<url>q4os-(?P<version>[\\d.]+)-x64-instcd\\.r\\d+\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/q4os/stable/",
+  "edition": "trinity install-cd",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "md5sum.txt",
+  "note": "Hash computed from the publisher's file and checked against its MD5.",
+  "kind": "installer",
+  "ram_mb": 512,
+  "ram_source": "https://www.q4os.org/downloads1.html",
+  "media": "usb",
+  "newest": true
+ },
+ {
+  "id": "q4os-trinity-install-cd-i686",
+  "name": "Q4OS",
+  "channel": "stable",
+  "arch": "i686",
+  "homepage": "https://www.q4os.org/",
+  "page": "https://sourceforge.net/projects/q4os/rss?path=/stable",
+  "pattern": "files/stable/(?P<url>q4os-(?P<version>[\\d.]+)-i386-instcd\\.r\\d+\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/q4os/stable/",
+  "edition": "trinity install-cd",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "md5sum.txt",
+  "note": "Hash computed from the publisher's file and checked against its MD5.",
+  "kind": "installer",
+  "ram_mb": 512,
+  "ram_source": "https://www.q4os.org/downloads1.html",
+  "media": "usb",
+  "newest": true
+ }
+]

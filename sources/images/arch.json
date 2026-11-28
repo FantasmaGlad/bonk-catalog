@@ -1,0 +1,15 @@
+[
+ {
+  "id": "arch-rolling-x86_64",
+  "name": "Arch Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://archlinux.org/download/",
+  "base": "https://geo.mirror.pkgbuild.com/iso/latest/",
+  "pattern": "archlinux-(\\d{4}\\.\\d{2}\\.\\d{2})-x86_64\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

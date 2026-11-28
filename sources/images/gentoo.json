@@ -1,0 +1,17 @@
+[
+ {
+  "id": "gentoo-minimal-x86_64",
+  "name": "Gentoo",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.gentoo.org/",
+  "edition": "minimal",
+  "page": "https://distfiles.gentoo.org/releases/amd64/autobuilds/latest-iso.txt",
+  "pattern": "(?P<url>\\d+T\\d+Z/install-amd64-minimal-(?P<version>\\d+)T\\d+Z\\.iso)",
+  "url_prefix": "https://distfiles.gentoo.org/releases/amd64/autobuilds/",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

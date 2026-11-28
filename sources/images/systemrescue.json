@@ -1,0 +1,17 @@
+[
+ {
+  "id": "systemrescue-x86_64",
+  "name": "SystemRescue",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.system-rescue.org/",
+  "page": "https://sourceforge.net/projects/systemrescuecd/rss?path=/sysresccd-x86",
+  "pattern": "sysresccd-x86/(?P<url>(?P<version>[\\d.]+)/systemrescue-[\\d.]+-amd64\\.iso)/download",
+  "url_prefix": "https://downloads.sourceforge.net/project/systemrescuecd/sysresccd-x86/",
+  "hash_suffix": ".sha256",
+  "desktop": "xfce",
+  "media": "usb",
+  "kind": "rescue",
+  "newest": true
+ }
+]

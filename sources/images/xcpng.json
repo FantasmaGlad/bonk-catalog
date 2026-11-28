@@ -1,0 +1,29 @@
+[
+ {
+  "id": "xcpng-8.3-x86_64",
+  "name": "XCP-ng",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://xcp-ng.org/",
+  "base": "https://updates.xcp-ng.org/isos/8.3/",
+  "pattern": "xcp-ng-(8\\.3\\.0-\\d{8})\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "xcpng-8.3-netinstall-x86_64",
+  "name": "XCP-ng",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://xcp-ng.org/",
+  "base": "https://updates.xcp-ng.org/isos/8.3/",
+  "pattern": "xcp-ng-(8\\.3\\.0-\\d{8})-netinstall\\.iso",
+  "sums": "SHA256SUMS",
+  "edition": "netinstall",
+  "desktop": "none",
+  "kind": "netinst",
+  "media": "usb"
+ }
+]

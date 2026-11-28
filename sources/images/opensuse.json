@@ -1,0 +1,190 @@
+[
+ {
+  "id": "opensuse-tumbleweed-dvd-x86_64",
+  "name": "openSUSE Tumbleweed",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/tumbleweed/iso/",
+  "pattern": "openSUSE-Tumbleweed-DVD-x86_64-Snapshot(\\d+)-Media\\.iso",
+  "edition": "dvd",
+  "sums": "openSUSE-Tumbleweed-DVD-x86_64-Current.iso.sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-tumbleweed-net-x86_64",
+  "name": "openSUSE Tumbleweed",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/tumbleweed/iso/",
+  "pattern": "openSUSE-Tumbleweed-NET-x86_64-Snapshot(\\d+)-Media\\.iso",
+  "edition": "net",
+  "sums": "openSUSE-Tumbleweed-NET-x86_64-Current.iso.sha256",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-tumbleweed-dvd-aarch64",
+  "name": "openSUSE Tumbleweed",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/ports/aarch64/tumbleweed/iso/",
+  "pattern": "openSUSE-Tumbleweed-DVD-aarch64-Snapshot(\\d+)-Media\\.iso",
+  "edition": "dvd",
+  "sums": "openSUSE-Tumbleweed-DVD-aarch64-Current.iso.sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-tumbleweed-dvd-riscv64",
+  "name": "openSUSE Tumbleweed",
+  "channel": "stable",
+  "arch": "riscv64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/ports/riscv/tumbleweed/iso/",
+  "pattern": "openSUSE-Tumbleweed-DVD-riscv64-Snapshot(\\d+)-Media\\.iso",
+  "edition": "dvd",
+  "sums": "openSUSE-Tumbleweed-DVD-riscv64-Current.iso.sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-leap-16.0-offline-x86_64",
+  "name": "openSUSE Leap",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "edition": "offline",
+  "version": "16.0",
+  "latest": "https://download.opensuse.org/distribution/leap/16.0/offline/Leap-16.0-offline-installer-x86_64.install.iso",
+  "pattern": "(?P<url>https://\\S+\\.iso)",
+  "verify_suffix": ".sha512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-leap-16.0-offline-aarch64",
+  "name": "openSUSE Leap",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.opensuse.org/",
+  "edition": "offline",
+  "version": "16.0",
+  "latest": "https://download.opensuse.org/distribution/leap/16.0/offline/Leap-16.0-offline-installer-aarch64.install.iso",
+  "pattern": "(?P<url>https://\\S+\\.iso)",
+  "verify_suffix": ".sha512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-leap-16.0-online-x86_64",
+  "name": "openSUSE Leap",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "edition": "online",
+  "version": "16.0",
+  "latest": "https://download.opensuse.org/distribution/leap/16.0/offline/Leap-16.0-online-installer-x86_64.install.iso",
+  "pattern": "(?P<url>https://\\S+\\.iso)",
+  "verify_suffix": ".sha512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-leap-16.0-online-aarch64",
+  "name": "openSUSE Leap",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.opensuse.org/",
+  "edition": "online",
+  "version": "16.0",
+  "latest": "https://download.opensuse.org/distribution/leap/16.0/offline/Leap-16.0-online-installer-aarch64.install.iso",
+  "pattern": "(?P<url>https://\\S+\\.iso)",
+  "verify_suffix": ".sha512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-leap-15.6-dvd-x86_64",
+  "name": "openSUSE Leap",
+  "channel": "archive",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/distribution/leap/15.6/iso/",
+  "pattern": "openSUSE-Leap-(15\\.6)-DVD-x86_64-Build[\\d.]+-Media\\.iso",
+  "edition": "dvd",
+  "sums": "openSUSE-Leap-15.6-DVD-x86_64-Build710.3-Media.iso.sha256",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ },
+ {
+  "id": "opensuse-microos-dvd-x86_64",
+  "name": "openSUSE MicroOS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.opensuse.org/",
+  "base": "https://download.opensuse.org/tumbleweed/iso/",
+  "pattern": "openSUSE-MicroOS-DVD-x86_64-Snapshot(\\d+)-Media\\.iso",
+  "edition": "microos",
+  "sums": "openSUSE-MicroOS-DVD-x86_64-Current.iso.sha256",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "AD485664E901B867051AB15F35A2F86E29B700A4"
+  }
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "lakka-generic-x86_64",
+  "name": "Lakka",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.lakka.tv/",
+  "page": "https://le.builds.lakka.tv/Generic.x86_64/",
+  "pattern": "Lakka-Generic\\.x86_64-(?P<version>[\\d.]+)\\.img\\.gz(?!.*Lakka-Generic\\.x86_64-[\\d.]+\\.img\\.gz)",
+  "url_prefix": "https://le.builds.lakka.tv/Generic.x86_64/",
+  "hash_suffix": ".sha256",
+  "kind": "preinstalled",
+  "media": "usb"
+ }
+]
