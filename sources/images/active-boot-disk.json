@@ -1,0 +1,14 @@
+[
+ {
+  "id": "active-boot-disk-x86_64",
+  "name": "Active@ Boot Disk",
+  "version": "26.0.1",
+  "channel": "stable",
+  "released": "2026-02-27",
+  "arch": "x86_64",
+  "homepage": "https://www.boot-disk.com/",
+  "official_page": "https://www.boot-disk.com/",
+  "note": "Paid software; its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

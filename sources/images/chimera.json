@@ -1,0 +1,54 @@
+[
+ {
+  "id": "chimera-gnome-x86_64",
+  "name": "Chimera Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://chimera-linux.org/",
+  "base": "https://repo.chimera-linux.org/live/latest/",
+  "pattern": "chimera-linux-x86_64-LIVE-(\\d+)-gnome\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "chimera-plasma-x86_64",
+  "name": "Chimera Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://chimera-linux.org/",
+  "base": "https://repo.chimera-linux.org/live/latest/",
+  "pattern": "chimera-linux-x86_64-LIVE-(\\d+)-plasma\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "chimera-gnome-aarch64",
+  "name": "Chimera Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://chimera-linux.org/",
+  "base": "https://repo.chimera-linux.org/live/latest/",
+  "pattern": "chimera-linux-aarch64-LIVE-(\\d+)-gnome\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "chimera-plasma-aarch64",
+  "name": "Chimera Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://chimera-linux.org/",
+  "base": "https://repo.chimera-linux.org/live/latest/",
+  "pattern": "chimera-linux-aarch64-LIVE-(\\d+)-plasma\\.iso",
+  "sums": "sha256sums.txt",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

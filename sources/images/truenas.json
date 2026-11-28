@@ -1,0 +1,15 @@
+[
+ {
+  "id": "truenas-scale-x86_64",
+  "name": "TrueNAS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.truenas.com/",
+  "page": "https://www.truenas.com/download/",
+  "pattern": "(?P<url>//download\\.sys\\.truenas\\.net/TrueNAS-SCALE-Goldeye/(?P<version>[\\d.]+)/TrueNAS-SCALE-[\\d.]+\\.iso)",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

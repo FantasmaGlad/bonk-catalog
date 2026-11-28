@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from catalogue.banc import bench_errors, matrix, merge
+from catalogue.image_sources import image_sources
 
 
 def read_json(path, default):
@@ -18,7 +19,7 @@ def write_json(path, value):
 
 def run_matrix(args):
     bench = read_json(args.bench, [])
-    images = {image["id"] for image in read_json(args.images, [])}
+    images = {image["id"] for image in image_sources(args.root)}
     errors = list(bench_errors(bench, images))
     for error in errors:
         print(f"INVALID {error}", file=sys.stderr)
@@ -47,7 +48,7 @@ def main():
     commands = parser.add_subparsers(required=True)
     command = commands.add_parser("matrice")
     command.add_argument("bench")
-    command.add_argument("images")
+    command.add_argument("root", help="repository root, whose sources/images/ lists the catalog")
     command.set_defaults(handler=run_matrix)
     command = commands.add_parser("resultat")
     command.add_argument("--image", required=True)

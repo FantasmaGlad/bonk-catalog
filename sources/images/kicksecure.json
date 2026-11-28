@@ -1,0 +1,21 @@
+[
+ {
+  "id": "kicksecure-lxqt-x86_64",
+  "name": "Kicksecure",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.kicksecure.com/",
+  "edition": "LXQt",
+  "folders": "https://download.kicksecure.com/iso/",
+  "folder_pattern": "\\d+(?:\\.\\d+)+",
+  "sums_pattern": "Kicksecure-LXQt-[\\d.]+\\.Intel_AMD64\\.iso\\.sha512sums",
+  "pattern": "Kicksecure-LXQt-([\\d.]+)\\.Intel_AMD64\\.iso",
+  "desktop": "lxqt",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "916B8D99C38EAF5E8ADC7A2A8D66066A2EEACCDA"
+  }
+ }
+]

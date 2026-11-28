@@ -1,0 +1,14 @@
+[
+ {
+  "id": "acronis-true-image-x86_64",
+  "name": "Acronis True Image",
+  "version": "2026 build 42980",
+  "channel": "stable",
+  "released": "2026-04-28",
+  "arch": "x86_64",
+  "homepage": "https://www.acronis.com/en/products/true-image/",
+  "official_page": "https://www.acronis.com/en/products/true-image/",
+  "note": "Paid software; its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

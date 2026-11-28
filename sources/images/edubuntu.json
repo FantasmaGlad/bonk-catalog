@@ -1,0 +1,89 @@
+[
+ {
+  "id": "edubuntu-26.04-x86_64",
+  "name": "Edubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://edubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/26.04/release/",
+  "pattern": "edubuntu-(26\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "edubuntu-26.10-x86_64",
+  "name": "Edubuntu",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://edubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/26.10/release/",
+  "pattern": "edubuntu-(26\\.10(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "edubuntu-24.04-x86_64",
+  "name": "Edubuntu",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://edubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/24.04/release/",
+  "pattern": "edubuntu-(24\\.04(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "edubuntu-26.04-raspi-aarch64",
+  "name": "Edubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://edubuntu.org/",
+  "edition": "Raspberry Pi",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/26.04/release/",
+  "pattern": "edubuntu-(26\\.04(?:\\.\\d+)*)-preinstalled-desktop-arm64\\+raspi\\.img\\.xz",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "preinstalled",
+  "media": "sd",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "edubuntu-26.10-raspi-aarch64",
+  "name": "Edubuntu",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://edubuntu.org/",
+  "edition": "Raspberry Pi",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/26.10/release/",
+  "pattern": "edubuntu-(26\\.10(?:\\.\\d+)*)-preinstalled-desktop-arm64\\+raspi\\.img\\.xz",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "preinstalled",
+  "media": "sd",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ }
+]

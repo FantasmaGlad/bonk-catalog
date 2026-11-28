@@ -1,0 +1,15 @@
+[
+ {
+  "id": "openwrt-25.12-x86_64",
+  "name": "OpenWrt",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://openwrt.org/",
+  "base": "https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/",
+  "pattern": "openwrt-(25\\.12\\.\\d+)-x86-64-generic-squashfs-combined-efi\\.img\\.gz",
+  "sums": "sha256sums",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb"
+ }
+]

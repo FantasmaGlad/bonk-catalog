@@ -1,0 +1,14 @@
+[
+ {
+  "id": "oo-diskimage-x86_64",
+  "name": "O&O DiskImage",
+  "version": "23.2.26060",
+  "channel": "stable",
+  "released": "2026-11-11",
+  "arch": "x86_64",
+  "homepage": "https://www.oo-software.com/en/oodiskimage",
+  "official_page": "https://www.oo-software.com/en/oodiskimage",
+  "note": "Paid software; its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

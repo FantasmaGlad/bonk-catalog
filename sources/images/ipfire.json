@@ -1,0 +1,28 @@
+[
+ {
+  "id": "ipfire-2-x86_64",
+  "name": "IPFire",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.ipfire.org/",
+  "page": "https://www.ipfire.org/download",
+  "pattern": "(?P<url>https://downloads\\.ipfire\\.org/releases/ipfire-2\\.x/[\\w.-]+/ipfire-(?P<version>[\\d.]+-core\\d+)-x86_64\\.iso)",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "ipfire-2-aarch64",
+  "name": "IPFire",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.ipfire.org/",
+  "page": "https://www.ipfire.org/download",
+  "pattern": "(?P<url>https://downloads\\.ipfire\\.org/releases/ipfire-2\\.x/[\\w.-]+/ipfire-(?P<version>[\\d.]+-core\\d+)-aarch64\\.iso)",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

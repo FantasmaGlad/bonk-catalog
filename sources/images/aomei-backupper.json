@@ -1,0 +1,14 @@
+[
+ {
+  "id": "aomei-backupper-x86_64",
+  "name": "AOMEI Backupper",
+  "version": "8.5.1",
+  "channel": "stable",
+  "released": "2026-10-19",
+  "arch": "x86_64",
+  "homepage": "https://www.aomeitech.com/ab/",
+  "official_page": "https://www.aomeitech.com/ab/",
+  "note": "Its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

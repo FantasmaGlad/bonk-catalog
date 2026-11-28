@@ -1,0 +1,30 @@
+[
+ {
+  "id": "freedombox-amd64",
+  "name": "FreedomBox",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://freedombox.org/",
+  "page": "https://ftp.freedombox.org/pub/freedombox/hardware/amd64/stable/",
+  "pattern": "\"(?P<url>freedombox-(?P<version>[a-z]+)_all-amd64\\.img\\.xz)\"",
+  "url_prefix": "https://ftp.freedombox.org/pub/freedombox/hardware/amd64/stable/",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb"
+ },
+ {
+  "id": "freedombox-arm64",
+  "name": "FreedomBox",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://freedombox.org/",
+  "page": "https://ftp.freedombox.org/pub/freedombox/hardware/arm64/stable/",
+  "pattern": "\"(?P<url>freedombox-(?P<version>[a-z]+)_all-arm64\\.img\\.xz)\"",
+  "url_prefix": "https://ftp.freedombox.org/pub/freedombox/hardware/arm64/stable/",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb"
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "sles-16-x86_64",
+  "name": "SUSE Linux Enterprise Server",
+  "version": "16.1",
+  "channel": "stable",
+  "released": "2026-11-10",
+  "arch": "x86_64",
+  "homepage": "https://www.suse.com/products/server/",
+  "official_page": "https://www.suse.com/download/sles/",
+  "note": "Requires a SUSE account.",
+  "kind": "installer"
+ },
+ {
+  "id": "sles-16-aarch64",
+  "name": "SUSE Linux Enterprise Server",
+  "version": "16.1",
+  "channel": "stable",
+  "released": "2026-11-10",
+  "arch": "aarch64",
+  "homepage": "https://www.suse.com/products/server/",
+  "official_page": "https://www.suse.com/download/sles/",
+  "note": "Requires a SUSE account.",
+  "kind": "installer"
+ }
+]

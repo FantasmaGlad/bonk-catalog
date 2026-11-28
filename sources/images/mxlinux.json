@@ -1,0 +1,61 @@
+[
+ {
+  "id": "mxlinux-xfce-x86_64",
+  "name": "MX Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://mxlinux.org/",
+  "page": "https://sourceforge.net/projects/mx-linux/files/Final/Xfce/",
+  "pattern": "title=\"(?P<url>MX-(?P<version>[\\d.]+)_Xfce_x64\\.iso)\"",
+  "url_prefix": "https://downloads.sourceforge.net/project/mx-linux/Final/Xfce/",
+  "edition": "xfce",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "xfce"
+ },
+ {
+  "id": "mxlinux-xfce-ahs-x86_64",
+  "name": "MX Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://mxlinux.org/",
+  "page": "https://sourceforge.net/projects/mx-linux/files/Final/Xfce/",
+  "pattern": "title=\"(?P<url>MX-(?P<version>[\\d.]+)_Xfce_ahs_x64\\.iso)\"",
+  "url_prefix": "https://downloads.sourceforge.net/project/mx-linux/Final/Xfce/",
+  "edition": "xfce ahs",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "xfce"
+ },
+ {
+  "id": "mxlinux-kde-x86_64",
+  "name": "MX Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://mxlinux.org/",
+  "page": "https://sourceforge.net/projects/mx-linux/files/Final/KDE/",
+  "pattern": "title=\"(?P<url>MX-(?P<version>[\\d.]+)_KDE_x64\\.iso)\"",
+  "url_prefix": "https://downloads.sourceforge.net/project/mx-linux/Final/KDE/",
+  "edition": "kde",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "kde"
+ },
+ {
+  "id": "mxlinux-fluxbox-x86_64",
+  "name": "MX Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://mxlinux.org/",
+  "page": "https://sourceforge.net/projects/mx-linux/files/Final/Fluxbox/",
+  "pattern": "title=\"(?P<url>MX-(?P<version>[\\d.]+)_fluxbox_x64\\.iso)\"",
+  "url_prefix": "https://downloads.sourceforge.net/project/mx-linux/Final/Fluxbox/",
+  "edition": "fluxbox",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb"
+ }
+]

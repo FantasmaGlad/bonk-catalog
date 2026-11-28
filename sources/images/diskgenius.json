@@ -1,0 +1,14 @@
+[
+ {
+  "id": "diskgenius-x86_64",
+  "name": "DiskGenius",
+  "version": "6.2.0.1829",
+  "channel": "stable",
+  "released": "2026-06-08",
+  "arch": "x86_64",
+  "homepage": "https://www.diskgenius.com/",
+  "official_page": "https://www.diskgenius.com/download.php",
+  "note": "Its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

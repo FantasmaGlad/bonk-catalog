@@ -1,0 +1,22 @@
+[
+ {
+  "id": "dragonfly-img-x86_64",
+  "name": "DragonFly BSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.dragonflybsd.org/",
+  "page": "https://mirror-master.dragonflybsd.org/iso-images/",
+  "pattern": "href=\"(?P<url>dfly-x86_64-(?P<version>[\\d.]+)_REL\\.img)\"",
+  "url_prefix": "https://mirror-master.dragonflybsd.org/iso-images/",
+  "edition": "usb image",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "md5.txt",
+  "note": "Hash computed from the publisher's file and checked against its MD5.",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

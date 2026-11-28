@@ -1,0 +1,60 @@
+[
+ {
+  "id": "antix-full-x86_64",
+  "name": "antiX",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://antixlinux.com/",
+  "page": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "pattern": "href=\"(?P<url>antiX-(?P<version>[\\d.]+)_x64-full\\.iso)\"",
+  "url_prefix": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "edition": "full",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "antix-core-x86_64",
+  "name": "antiX",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://antixlinux.com/",
+  "page": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "pattern": "href=\"(?P<url>antiX-(?P<version>[\\d.]+)_x64-core\\.iso)\"",
+  "url_prefix": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "edition": "core",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "none"
+ },
+ {
+  "id": "antix-full-i686",
+  "name": "antiX",
+  "channel": "stable",
+  "arch": "i686",
+  "homepage": "https://antixlinux.com/",
+  "page": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "pattern": "href=\"(?P<url>antiX-(?P<version>[\\d.]+)_386-full\\.iso)\"",
+  "url_prefix": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "edition": "full",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "antix-core-i686",
+  "name": "antiX",
+  "channel": "stable",
+  "arch": "i686",
+  "homepage": "https://antixlinux.com/",
+  "page": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "pattern": "href=\"(?P<url>antiX-(?P<version>[\\d.]+)_386-core\\.iso)\"",
+  "url_prefix": "https://ftp.fau.de/mxlinux-cd/ANTIX/Final/antiX-26.1/",
+  "edition": "core",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "desktop": "none"
+ }
+]

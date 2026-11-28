@@ -1,0 +1,72 @@
+[
+ {
+  "id": "nobara-official-x86_64",
+  "name": "Nobara",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://nobaraproject.org/",
+  "edition": "official",
+  "page": "https://nobaraproject.org/download.html",
+  "pattern": "https://nobara-images\\.nobaraproject\\.org/Nobara-(?P<version>\\d+)-Official-[\\d-]+\\.iso",
+  "hash_suffix": ".sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "nobara-kde-x86_64",
+  "name": "Nobara",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://nobaraproject.org/",
+  "edition": "kde",
+  "page": "https://nobaraproject.org/download.html",
+  "pattern": "https://nobara-images\\.nobaraproject\\.org/Nobara-(?P<version>\\d+)-KDE-[\\d-]+\\.iso",
+  "hash_suffix": ".sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "nobara-gnome-x86_64",
+  "name": "Nobara",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://nobaraproject.org/",
+  "edition": "gnome",
+  "page": "https://nobaraproject.org/download.html",
+  "pattern": "https://nobara-images\\.nobaraproject\\.org/Nobara-(?P<version>\\d+)-GNOME-[\\d-]+\\.iso",
+  "hash_suffix": ".sha256sum",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "nobara-steam-handheld-x86_64",
+  "name": "Nobara",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://nobaraproject.org/",
+  "edition": "steam handheld",
+  "page": "https://nobaraproject.org/download.html",
+  "pattern": "https://nobara-images\\.nobaraproject\\.org/Nobara-(?P<version>\\d+)-Steam-Handheld-[\\d-]+\\.iso",
+  "hash_suffix": ".sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "nobara-steam-htpc-x86_64",
+  "name": "Nobara",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://nobaraproject.org/",
+  "edition": "steam htpc",
+  "page": "https://nobaraproject.org/download.html",
+  "pattern": "https://nobara-images\\.nobaraproject\\.org/Nobara-(?P<version>\\d+)-Steam-HTPC-[\\d-]+\\.iso",
+  "hash_suffix": ".sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

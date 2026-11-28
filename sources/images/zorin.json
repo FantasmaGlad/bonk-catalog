@@ -1,0 +1,32 @@
+[
+ {
+  "id": "zorin-18-core-x86_64",
+  "name": "Zorin OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://zorin.com/os/",
+  "edition": "core",
+  "page": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
+  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>18(?:\\.\\d+)?)-Core-64-bit(?:-r\\d+)?\\.iso)\"",
+  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
+  "note": "Hash computed from the publisher's mirror file.",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "zorin-17-core-x86_64",
+  "name": "Zorin OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://zorin.com/os/",
+  "edition": "core",
+  "page": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
+  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>17(?:\\.\\d+)?)-Core-64-bit(?:-r\\d+)?\\.iso)\"",
+  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
+  "note": "Hash computed from the publisher's mirror file.",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "kdeneon-user-x86_64",
+  "name": "KDE neon",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://neon.kde.org/",
+  "base": "https://files.kde.org/neon/images/desktop/user/current/",
+  "pattern": "neon-user-desk-(\\d{8}-\\d{4})\\.iso",
+  "sums": "neon-user-desk-current.sha256sum",
+  "edition": "user",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ }
+]

@@ -5,6 +5,7 @@ from pathlib import Path
 
 from catalogue import controles, sources
 from donnees_essai import HASH_A, SOURCE
+from catalogue.image_sources import image_sources
 
 
 class Duplicates(unittest.TestCase):
@@ -15,7 +16,7 @@ class Duplicates(unittest.TestCase):
         self.assertIn(f"image {SOURCE['id']}: duplicate identifier", errors)
 
     def test_the_published_sources_have_unique_identifiers(self):
-        sources = json.loads((Path(__file__).resolve().parents[1] / "sources/images.json").read_text())
+        sources = image_sources(Path(__file__).resolve().parents[1])
         ids = [source["id"] for source in sources]
         self.assertEqual(len(ids), len(set(ids)))
 
@@ -59,7 +60,7 @@ class SourceErrors(unittest.TestCase):
     def test_the_published_taxonomy_labels_every_family(self):
         root = Path(__file__).resolve().parent.parent
         load = lambda name: json.loads((root / "sources" / name).read_text())
-        errors = controles.source_errors(load("families.json"), load("images.json"), load("taxonomy.json"))
+        errors = controles.source_errors(load("families.json"), image_sources(root), load("taxonomy.json"))
         self.assertEqual(errors, [])
         self.assertTrue(all(family.get("uses") for family in load("families.json")))
 

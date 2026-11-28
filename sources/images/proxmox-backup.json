@@ -1,0 +1,15 @@
+[
+ {
+  "id": "proxmox-backup-4-x86_64",
+  "name": "Proxmox Backup Server",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.proxmox.com/",
+  "base": "https://enterprise.proxmox.com/iso/",
+  "pattern": "proxmox-backup-server_(4\\.\\d+-\\d+)\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "id": "void-base-x86_64",
+  "name": "Void Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://voidlinux.org/",
+  "edition": "base",
+  "base": "https://repo-default.voidlinux.org/live/current/",
+  "sums": "sha256sum.txt",
+  "pattern": "void-live-x86_64-(\\d+)-base\\.iso",
+  "desktop": "none",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "void-xfce-x86_64",
+  "name": "Void Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://voidlinux.org/",
+  "edition": "xfce",
+  "base": "https://repo-default.voidlinux.org/live/current/",
+  "sums": "sha256sum.txt",
+  "pattern": "void-live-x86_64-(\\d+)-xfce\\.iso",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb"
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "id": "slax-x86_64",
+  "name": "Slax",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.slax.org/",
+  "page": "https://ftp.sh.cvut.cz/slax/Slax-2026/",
+  "pattern": ".*href=\"(?P<url>slax-(?P<version>[\\d.]+)-64bit-\\d+\\.iso)\"",
+  "url_prefix": "https://ftp.sh.cvut.cz/slax/Slax-2026/",
+  "hash_suffix": ".sha256sum.txt",
+  "kind": "live",
+  "media": "usb"
+ }
+]

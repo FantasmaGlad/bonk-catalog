@@ -1,0 +1,14 @@
+[
+ {
+  "id": "kaspersky-rescue-disk-x86_64",
+  "name": "Kaspersky Rescue Disk",
+  "version": "24",
+  "channel": "stable",
+  "released": "2024-11-25",
+  "arch": "x86_64",
+  "homepage": "https://www.kaspersky.com/downloads/free-rescue-disk",
+  "official_page": "https://www.kaspersky.com/downloads/free-rescue-disk",
+  "note": "The image is rebuilt every day without a published checksum; download from the publisher's page.",
+  "kind": "rescue"
+ }
+]

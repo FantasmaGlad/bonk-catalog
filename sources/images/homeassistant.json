@@ -1,0 +1,56 @@
+[
+ {
+  "id": "haos-generic-x86_64",
+  "name": "Home Assistant OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.home-assistant.io/installation/",
+  "edition": "generic",
+  "page": "https://api.github.com/repos/home-assistant/operating-system/releases?per_page=20",
+  "pattern": "\"name\":\\s*\"haos_generic-x86-64-(?P<version>[\\d.]+)\\.img\\.xz\",.*?\"digest\":\\s*\"sha256:(?P<sha256>[0-9a-f]{64})\",.*?\"browser_download_url\":\\s*\"(?P<url>[^\"]+)\"",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb",
+  "newest": true
+ },
+ {
+  "id": "haos-generic-aarch64",
+  "name": "Home Assistant OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.home-assistant.io/installation/",
+  "edition": "generic",
+  "page": "https://api.github.com/repos/home-assistant/operating-system/releases?per_page=20",
+  "pattern": "\"name\":\\s*\"haos_generic-aarch64-(?P<version>[\\d.]+)\\.img\\.xz\",.*?\"digest\":\\s*\"sha256:(?P<sha256>[0-9a-f]{64})\",.*?\"browser_download_url\":\\s*\"(?P<url>[^\"]+)\"",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb",
+  "newest": true
+ },
+ {
+  "id": "haos-rpi5-aarch64",
+  "name": "Home Assistant OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.home-assistant.io/installation/",
+  "edition": "Raspberry Pi 5",
+  "page": "https://api.github.com/repos/home-assistant/operating-system/releases/latest",
+  "pattern": "\"name\":\\s*\"haos_rpi5-64-(?P<version>[\\d.]+)\\.img\\.xz\",.*?\"digest\":\\s*\"sha256:(?P<sha256>[0-9a-f]{64})\",.*?\"browser_download_url\":\\s*\"(?P<url>[^\"]+)\"",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
+ },
+ {
+  "id": "haos-rpi4-aarch64",
+  "name": "Home Assistant OS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.home-assistant.io/installation/",
+  "edition": "Raspberry Pi 4",
+  "page": "https://api.github.com/repos/home-assistant/operating-system/releases/latest",
+  "pattern": "\"name\":\\s*\"haos_rpi4-64-(?P<version>[\\d.]+)\\.img\\.xz\",.*?\"digest\":\\s*\"sha256:(?P<sha256>[0-9a-f]{64})\",.*?\"browser_download_url\":\\s*\"(?P<url>[^\"]+)\"",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
+ }
+]

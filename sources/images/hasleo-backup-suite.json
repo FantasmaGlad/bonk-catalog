@@ -1,0 +1,14 @@
+[
+ {
+  "id": "hasleo-backup-suite-x86_64",
+  "name": "Hasleo Backup Suite",
+  "version": "6.0.2.0",
+  "channel": "stable",
+  "released": "2026-10-30",
+  "arch": "x86_64",
+  "homepage": "https://www.easyuefi.com/backup-software/backup-suite-free.html",
+  "official_page": "https://www.easyuefi.com/backup-software/backup-suite-free.html",
+  "note": "Its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

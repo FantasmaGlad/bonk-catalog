@@ -1,0 +1,70 @@
+[
+ {
+  "id": "rescuezilla-resolute-x86_64",
+  "name": "Rescuezilla",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://rescuezilla.com/",
+  "page": "https://api.github.com/repos/rescuezilla/rescuezilla/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/rescuezilla/rescuezilla/releases/download/[^\"/]+/rescuezilla-(?P<version>[\\d.]+)-64bit\\.resolute\\.iso)\"",
+  "edition": "resolute",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "hash_suffix": "SHA256SUM",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "rescuezilla-questing-x86_64",
+  "name": "Rescuezilla",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://rescuezilla.com/",
+  "page": "https://api.github.com/repos/rescuezilla/rescuezilla/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/rescuezilla/rescuezilla/releases/download/[^\"/]+/rescuezilla-(?P<version>[\\d.]+)-64bit\\.questing\\.iso)\"",
+  "edition": "questing",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "hash_suffix": "SHA256SUM",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "rescuezilla-oracular-x86_64",
+  "name": "Rescuezilla",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://rescuezilla.com/",
+  "page": "https://api.github.com/repos/rescuezilla/rescuezilla/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/rescuezilla/rescuezilla/releases/download/[^\"/]+/rescuezilla-(?P<version>[\\d.]+)-64bit\\.oracular\\.iso)\"",
+  "edition": "oracular",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "hash_suffix": "SHA256SUM",
+  "media": "usb",
+  "kind": "rescue"
+ },
+ {
+  "id": "rescuezilla-noble-x86_64",
+  "name": "Rescuezilla",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://rescuezilla.com/",
+  "page": "https://api.github.com/repos/rescuezilla/rescuezilla/releases/latest",
+  "pattern": "(?P<url>https://github\\.com/rescuezilla/rescuezilla/releases/download/[^\"/]+/rescuezilla-(?P<version>[\\d.]+)-64bit\\.noble\\.iso)\"",
+  "edition": "noble",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "hash_suffix": "SHA256SUM",
+  "media": "usb",
+  "kind": "rescue"
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "puppy-bookwormpup64-x86_64",
+  "name": "Puppy Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://puppylinux-woof-ce.github.io/",
+  "page": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-bookwormpup/BookwormPup64/10.0.12/",
+  "pattern": "href=\"(?P<url>BookwormPup64_(?P<version>[\\d.]+)\\.iso)\"",
+  "url_prefix": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-bookwormpup/BookwormPup64/10.0.12/",
+  "edition": "BookwormPup64",
+  "hash_suffix": "-checksum.txt",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "puppy-trixiepup64-wayland-x86_64",
+  "name": "Puppy Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://puppylinux-woof-ce.github.io/",
+  "page": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/wayland/",
+  "pattern": "href=\"(?P<url>Trixiepup64_Wayland-(?P<version>[\\d.]+)\\.iso)\"",
+  "url_prefix": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/wayland/",
+  "edition": "TrixiePup64 Wayland",
+  "hash_suffix": ".sha256.txt",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "puppy-trixiepup64-legacy-x86_64",
+  "name": "Puppy Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://puppylinux-woof-ce.github.io/",
+  "page": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/legacy/",
+  "pattern": "href=\"(?P<url>Trixiepup64_Legacy-(?P<version>[\\d.]+)\\.iso)\"",
+  "url_prefix": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/legacy/",
+  "edition": "TrixiePup64 Legacy",
+  "hash_suffix": ".sha256.txt",
+  "kind": "live",
+  "media": "usb"
+ }
+]

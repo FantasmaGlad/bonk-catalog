@@ -1,0 +1,15 @@
+[
+ {
+  "id": "gparted-live-x86_64",
+  "name": "GParted Live",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://gparted.org/",
+  "page": "https://gparted.org/gparted-live/stable/CHECKSUMS.TXT",
+  "pattern": "### SHA256SUMS:\\s*\\n(?P<sha256>[0-9a-f]{64})  (?P<url>gparted-live-(?P<version>[\\d.-]+)-amd64\\.iso)\\n",
+  "url_prefix": "https://downloads.sourceforge.net/gparted/",
+  "edition": "stable",
+  "media": "usb",
+  "kind": "rescue"
+ }
+]

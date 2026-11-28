@@ -1,0 +1,117 @@
+[
+ {
+  "id": "netbsd-11-amd64-install",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "pattern": "href=\"(?P<url>NetBSD-(?P<version>[\\d.]+)-amd64-install\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "edition": "install",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "netbsd-11-amd64-bios-install",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "pattern": "href=\"(?P<url>NetBSD-(?P<version>[\\d.]+)-amd64-bios-install\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "edition": "install bios",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "netbsd-11-amd64-live",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "pattern": "href=\"(?P<url>NetBSD-(?P<version>[\\d.]+)-amd64-live\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "edition": "live",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "netbsd-11-i386-install",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "i686",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "pattern": "href=\"(?P<url>NetBSD-(?P<version>[\\d.]+)-i386-install\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "edition": "install",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "netbsd-11-aarch64-install",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "pattern": "href=\"(?P<url>NetBSD-(?P<version>[\\d.]+)-evbarm-aarch64-install\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/images/",
+  "edition": "install",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "netbsd-11-aarch64-arm64",
+  "name": "NetBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.netbsd.org/",
+  "page": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/evbarm-aarch64/binary/gzimg/",
+  "pattern": "href=\"(?P<url>arm64\\.img\\.gz)\"",
+  "url_prefix": "https://cdn.netbsd.org/pub/NetBSD/NetBSD-11.1/evbarm-aarch64/binary/gzimg/",
+  "edition": "arm64 image",
+  "hash_replace": [
+   "[^/]+$",
+   ""
+  ],
+  "verify_suffix": "SHA512",
+  "note": "Hash computed from the publisher's file and checked against its SHA-512.",
+  "kind": "preinstalled",
+  "media": "usb",
+  "version": "11.1"
+ }
+]

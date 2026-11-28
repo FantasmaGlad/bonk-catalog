@@ -1,0 +1,146 @@
+[
+ {
+  "id": "freebsd-15.1-disc1-x86_64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/15.1/",
+  "pattern": "FreeBSD-(15\\.1)-RELEASE-amd64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/15.1R/checksums/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-15.1-dvd1-x86_64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/15.1/",
+  "pattern": "FreeBSD-(15\\.1)-RELEASE-amd64-dvd1\\.iso",
+  "edition": "dvd1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/15.1R/checksums/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-amd64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-15.1-disc1-aarch64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/15.1/",
+  "pattern": "FreeBSD-(15\\.1)-RELEASE-arm64-aarch64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-arm64-aarch64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/15.1R/checksums/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-arm64-aarch64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-15.1-disc1-riscv64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "riscv64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/15.1/",
+  "pattern": "FreeBSD-(15\\.1)-RELEASE-riscv-riscv64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-riscv-riscv64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/15.1R/checksums/CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-riscv-riscv64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-14.5-disc1-x86_64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/14.5/",
+  "pattern": "FreeBSD-(14\\.5)-RELEASE-amd64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/14.5R/checksums/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-14.5-dvd1-x86_64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/14.5/",
+  "pattern": "FreeBSD-(14\\.5)-RELEASE-amd64-dvd1\\.iso",
+  "edition": "dvd1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/14.5R/checksums/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-amd64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-14.5-disc1-aarch64",
+  "name": "FreeBSD",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://download.freebsd.org/releases/ISO-IMAGES/14.5/",
+  "pattern": "FreeBSD-(14\\.5)-RELEASE-arm64-aarch64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-arm64-aarch64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/14.5R/checksums/CHECKSUM.SHA256-FreeBSD-14.5-RELEASE-arm64-aarch64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ },
+ {
+  "id": "freebsd-14.3-disc1-x86_64",
+  "name": "FreeBSD",
+  "channel": "archive",
+  "arch": "x86_64",
+  "homepage": "https://www.freebsd.org/",
+  "base": "https://archive.freebsd.org/old-releases/ISO-IMAGES/14.3/",
+  "pattern": "FreeBSD-(14\\.3)-RELEASE-amd64-disc1\\.iso",
+  "edition": "disc1",
+  "sums": "CHECKSUM.SHA256-FreeBSD-14.3-RELEASE-amd64",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "clearsigned": "https://www.freebsd.org/releases/14.3R/checksums/CHECKSUM.SHA256-FreeBSD-14.3-RELEASE-amd64.asc",
+   "signer": "82563B84D0620EDC0DFB86413897F2E22E65AD3F"
+  }
+ }
+]

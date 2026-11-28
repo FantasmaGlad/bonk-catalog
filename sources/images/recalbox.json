@@ -1,0 +1,16 @@
+[
+ {
+  "id": "recalbox-x86_64",
+  "name": "Recalbox",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.recalbox.com/",
+  "page": "https://upgrade.recalbox.com/latest/x86_64/recalbox.version",
+  "pattern": "^(?P<version>\\d+\\.\\d+(?:\\.\\d+)?)\\s",
+  "url_template": "https://upgrade.recalbox.com/latest/download/x86_64/recalbox-x86_64.img.xz",
+  "verify_suffix": ".sha1",
+  "note": "Hash computed from the publisher's file and checked against its SHA-1. Starts in BIOS only.",
+  "kind": "live",
+  "media": "usb"
+ }
+]

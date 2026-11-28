@@ -1,0 +1,36 @@
+[
+ {
+  "id": "ubuntu-mate-24.04-x86_64",
+  "name": "Ubuntu MATE",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu-mate.org/",
+  "base": "https://cdimage.ubuntu.com/ubuntu-mate/releases/24.04/release/",
+  "pattern": "ubuntu-mate-(24\\.04(?:\\.\\d+)*)-(?:desktop|dvd)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "mate",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ },
+ {
+  "id": "ubuntu-mate-26.10-x86_64",
+  "name": "Ubuntu MATE",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://ubuntu-mate.org/",
+  "base": "https://cdimage.ubuntu.com/ubuntu-mate/releases/26.10/release/",
+  "pattern": "ubuntu-mate-(26\\.10(?:\\.\\d+)*)-desktop-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "mate",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
+ }
+]

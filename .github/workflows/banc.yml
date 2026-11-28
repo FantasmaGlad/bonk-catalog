@@ -40,7 +40,7 @@ jobs:
       - id: matrice
         name: Images et micrologiciels
         working-directory: scripts
-        run: echo "matrice=$(python3 banc.py matrice ../sources/banc.json ../sources/images.json)" >> "$GITHUB_OUTPUT"
+        run: echo "matrice=$(python3 banc.py matrice ../sources/banc.json ..)" >> "$GITHUB_OUTPUT"
       - id: version
         name: Dernière release de Bonk
         env:

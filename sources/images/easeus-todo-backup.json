@@ -1,0 +1,14 @@
+[
+ {
+  "id": "easeus-todo-backup-x86_64",
+  "name": "EaseUS Todo Backup",
+  "version": "18.0.0",
+  "channel": "stable",
+  "released": "2025-12-09",
+  "arch": "x86_64",
+  "homepage": "https://www.easeus.com/backup-software/tb-free.html",
+  "official_page": "https://www.easeus.com/backup-software/tb-free.html",
+  "note": "Its rescue media is made by the publisher's application.",
+  "kind": "rescue"
+ }
+]

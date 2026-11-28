@@ -6,6 +6,7 @@ from unittest import mock
 
 from catalogue import empreintes, reseau, sources
 from donnees_essai import HASH_A, HASH_B, SOURCE
+from catalogue.image_sources import image_sources
 
 
 class Resolving(unittest.TestCase):
@@ -136,7 +137,7 @@ class Signed(unittest.TestCase):
             self.resolve(refuse)
 
     def test_a_pinned_key_exists_for_every_signer(self):
-        sources = json.loads((Path(__file__).resolve().parents[1] / "sources/images.json").read_text())
+        sources = image_sources(Path(__file__).resolve().parents[1])
         keys = Path(__file__).resolve().parents[1] / "keys/editeurs"
         for signer in {s["signature"]["signer"] for s in sources if "signer" in s.get("signature", {})}:
             self.assertTrue((keys / f"{signer}.asc").is_file(), signer)

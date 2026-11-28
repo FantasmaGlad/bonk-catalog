@@ -1,0 +1,16 @@
+[
+ {
+  "id": "midnightbsd-4-amd64-memstick",
+  "name": "MidnightBSD",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.midnightbsd.org/",
+  "base": "https://discovery.midnightbsd.org/ftp/releases/amd64/ISO-IMAGES/4.0.8/",
+  "pattern": "MidnightBSD-(4\\.\\d+\\.\\d+)--amd64-memstick\\.img",
+  "sums": "CHECKSUM.SHA256",
+  "edition": "memstick",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

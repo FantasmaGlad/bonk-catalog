@@ -1,0 +1,30 @@
+[
+ {
+  "id": "deepin-25-x86_64",
+  "name": "deepin",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.deepin.org/en/",
+  "base": "https://cdimage.deepin.com/releases/25.3.0/amd64/",
+  "pattern": "deepin-desktop-community-(25(?:\\.\\d+)*)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "edition": "community",
+  "desktop": "deepin",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "deepin-25-aarch64",
+  "name": "deepin",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.deepin.org/en/",
+  "base": "https://cdimage.deepin.com/releases/25.3.0/arm64/",
+  "pattern": "deepin-desktop-community-(25(?:\\.\\d+)*)-arm64\\.iso",
+  "sums": "SHA256SUMS",
+  "edition": "community",
+  "desktop": "deepin",
+  "kind": "live",
+  "media": "usb"
+ }
+]

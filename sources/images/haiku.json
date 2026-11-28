@@ -1,0 +1,15 @@
+[
+ {
+  "id": "haiku-r1beta6-x86_64",
+  "name": "Haiku",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.haiku-os.org/",
+  "version": "R1 beta 6",
+  "pattern": "(?P<url>https://\\S+/haiku-r1beta6-x86_64-anyboot\\.iso)",
+  "hash_suffix": ".sha256",
+  "kind": "live",
+  "media": "usb",
+  "latest": "https://haiku-release.cdn.haiku-os.org/r1beta6/haiku-r1beta6-x86_64-anyboot.iso"
+ }
+]

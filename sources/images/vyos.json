@@ -1,0 +1,15 @@
+[
+ {
+  "id": "vyos-stream-x86_64",
+  "name": "VyOS Stream",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://vyos.net/get/stream/",
+  "page": "https://vyos.net/get/stream/",
+  "pattern": "(?P<url>https://community-downloads\\.vyos\\.dev/stream/(?P<version>[\\w.-]+)/vyos-[\\w.-]+-generic-amd64\\.iso)\"",
+  "note": "Hash computed from the publisher's file.",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]

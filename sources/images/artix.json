@@ -1,0 +1,30 @@
+[
+ {
+  "id": "artix-plasma-openrc-x86_64",
+  "name": "Artix Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://artixlinux.org/",
+  "base": "https://download.artixlinux.org/iso/",
+  "pattern": "artix-plasma-openrc-(\\d{8})-x86_64\\.iso",
+  "sums": "sha256sums",
+  "edition": "plasma-openrc",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "artix-xfce-openrc-x86_64",
+  "name": "Artix Linux",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://artixlinux.org/",
+  "base": "https://download.artixlinux.org/iso/",
+  "pattern": "artix-xfce-openrc-(\\d{8})-x86_64\\.iso",
+  "sums": "sha256sums",
+  "edition": "xfce-openrc",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb"
+ }
+]

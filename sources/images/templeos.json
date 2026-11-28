@@ -1,0 +1,15 @@
+[
+ {
+  "id": "templeos-5.03-x86_64",
+  "name": "TempleOS",
+  "version": "5.03",
+  "channel": "end_of_life",
+  "arch": "x86_64",
+  "homepage": "https://templeos.org/",
+  "direct": "https://templeos.org/Downloads/TempleOS.ISO",
+  "usb_boot": false,
+  "note": "CD or virtual machine only: the file has no USB boot sector. Hash computed from the publisher's file; it matches the MD5 the publisher lists.",
+  "kind": "installer",
+  "media": "optical"
+ }
+]

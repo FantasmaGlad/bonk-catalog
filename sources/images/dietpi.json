@@ -1,0 +1,47 @@
+[
+ {
+  "id": "dietpi-nativepc-x86_64",
+  "name": "DietPi",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://dietpi.com/",
+  "edition": "native PC UEFI",
+  "page": "https://dietpi.com/downloads/images/",
+  "pattern": "href=\"(?P<url>DietPi_NativePC-UEFI-x86_64-(?P<version>Trixie)\\.img\\.xz)\"",
+  "url_prefix": "https://dietpi.com/downloads/images/",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "usb"
+ },
+ {
+  "id": "dietpi-rpi5-aarch64",
+  "name": "DietPi",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://dietpi.com/",
+  "edition": "Raspberry Pi 5",
+  "page": "https://dietpi.com/downloads/images/",
+  "pattern": "href=\"(?P<url>DietPi_RPi5-ARMv8-(?P<version>Trixie)\\.img\\.xz)\"",
+  "url_prefix": "https://dietpi.com/downloads/images/",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
+ },
+ {
+  "id": "dietpi-rpi234-aarch64",
+  "name": "DietPi",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://dietpi.com/",
+  "edition": "Raspberry Pi 2 to 4",
+  "page": "https://dietpi.com/downloads/images/",
+  "pattern": "href=\"(?P<url>DietPi_RPi234-ARMv8-(?P<version>Trixie)\\.img\\.xz)\"",
+  "url_prefix": "https://dietpi.com/downloads/images/",
+  "hash_suffix": ".sha256",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
+ }
+]

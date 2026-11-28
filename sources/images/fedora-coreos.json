@@ -1,0 +1,26 @@
+[
+ {
+  "id": "fedora-coreos-stable-x86_64",
+  "name": "Fedora CoreOS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://fedoraproject.org/coreos/",
+  "page": "https://builds.coreos.fedoraproject.org/streams/stable.json",
+  "pattern": "\"location\": \"(?P<url>https://builds\\.coreos\\.fedoraproject\\.org/prod/streams/stable/builds/(?P<version>[\\d.]+)/x86_64/fedora-coreos-[\\d.]+-live-iso\\.x86_64\\.iso)\",\\s*\"signature\": \"[^\"]*\",\\s*\"sha256\": \"(?P<sha256>[0-9a-f]{64})\"",
+  "desktop": "none",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "fedora-coreos-stable-aarch64",
+  "name": "Fedora CoreOS",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://fedoraproject.org/coreos/",
+  "page": "https://builds.coreos.fedoraproject.org/streams/stable.json",
+  "pattern": "\"location\": \"(?P<url>https://builds\\.coreos\\.fedoraproject\\.org/prod/streams/stable/builds/(?P<version>[\\d.]+)/aarch64/fedora-coreos-[\\d.]+-live-iso\\.aarch64\\.iso)\",\\s*\"signature\": \"[^\"]*\",\\s*\"sha256\": \"(?P<sha256>[0-9a-f]{64})\"",
+  "desktop": "none",
+  "kind": "live",
+  "media": "usb"
+ }
+]

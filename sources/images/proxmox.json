@@ -1,0 +1,28 @@
+[
+ {
+  "id": "proxmox-ve-9-x86_64",
+  "name": "Proxmox VE",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.proxmox.com/",
+  "base": "https://enterprise.proxmox.com/iso/",
+  "pattern": "proxmox-ve_(9\\.\\d+-\\d+)\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "proxmox-ve-8-x86_64",
+  "name": "Proxmox VE",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.proxmox.com/",
+  "base": "https://enterprise.proxmox.com/iso/",
+  "pattern": "proxmox-ve_(8\\.\\d+-\\d+)\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ }
+]
