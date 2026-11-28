@@ -79,6 +79,12 @@ def arguments():
     parser.add_argument("--proofs", type=Path, help="boot proofs written by the weekly bench")
     parser.add_argument("--coverage", type=Path, help="vault families of the ISOs, measured by the weekly bench")
     parser.add_argument(
+        "--vault-families",
+        type=Path,
+        required=True,
+        help="families.json of Bonk's latest release, written by bonk_sources.py",
+    )
+    parser.add_argument(
         "--repository",
         default=os.environ.get("GITHUB_REPOSITORY"),
         help="owner/name whose bench runs a boot proof must cite",
@@ -116,7 +122,7 @@ def main():
         return 1
     hashes = copy_icons(root, families, args.output)
     previous = previous_catalog(args.previous)
-    vault_families = json.loads((root / "sources/vault.json").read_text())
+    vault_families = json.loads(args.vault_families.read_text())
     proofs, proof_failures = bench_data(args, vault_families)
     catalog, failures = build(
         sources, families, hashes, previous, int(time.time()),

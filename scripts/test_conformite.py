@@ -48,7 +48,7 @@ class Reader(unittest.TestCase):
 
 
 
-VAULT = json.loads((Path(__file__).resolve().parent.parent / "sources/vault.json").read_text())
+DEBIAN = {"id": "debian_live", "name": "Debian live", "detect": [["live/vmlinuz", "live/initrd.img"]], "kernel": "live/vmlinuz", "initrd": "live/initrd.img", "options": "boot=live components findiso={path}"}
 
 
 def vault_errors(families):
@@ -56,11 +56,11 @@ def vault_errors(families):
 
 
 class VaultFamilies(unittest.TestCase):
-    def test_the_published_families_pass(self):
-        self.assertEqual(vault_errors(VAULT), [])
+    def test_a_family_as_bonk_publishes_it_passes(self):
+        self.assertEqual(vault_errors([DEBIAN]), [])
 
     def test_a_value_that_could_leave_the_menu_is_refused(self):
-        debian = VAULT[0]
+        debian = DEBIAN
         cases = {
             "identifier": dict(debian, id="Debian"),
             "name": dict(debian, name='Debian" ; reboot'),
