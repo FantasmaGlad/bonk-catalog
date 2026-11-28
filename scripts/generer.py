@@ -9,6 +9,7 @@ reported, so one publisher's outage neither removes an image nor publishes an un
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,7 @@ from catalogue.construction import build, previous_catalog
 from catalogue.banc import bench_errors
 from catalogue.controles import source_errors
 from catalogue.empreintes import hash_url
+from catalogue.proofs import checked_coverage, checked_proofs
 from catalogue.page import index_page
 from catalogue.veille import newer_releases
 
@@ -76,7 +78,24 @@ def arguments():
     parser.add_argument("--grub", action="store_true", help="add GRUB for the vault (built or reused)")
     parser.add_argument("--proofs", type=Path, help="boot proofs written by the weekly bench")
     parser.add_argument("--coverage", type=Path, help="vault families of the ISOs, measured by the weekly bench")
+    parser.add_argument(
+        "--repository",
+        default=os.environ.get("GITHUB_REPOSITORY"),
+        help="owner/name whose bench runs a boot proof must cite",
+    )
     return parser.parse_args()
+
+
+def bench_data(args, vault_families):
+    """Boot proofs and vault coverage of the right shape; the bench branch is not trusted blindly."""
+    if args.proofs and not args.repository:
+        sys.exit("--proofs needs --repository or GITHUB_REPOSITORY")
+    proofs, proof_failures = checked_proofs(json.loads(args.proofs.read_text()), args.repository) if args.proofs else ({}, [])
+    families = {family["id"] for family in vault_families}
+    coverage, coverage_failures = (
+        checked_coverage(json.loads(args.coverage.read_text()), families) if args.coverage else ({}, [])
+    )
+    return (proofs, coverage), proof_failures + coverage_failures
 
 
 def invalid(errors):
@@ -97,16 +116,16 @@ def main():
         return 1
     hashes = copy_icons(root, families, args.output)
     previous = previous_catalog(args.previous)
-    proofs = json.loads(args.proofs.read_text()) if args.proofs else {}
-    coverage = json.loads(args.coverage.read_text()) if args.coverage else {}
+    vault_families = json.loads((root / "sources/vault.json").read_text())
+    proofs, proof_failures = bench_data(args, vault_families)
     catalog, failures = build(
         sources, families, hashes, previous, int(time.time()),
         (lambda *_: "0" * 64) if args.no_compute else hash_url,
-        proofs,
-        coverage,
+        *proofs,
     )
+    failures += proof_failures
     catalog["taxonomy"] = taxonomy
-    catalog["vault_families"] = json.loads((root / "sources/vault.json").read_text())
+    catalog["vault_families"] = vault_families
     if args.grub:
         add_grub(catalog, args.output, previous, failures)
     if not any("url" in image for image in catalog["images"]):
