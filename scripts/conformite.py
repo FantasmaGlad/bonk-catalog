@@ -8,7 +8,7 @@ SHA256 = re.compile(r"[0-9a-fA-F]{64}")
 FAMILY_ID = re.compile(r"[a-z][a-z0-9_]{0,31}")
 FAMILY_NAME = re.compile(r"[A-Za-z0-9 ,.()+_-]{1,48}")
 LABEL_PREFIX = re.compile(r"[A-Za-z0-9_-]{1,32}")
-PATH_PART = re.compile(r"[A-Za-z0-9._-]+")
+PATH_PART = re.compile(r"[A-Za-z0-9._*-]+")
 TOKEN = re.compile(r"[A-Za-z0-9._:/=+,-]{1,200}")
 PLACEHOLDERS = ("{path}", "{label}", "{offset}", "{vault}", "{bonk}", "{cpu}")
 
@@ -52,9 +52,16 @@ def image_errors(image):
             yield "sha256 must be 64 hexadecimal characters"
 
 
+# One `*` in the file name, for a kernel named after its version: GRUB expands it.
 def vault_path(path, cpu):
     plain = path.replace("{cpu}", "x") if cpu else path
-    return bool(plain) and all(part != ".." and PATH_PART.fullmatch(part) for part in plain.split("/"))
+    folder = plain.rpartition("/")[0]
+    return (
+        bool(plain)
+        and plain.count("*") <= 1
+        and "*" not in folder
+        and all(part != ".." and PATH_PART.fullmatch(part) for part in plain.split("/"))
+    )
 
 
 def vault_token(token):

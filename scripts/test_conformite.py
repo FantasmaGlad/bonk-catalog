@@ -56,6 +56,18 @@ def vault_errors(families):
 
 
 class VaultFamilies(unittest.TestCase):
+    def test_a_kernel_named_after_its_version(self):
+        cases = [
+            ("live/vmlinuz-*", True),
+            ("live/vmlinuz", True),
+            ("live/*/vmlinuz", False),
+            ("live/vmlinuz-*-*", False),
+            ("../live/vmlinuz-*", False),
+        ]
+        for path, valid in cases:
+            family = dict(DEBIAN, detect=[[path]], kernel=path)
+            self.assertEqual(vault_errors([family]) == [], valid, path)
+
     def test_a_family_as_bonk_publishes_it_passes(self):
         self.assertEqual(vault_errors([DEBIAN]), [])
 
