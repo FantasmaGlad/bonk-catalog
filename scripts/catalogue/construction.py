@@ -27,9 +27,6 @@ STALE_DAYS = 30
 WORKERS = 8
 
 
-PUBLIC_KEYS = [Path(__file__).resolve().parents[2] / "keys" / name for name in ("courante.pub.pem", "secours.pub.pem")]
-
-
 # Publisher servers drop requests now and then: a network error is tried once more after this pause.
 RETRY_PAUSE = 20
 
@@ -49,7 +46,7 @@ def signed(manifest, signature, keys):
         )
 
 
-def previous_catalog(urls, keys=PUBLIC_KEYS):
+def previous_catalog(urls, keys):
     """The first that answers with a valid signature: its hashes are carried into the new catalog."""
     for url in urls or ():
         try:

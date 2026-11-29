@@ -110,8 +110,8 @@ class Families(unittest.TestCase):
         with mock.patch.object(construction, "fetch_bytes", side_effect=fetch), mock.patch.object(
             construction, "signed", return_value=True
         ):
-            self.assertEqual(construction.previous_catalog(["https://c/v2/", "https://c/v1/"]), {"images": []})
-            self.assertEqual(construction.previous_catalog(None), {})
+            self.assertEqual(construction.previous_catalog(["https://c/v2/", "https://c/v1/"], []), {"images": []})
+            self.assertEqual(construction.previous_catalog(None, []), {})
 
     def test_only_a_signed_previous_catalog_is_trusted(self):
         with tempfile.TemporaryDirectory() as folder:
