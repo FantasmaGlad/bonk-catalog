@@ -103,7 +103,7 @@ def index_page(catalog, updates=()):
 <dt>Catalog</dt><dd><a href="/v2/catalog.json">/v2/catalog.json</a></dd>
 <dt>Updates</dt><dd><a href="/v2/updates.json">/v2/updates.json</a> (newer releases found at publishers, not yet in the catalog)</dd>
 <dt>Signature</dt><dd><a href="/v2/catalog.json.sig">/v2/catalog.json.sig</a> (Ed25519, over the exact bytes)</dd>
-<dt>Keys</dt><dd><a href="https://github.com/FantasmaGlad/bonk-catalog/tree/main/keys">keys/</a></dd>
+<dt>Keys</dt><dd><a href="https://github.com/FantasmaGlad/Bonk/blob/main/crates/bonk-catalog/src/manifest/trusted-keys.txt">trusted-keys.txt</a> (in Bonk)</dd>
 <dt>Published</dt><dd>{day(catalog["sequence"])}</dd>
 <dt>Expires</dt><dd>{day(catalog["expires_unix"])}</dd>
 <dt>Content</dt><dd>{len(catalog["images"])} images, {len(catalog["families"])} systems</dd>

@@ -19,6 +19,7 @@ from pathlib import Path
 import grub
 from conformite import catalog_errors
 
+from bonk_sources import key_files
 from catalogue.construction import build, previous_catalog
 from catalogue.banc import bench_errors
 from catalogue.controles import source_errors
@@ -80,10 +81,10 @@ def arguments():
     parser.add_argument("--proofs", type=Path, help="boot proofs written by the weekly bench")
     parser.add_argument("--coverage", type=Path, help="vault families of the ISOs, measured by the weekly bench")
     parser.add_argument(
-        "--vault-families",
+        "--bonk",
         type=Path,
         required=True,
-        help="families.json of Bonk's latest release, written by bonk_sources.py",
+        help="vault families and trusted keys of Bonk's latest release, written by bonk_sources.py",
     )
     parser.add_argument(
         "--repository",
@@ -122,8 +123,8 @@ def main():
     if invalid(source_errors(families, sources, taxonomy) + list(bench_errors(bench, {source["id"] for source in sources}))):
         return 1
     hashes = copy_icons(root, families, args.output)
-    previous = previous_catalog(args.previous)
-    vault_families = json.loads(args.vault_families.read_text())
+    previous = previous_catalog(args.previous, key_files(args.bonk))
+    vault_families = json.loads((args.bonk / "vault-families.json").read_text())
     proofs, proof_failures = bench_data(args, vault_families)
     catalog, failures = build(
         sources, families, hashes, previous, int(time.time()),
