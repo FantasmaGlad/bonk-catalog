@@ -1,4 +1,5 @@
 import os
+import threading
 import urllib.request
 from email.utils import parsedate_to_datetime
 
@@ -33,6 +34,24 @@ def fetch_bytes(url):
 
 def fetch_text(url):
     return fetch_bytes(url).decode("utf-8", "replace")
+
+
+class Memo:
+    """One request per address in a publication, even side by side; a failure is not kept, so a retry asks again."""
+
+    def __init__(self, read):
+        self.read = read
+        self.lock = threading.Lock()
+        self.locks = {}
+        self.values = {}
+
+    def __call__(self, url):
+        with self.lock:
+            address_lock = self.locks.setdefault(url, threading.Lock())
+        with address_lock:
+            if url not in self.values:
+                self.values[url] = self.read(url)
+            return self.values[url]
 
 
 def reachable(url):

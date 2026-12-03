@@ -9,7 +9,7 @@ from pathlib import Path
 
 from catalogue.controles import FAMILY_OPTIONAL
 from catalogue.empreintes import hash_url
-from catalogue.reseau import SourceError, fetch_bytes
+from catalogue.reseau import Memo, SourceError, fetch_bytes, fetch_text
 from catalogue.couverture import vault_of
 from catalogue.sources import resolve
 
@@ -65,11 +65,15 @@ def build(sources, families, icon_hashes, previous, now, compute=hash_url, proof
     kept = {image["id"]: image for image in previous.get("images", [])}
     images, failures = [], []
     today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    read_text, read_bytes = Memo(fetch_text), Memo(fetch_bytes)
 
     def attempt(source):
         for retry in (True, False):
             try:
-                return resolve(source, previous=kept.get(source["id"]), compute=compute), None
+                previous_image = kept.get(source["id"])
+                return resolve(
+                    source, fetch=read_text, fetch_raw=read_bytes, previous=previous_image, compute=compute
+                ), None
             except OSError as error:
                 if not retry:
                     return None, error
