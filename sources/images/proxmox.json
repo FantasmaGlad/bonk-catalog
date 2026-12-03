@@ -13,9 +13,22 @@
   "media": "usb"
  },
  {
-  "id": "proxmox-ve-8-x86_64",
+  "id": "proxmox-ve-9-aarch64",
   "name": "Proxmox VE",
   "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.proxmox.com/",
+  "base": "https://enterprise.proxmox.com/iso/",
+  "pattern": "proxmox-ve_(9\\.\\d+-\\d+)-arm64\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "proxmox-ve-8-x86_64",
+  "name": "Proxmox VE",
+  "channel": "end_of_life",
   "arch": "x86_64",
   "homepage": "https://www.proxmox.com/",
   "base": "https://enterprise.proxmox.com/iso/",
@@ -23,6 +36,7 @@
   "sums": "SHA256SUMS",
   "desktop": "none",
   "kind": "installer",
-  "media": "usb"
+  "media": "usb",
+  "note": "Proxmox VE 8 support ended in August 2026."
  }
 ]

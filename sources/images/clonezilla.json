@@ -12,5 +12,19 @@
   "desktop": "none",
   "media": "usb",
   "kind": "rescue"
+ },
+ {
+  "id": "clonezilla-live-alternative-x86_64",
+  "name": "Clonezilla Live",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://clonezilla.org/",
+  "base": "https://free.nchc.org.tw/clonezilla-live/alternative/stable/",
+  "pattern": "clonezilla-live-(\\d{8}-[a-z]+)-amd64\\.iso",
+  "sums": "SHA256SUMS",
+  "edition": "alternative",
+  "desktop": "none",
+  "media": "usb",
+  "kind": "rescue"
  }
 ]
