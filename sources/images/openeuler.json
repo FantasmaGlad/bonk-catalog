@@ -206,5 +206,46 @@
   "hash_suffix": ".sha256sum",
   "kind": "installer",
   "media": "usb"
+ },
+ {
+  "id": "openeuler-26.09-devstation-everything-x86_64",
+  "name": "openEuler",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.openeuler.org/en/",
+  "page": "https://repo.openeuler.org/openEuler-26.09/ISO/x86_64/",
+  "pattern": "href=\"(?P<url>openEuler-(?P<version>26\\.09)-DevStation-everything-x86_64-dvd\\.iso)\"",
+  "url_prefix": "https://repo.openeuler.org/openEuler-26.09/ISO/x86_64/",
+  "edition": "devstation everything",
+  "hash_suffix": ".sha256sum",
+  "kind": "installer",
+  "media": "usb"
+ },
+ {
+  "id": "openeuler-${slug}-raspberrypi-aarch64",
+  "name": "openEuler",
+  "arch": "aarch64",
+  "homepage": "https://www.openeuler.org/en/",
+  "page": "https://repo.openeuler.org/openEuler-${release}/raspi_img/",
+  "pattern": "href=\"(?P<url>openEuler-(?P<version>${version_pattern})-raspi-aarch64\\.img\\.xz)\"",
+  "url_prefix": "https://repo.openeuler.org/openEuler-${release}/raspi_img/",
+  "edition": "raspberry pi",
+  "hash_suffix": ".sha256sum",
+  "kind": "preinstalled",
+  "media": "sd",
+  "variants": [
+   {
+    "slug": "24.03-lts-sp4",
+    "release": "24.03-LTS-SP4",
+    "version_pattern": "24\\.03-LTS-SP4",
+    "channel": "lts"
+   },
+   {
+    "slug": "26.09",
+    "release": "26.09",
+    "version_pattern": "26\\.09",
+    "channel": "stable"
+   }
+  ]
  }
 ]
