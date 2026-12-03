@@ -277,5 +277,213 @@
   "kind": "netinst",
   "media": "optical",
   "vault": true
+ },
+ {
+  "id": "rockylinux-10-${edition}-${arch}",
+  "name": "Rocky Linux",
+  "channel": "lts",
+  "homepage": "https://rockylinux.org/",
+  "base": "https://download.rockylinux.org/pub/rocky/10/live/${arch}/",
+  "pattern": "Rocky-(10\\.\\d+)-${file}-${arch}-\\d+\\.\\d+\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "aarch64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-workstation",
+    "arch": "x86_64",
+    "file": "Workstation",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation",
+    "arch": "aarch64",
+    "file": "Workstation",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation-lite",
+    "arch": "x86_64",
+    "file": "Workstation-Lite",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation-lite",
+    "arch": "aarch64",
+    "file": "Workstation-Lite",
+    "desktop": "gnome"
+   }
+  ]
+ },
+ {
+  "id": "rockylinux-9-${edition}-${arch}",
+  "name": "Rocky Linux",
+  "channel": "lts",
+  "homepage": "https://rockylinux.org/",
+  "base": "https://download.rockylinux.org/pub/rocky/9/live/${arch}/",
+  "pattern": "Rocky-(9\\.\\d+)-${file}-${arch}-\\d+\\.\\d+\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-cinnamon",
+    "arch": "x86_64",
+    "file": "Cinnamon",
+    "desktop": "cinnamon"
+   },
+   {
+    "edition": "live-cinnamon",
+    "arch": "aarch64",
+    "file": "Cinnamon",
+    "desktop": "cinnamon"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "aarch64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "x86_64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "aarch64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-workstation",
+    "arch": "x86_64",
+    "file": "Workstation",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation",
+    "arch": "aarch64",
+    "file": "Workstation",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation-lite",
+    "arch": "x86_64",
+    "file": "Workstation-Lite",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation-lite",
+    "arch": "aarch64",
+    "file": "Workstation-Lite",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "x86_64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "aarch64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
+  "id": "rockylinux-8-${edition}-${arch}",
+  "name": "Rocky Linux",
+  "channel": "lts",
+  "homepage": "https://rockylinux.org/",
+  "base": "https://download.rockylinux.org/pub/rocky/8/live/${arch}/",
+  "pattern": "Rocky-(8\\.\\d+)-${file}-${arch}-\\d+\\.\\d+\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "x86_64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-workstation",
+    "arch": "x86_64",
+    "file": "Workstation",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-workstation-lite",
+    "arch": "x86_64",
+    "file": "Workstation-Lite",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "x86_64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
+  "id": "rockylinux-${release}-${edition}-${arch}",
+  "name": "Rocky Linux",
+  "channel": "lts",
+  "homepage": "https://rockylinux.org/",
+  "base": "https://download.rockylinux.org/pub/rocky/${release}/images/${arch}/",
+  "pattern": "Rocky-${release}-SBC-${file}-(${release}\\.\\d+)-\\d+\\.\\d+\\.${arch}\\.raw\\.xz",
+  "sums": "CHECKSUM",
+  "kind": "preinstalled",
+  "media": "sd",
+  "variants": [
+   {
+    "release": "10",
+    "edition": "raspberrypi",
+    "arch": "aarch64",
+    "file": "RaspberryPi"
+   },
+   {
+    "release": "9",
+    "edition": "raspberrypi",
+    "arch": "aarch64",
+    "file": "RaspberryPi"
+   },
+   {
+    "release": "10",
+    "edition": "sbc-generic",
+    "arch": "riscv64",
+    "file": "Generic"
+   }
+  ]
  }
 ]
