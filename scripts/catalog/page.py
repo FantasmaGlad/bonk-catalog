@@ -1,7 +1,7 @@
 import html
 import time
 
-from catalogue.couverture import is_iso, summary
+from catalog.coverage import is_iso, summary
 
 
 def newer_section(updates):

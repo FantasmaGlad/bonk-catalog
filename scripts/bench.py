@@ -4,8 +4,8 @@ import json
 import sys
 from pathlib import Path
 
-from catalogue.banc import bench_errors, matrix, merge
-from catalogue.image_sources import image_sources
+from catalog.bench import bench_errors, matrix, merge
+from catalog.image_sources import image_sources
 
 
 def read_json(path, default):
@@ -46,18 +46,18 @@ def run_proofs(args):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(required=True)
-    command = commands.add_parser("matrice")
+    command = commands.add_parser("matrix")
     command.add_argument("bench")
     command.add_argument("root", help="repository root, whose sources/images/ lists the catalog")
     command.set_defaults(handler=run_matrix)
-    command = commands.add_parser("resultat")
+    command = commands.add_parser("result")
     command.add_argument("--image", required=True)
     command.add_argument("--firmware", required=True)
     command.add_argument("--ok", choices=["true", "false"], required=True)
     command.add_argument("--info")
     command.add_argument("--out", required=True)
     command.set_defaults(handler=run_result)
-    command = commands.add_parser("preuves")
+    command = commands.add_parser("proofs")
     command.add_argument("--bench", required=True)
     command.add_argument("--results", required=True)
     command.add_argument("--previous", required=True)

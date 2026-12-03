@@ -1,4 +1,4 @@
-name: securite-workflows
+name: workflow-security
 
 on:
   pull_request:
@@ -21,13 +21,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Récupérer le code
+      - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Installer actionlint
+      - name: Install actionlint
         run: pip install --quiet --require-hashes -r .github/pip/actionlint.txt
-      - name: Contrôler
+      - name: Check
         run: actionlint
 
   zizmor:
@@ -35,11 +35,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - name: Récupérer le code
+      - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Contrôler
+      - name: Check
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false

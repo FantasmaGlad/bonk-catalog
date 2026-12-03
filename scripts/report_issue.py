@@ -3,7 +3,7 @@ import json
 import subprocess
 import sys
 
-TITLE = "Sources du catalogue en échec"
+TITLE = "Catalog sources failing"
 
 
 def gh(*args, stdin=None):

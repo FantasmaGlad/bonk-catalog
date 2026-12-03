@@ -11,13 +11,13 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from catalogue.empreintes import version_key
+from catalog.hashes import version_key
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "sources/grub.json"
-EARLY = ROOT / "sources/grub/depart.cfg"
+EARLY = ROOT / "sources/grub/early.cfg"
 BUILD = ROOT / "scripts/grub-build.sh"
-KEY = ROOT / "keys/grub-signataire.asc"
+KEY = ROOT / "keys/grub-signer.asc"
 PUBLISHED = "https://catalog.bonk-os.app/v2/"
 ARCHIVE = re.compile(r"grub-(\d+\.\d+(?:\.\d+)?)\.tar\.xz(?![.\w])")
 # Removable-media names: the firmware of each processor loads its own.

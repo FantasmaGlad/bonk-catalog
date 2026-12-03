@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalogue.banc import bench_errors, matrix, merge, signer_of
+from catalog.bench import bench_errors, matrix, merge, signer_of
 
 DEBIAN = {
     "image": "debian",

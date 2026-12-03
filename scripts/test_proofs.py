@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalogue.proofs import checked_coverage, checked_proofs, coverage_errors, proof_errors
+from catalog.proofs import checked_coverage, checked_proofs, coverage_errors, proof_errors
 
 REPO = "owner/bonk-catalog"
 RUN = f"https://github.com/{REPO}/actions/runs/46006389572"

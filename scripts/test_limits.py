@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalogue.limits import ComputeBudget, Deferred, HostSlots, source_host
+from catalog.limits import ComputeBudget, Deferred, HostSlots, source_host
 
 
 class Hosts(unittest.TestCase):

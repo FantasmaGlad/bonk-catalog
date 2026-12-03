@@ -7,12 +7,12 @@ import tempfile
 import time
 from pathlib import Path
 
-from catalogue.controles import FAMILY_OPTIONAL
-from catalogue.empreintes import hash_url
-from catalogue.reseau import Memo, SourceError, fetch_bytes, fetch_text
-from catalogue.couverture import vault_of
-from catalogue.limits import ComputeBudget, Deferred, HostSlots
-from catalogue.sources import resolve
+from catalog.checks import FAMILY_OPTIONAL
+from catalog.coverage import vault_of
+from catalog.hashes import hash_url
+from catalog.limits import ComputeBudget, Deferred, HostSlots
+from catalog.network import Memo, SourceError, fetch_bytes, fetch_text
+from catalog.sources import resolve
 
 
 SCHEMA_VERSION = 2

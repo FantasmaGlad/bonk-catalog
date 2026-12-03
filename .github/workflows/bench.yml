@@ -1,0 +1,261 @@
+name: bench
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/bench.yml"
+      - "scripts/bench.py"
+      - "scripts/catalog/bench.py"
+      - "scripts/vault_coverage.py"
+      - "scripts/catalog/coverage.py"
+      - "scripts/published-bonk.sh"
+      - "sources/bench.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  list:
+    name: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: matrix
+        name: Images and firmware
+        working-directory: scripts
+        run: echo "matrix=$(python3 bench.py matrix ../sources/bench.json ..)" >> "$GITHUB_OUTPUT"
+      - id: version
+        name: Latest Bonk release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "version=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq .tagName)" >> "$GITHUB_OUTPUT"
+
+  boot:
+    name: ${{ matrix.image }} (${{ matrix.firmware }})
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.list.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The bench of the published release, as the users' Bonk writes the image.
+      - name: Bonk boot bench
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: FantasmaGlad/Bonk
+          ref: ${{ needs.list.outputs.version }}
+          path: bonk-source
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - id: bonk
+        name: Published Bonk, hash and attestation checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.list.outputs.version }}
+        run: |
+          bonk=$(scripts/published-bonk.sh "$VERSION")
+          echo "bonk=$bonk" >> "$GITHUB_OUTPUT"
+      - name: Install QEMU, SeaBIOS and OVMF
+        timeout-minutes: 15
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf
+      # Without KVM, software emulation would exceed the timeout on a desktop image.
+      - name: Open KVM to the runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - id: boot
+        name: Write and boot under QEMU
+        env:
+          IMAGE: ${{ matrix.image }}
+          FIRMWARE: ${{ matrix.firmware }}
+          LOADER: ${{ matrix.loader }}
+          PROOF: ${{ matrix.proof }}
+          OPTIONS: ${{ matrix.options }}
+          BONK: ${{ steps.bonk.outputs.bonk }}
+        run: |
+          work="$RUNNER_TEMP/bench"
+          mkdir -p "$work"
+          "$BONK" catalog download "$IMAGE" --cache-dir "$work/cache" --json --progress none > "$work/download.json"
+          image=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["download"]["path"])' "$work/download.json")
+          # A release without `bonk info <image>` proves the boot all the same.
+          "$BONK" info "$image" --json > "$work/info.json" || rm -f "$work/info.json"
+          "$BONK" write --simulate "$work/drive.img" --image "$IMAGE" --cache-dir "$work/cache" --yes --progress none
+          read -r -a options <<< "$OPTIONS"
+          python3 bonk-source/.github/scripts/demarrage-qemu.py "$work/drive.img" "$FIRMWARE" "$LOADER" "$PROOF" "$work" "${options[@]}"
+      - name: Result
+        if: always()
+        working-directory: scripts
+        env:
+          IMAGE: ${{ matrix.image }}
+          FIRMWARE: ${{ matrix.firmware }}
+          OK: ${{ steps.boot.outcome == 'success' }}
+        run: |
+          mkdir -p ../result
+          python3 bench.py result --image "$IMAGE" --firmware "$FIRMWARE" --ok "$OK" \
+            --info "$RUNNER_TEMP/bench/info.json" --out "../result/$IMAGE-$FIRMWARE.json"
+      - name: Keep the result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-${{ matrix.image }}-${{ matrix.firmware }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Keep the serial log and screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trace-${{ matrix.image }}-${{ matrix.firmware }}
+          path: |
+            ${{ runner.temp }}/bench/serie.log
+            ${{ runner.temp }}/bench/*.png
+          retention-days: 7
+
+  coverage:
+    name: vault coverage
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: bonk
+        name: Published Bonk, hash and attestation checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.list.outputs.version }}
+        run: |
+          bonk=$(scripts/published-bonk.sh "$VERSION")
+          echo "bonk=$bonk" >> "$GITHUB_OUTPUT"
+      - name: Previous measures
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin proofs > /dev/null || status=$?
+          case $status in
+            0) git fetch --depth 1 origin proofs && { git show FETCH_HEAD:vault.json > "$RUNNER_TEMP/previous.json" || echo '{}' > "$RUNNER_TEMP/previous.json"; } ;;
+            2) echo '{}' > "$RUNNER_TEMP/previous.json" ;;
+            *) exit "$status" ;;
+          esac
+      # Each ISO is read by range requests: only its directories and boot images travel.
+      - name: Vault families of each published ISO
+        working-directory: scripts
+        env:
+          BONK: ${{ steps.bonk.outputs.bonk }}
+        run: |
+          curl -fsS --retry 5 --retry-all-errors -o "$RUNNER_TEMP/catalog.json" https://catalog.bonk-os.app/v2/catalog.json
+          # Saves the signed catalog: bonk info then reads the vault families it serves, not only its own.
+          "$BONK" catalog list > /dev/null
+          python3 vault_coverage.py --catalog "$RUNNER_TEMP/catalog.json" --bonk "$BONK" \
+            --previous "$RUNNER_TEMP/previous.json" --date "$(date -u +%F)" --out "$RUNNER_TEMP/vault.json"
+      - name: Keep the measure
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: ${{ runner.temp }}/vault.json
+
+  proofs:
+    name: proofs
+    needs: [list, boot, coverage]
+    if: always() && needs.list.result == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: result-*
+          path: results
+          merge-multiple: true
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.coverage.result == 'success'
+        with:
+          name: coverage
+          path: coverage
+      - name: Previous proofs
+        run: |
+          status=0
+          git ls-remote --exit-code --heads origin proofs > /dev/null || status=$?
+          case $status in
+            0) git fetch --depth 1 origin proofs && git show FETCH_HEAD:boot.json > "$RUNNER_TEMP/previous.json" ;;
+            2) echo '{}' > "$RUNNER_TEMP/previous.json" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Gather the proofs
+        working-directory: scripts
+        env:
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 bench.py proofs --bench ../sources/bench.json --results ../results \
+            --previous "$RUNNER_TEMP/previous.json" --run "$RUN" --date "$(date -u +%F)" \
+            --out "$RUNNER_TEMP/boot.json" --failures "$RUNNER_TEMP/failures.json"
+      # Its own branch: main asks for a review and a check that a workflow's commit never triggers.
+      - name: Write to the proofs branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh auth setup-git
+          folder=$(mktemp -d)
+          git -C "$folder" init -q
+          git -C "$folder" remote add origin "https://github.com/$REPO"
+          if git -C "$folder" fetch -q --depth 1 origin proofs; then
+            git -C "$folder" checkout -q -b proofs FETCH_HEAD
+          else
+            git -C "$folder" checkout -q --orphan proofs
+          fi
+          cp "$RUNNER_TEMP/boot.json" "$folder/boot.json"
+          git -C "$folder" add boot.json
+          if [ -f coverage/vault.json ]; then
+            cp coverage/vault.json "$folder/vault.json"
+            git -C "$folder" add vault.json
+          fi
+          if git -C "$folder" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$folder" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore(proofs): record bench boots and vault coverage"
+          git -C "$folder" push -q origin HEAD:proofs
+      # A push made with the workflow token starts no workflow: the copy to GitLab is asked for here.
+      - name: Copy to GitLab
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run mirror.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Report failing boots
+        working-directory: scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 report_issue.py "$RUNNER_TEMP/failures.json" "Bench boots failing"

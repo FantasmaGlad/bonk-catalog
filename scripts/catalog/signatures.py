@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from catalogue.reseau import SourceError, fetch_bytes, fetch_text
+from catalog.network import SourceError, fetch_bytes, fetch_text
 
 
 PINNED_KEYS = Path(__file__).resolve().parents[2] / "keys" / "editeurs"

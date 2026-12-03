@@ -3,7 +3,7 @@
 import threading
 from urllib.parse import urlsplit
 
-from catalogue.reseau import SourceError
+from catalog.network import SourceError
 
 ADDRESS_KEYS = ("base", "folders", "page", "latest", "direct", "official_page")
 FWLINK_HOST = "go.microsoft.com"

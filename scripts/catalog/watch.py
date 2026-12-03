@@ -1,8 +1,8 @@
 import re
 import sys
 
-from catalogue.empreintes import find_in_listing, version_key
-from catalogue.reseau import SourceError, fetch_text
+from catalog.hashes import find_in_listing, version_key
+from catalog.network import SourceError, fetch_text
 
 
 DATED_BASE = re.compile(r"^(https://.+/)(\d+(?:\.\d+)*)/(.*)$")

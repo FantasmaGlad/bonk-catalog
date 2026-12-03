@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalogue import reseau, signatures
-from donnees_essai import HASH_A, HASH_B
+from catalog import network, signatures
+from fixtures import HASH_A, HASH_B
 
 
 class GpgvStatus(unittest.TestCase):
@@ -62,20 +62,20 @@ class RealSignatures(GpgHome):
 
     def test_a_changed_clearsigned_file_is_refused(self):
         signed = self.clearsign(f"{HASH_A}  a.iso\n").replace(HASH_A.encode(), HASH_B.encode())
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             signatures.verify_signed(signed, None, self.primary, keys=self.keys)
 
     def test_a_detached_signature_by_the_subkey_holds_for_its_primary_key(self):
         data = f"{HASH_A}  a.iso\n".encode()
         signature = self.gpg("--detach-sign", data=data, text=False).stdout
         self.assertEqual(signatures.verify_signed(data, signature, self.primary, keys=self.keys), data)
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             signatures.verify_signed(data + b"x", signature, self.primary, keys=self.keys)
 
     def test_another_key_is_refused(self):
         other = "0" * 40
         (self.keys / f"{other}.asc").write_bytes((self.keys / f"{self.primary}.asc").read_bytes())
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             signatures.verify_signed(self.clearsign("x\n"), None, other, keys=self.keys)
 
 
@@ -115,11 +115,11 @@ class FedoraKeys(GpgHome):
         self.assertEqual(signatures.fedora_signer("46", fetch_text=self.fail, fetch_raw=self.fail, pinned=pinned), self.fedora)
 
     def test_a_fingerprint_the_keyring_does_not_carry_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.signer("46", self.page("46", "A" * 40), self.keys)
 
     def test_a_key_of_another_release_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.signer("47", self.page("47", self.fedora), self.keys)
 
 

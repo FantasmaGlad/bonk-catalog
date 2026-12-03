@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalogue import page as catalogue_page
-from donnees_essai import SOURCE
+from catalog import page as catalog_page
+from fixtures import SOURCE
 
 
 class Page(unittest.TestCase):
@@ -19,16 +19,16 @@ class Page(unittest.TestCase):
                  "homepage": "https://example.org/", "official_page": "https://example.org/get"},
             ],
         }
-        page = catalogue_page.index_page(catalog)
+        page = catalog_page.index_page(catalog)
         self.assertIn('href="https://example.org/a.iso"', page)
         self.assertIn('href="https://example.org/get"', page)
         self.assertIn("<h2>Ubuntu &lt;LTS&gt;</h2>", page)
         self.assertNotIn("<h2>Debian</h2>", page)
         self.assertIn("1970-01-02", page)
-        self.assertIn("stale, last read 1970-01-01", catalogue_page.index_page(dict(catalog, images=[dict(catalog["images"][0], status="stale", checked="1970-01-01")])))
+        self.assertIn("stale, last read 1970-01-01", catalog_page.index_page(dict(catalog, images=[dict(catalog["images"][0], status="stale", checked="1970-01-01")])))
         self.assertNotIn("<script", page)
         recognised = dict(catalog["images"][0], vault_family="ubuntu")
-        vault_page = catalogue_page.index_page(
+        vault_page = catalog_page.index_page(
             dict(catalog, images=[recognised, dict(recognised, id="x", url="https://example.org/x.iso", vault_family=None)],
                  vault_families=[{"id": "ubuntu", "name": "Ubuntu"}])
         )
@@ -36,14 +36,14 @@ class Page(unittest.TestCase):
         self.assertIn("<td>Ubuntu</td>", vault_page)
         self.assertIn("<td>not recognised</td>", vault_page)
         update = {"family": "ubuntu", "version": "26.10", "where": "https://example.org/26.10/"}
-        self.assertIn("ubuntu 26.10", catalogue_page.index_page(catalog, [update]))
+        self.assertIn("ubuntu 26.10", catalog_page.index_page(catalog, [update]))
 
 
 class Sizes(unittest.TestCase):
     def test_megabytes_under_a_gigabyte(self):
-        self.assertEqual(catalogue_page.size_label(17_350_656), "17 MB")
-        self.assertEqual(catalogue_page.size_label(400), "1 MB")
-        self.assertEqual(catalogue_page.size_label(8_191_000_000), "8.2 GB")
+        self.assertEqual(catalog_page.size_label(17_350_656), "17 MB")
+        self.assertEqual(catalog_page.size_label(400), "1 MB")
+        self.assertEqual(catalog_page.size_label(8_191_000_000), "8.2 GB")
 
 
 if __name__ == "__main__":

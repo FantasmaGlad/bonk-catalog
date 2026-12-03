@@ -11,7 +11,7 @@ import sys
 from base64 import b64encode
 from pathlib import Path
 
-from catalogue.reseau import fetch_bytes
+from catalog.network import fetch_bytes
 
 FAMILIES = "crates/bonk-core/src/vault/families.json"
 TRUSTED_KEYS = "crates/bonk-catalog/src/manifest/trusted-keys.txt"

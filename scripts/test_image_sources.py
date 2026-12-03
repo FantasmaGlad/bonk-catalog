@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from catalogue.image_sources import expand, image_sources
+from catalog.image_sources import expand, image_sources
 
 SOURCE = {
     "id": "fedora-${edition}-${arch}",

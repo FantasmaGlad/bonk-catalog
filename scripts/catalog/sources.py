@@ -3,9 +3,9 @@ from datetime import date
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote
 
-from catalogue.empreintes import find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, version_key
-from catalogue.reseau import SourceError, fetch_bytes, fetch_text, head, reachable, request
-from catalogue.signatures import signed_text, verify_signed
+from catalog.hashes import find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, version_key
+from catalog.network import SourceError, fetch_bytes, fetch_text, head, reachable, request
+from catalog.signatures import signed_text, verify_signed
 
 
 IMAGE_KEPT = (

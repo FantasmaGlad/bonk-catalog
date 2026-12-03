@@ -17,17 +17,17 @@ import time
 from pathlib import Path
 
 import grub
-from conformite import catalog_errors
+from conformance import catalog_errors
 
 from bonk_sources import key_files
-from catalogue.construction import build, previous_catalog
-from catalogue.banc import bench_errors
-from catalogue.controles import source_errors
-from catalogue.empreintes import hash_url
-from catalogue.image_sources import image_sources
-from catalogue.proofs import checked_coverage, checked_proofs
-from catalogue.page import index_page
-from catalogue.veille import newer_releases
+from catalog.bench import bench_errors
+from catalog.build import build, previous_catalog
+from catalog.checks import source_errors
+from catalog.hashes import hash_url
+from catalog.image_sources import image_sources
+from catalog.page import index_page
+from catalog.proofs import checked_coverage, checked_proofs
+from catalog.watch import newer_releases
 
 
 def copy_icons(root, families, output):
@@ -119,7 +119,7 @@ def main():
     sources = image_sources(root)
     families = json.loads((root / "sources/families.json").read_text())
     taxonomy = json.loads((root / "sources/taxonomy.json").read_text())
-    bench = json.loads((root / "sources/banc.json").read_text())
+    bench = json.loads((root / "sources/bench.json").read_text())
     if invalid(source_errors(families, sources, taxonomy) + list(bench_errors(bench, {source["id"] for source in sources}))):
         return 1
     hashes = copy_icons(root, families, args.output)

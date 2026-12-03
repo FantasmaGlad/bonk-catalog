@@ -4,9 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from couverture import bonk_info
+from vault_coverage import bonk_info
 
-from catalogue.couverture import is_iso, measure, merge, summary, vault_of
+from catalog.coverage import is_iso, measure, merge, summary, vault_of
 
 DAY = "2026-11-30"
 
