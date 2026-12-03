@@ -1,12 +1,11 @@
 [
  {
-  "id": "debian-13-netinst-x86_64",
+  "id": "debian-13-netinst-${arch}",
   "name": "Debian",
   "channel": "stable",
-  "arch": "x86_64",
   "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/",
-  "pattern": "debian-(13\\.\\d+\\.\\d+)-amd64-netinst\\.iso",
+  "base": "https://cdimage.debian.org/debian-cd/current/${dir}/iso-cd/",
+  "pattern": "debian-(13\\.\\d+\\.\\d+)-${dir}-netinst\\.iso",
   "edition": "netinst",
   "sums": "SHA256SUMS",
   "desktop": "choice",
@@ -15,17 +14,65 @@
   "signature": {
    "suffix": ".sign",
    "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   },
+   {
+    "arch": "riscv64",
+    "dir": "riscv64"
+   }
+  ]
  },
  {
-  "id": "debian-edu-13-netinst-x86_64",
+  "id": "debian-edu-13-${slug}-${arch}",
   "name": "Debian Edu",
   "channel": "stable",
-  "arch": "x86_64",
   "homepage": "https://wiki.debian.org/DebianEdu",
-  "base": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/",
-  "pattern": "debian-edu-(13\\.\\d+\\.\\d+)-amd64-netinst\\.iso",
-  "edition": "edu-netinst",
+  "base": "https://cdimage.debian.org/debian-cd/current/${dir}/iso-${disc}/",
+  "pattern": "debian-edu-(13\\.\\d+\\.\\d+)-${dir}-${file}\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "slug": "netinst",
+    "disc": "cd",
+    "file": "netinst",
+    "edition": "edu-netinst",
+    "kind": "netinst",
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "slug": "bd",
+    "disc": "bd",
+    "file": "BD-1",
+    "edition": "edu-BD",
+    "kind": "installer",
+    "arch": "x86_64",
+    "dir": "amd64"
+   }
+  ]
+ },
+ {
+  "id": "debian-13-mac-netinst-${arch}",
+  "name": "Debian",
+  "channel": "stable",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/debian-cd/current/${dir}/iso-cd/",
+  "pattern": "debian-mac-(13\\.\\d+\\.\\d+)-${dir}-netinst\\.iso",
+  "edition": "mac-netinst",
   "sums": "SHA256SUMS",
   "desktop": "choice",
   "kind": "netinst",
@@ -33,55 +80,24 @@
   "signature": {
    "suffix": ".sign",
    "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   }
+  ]
  },
  {
-  "id": "debian-13-netinst-aarch64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "aarch64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current/arm64/iso-cd/",
-  "pattern": "debian-(13\\.\\d+\\.\\d+)-arm64-netinst\\.iso",
-  "edition": "netinst",
-  "sums": "SHA256SUMS",
-  "desktop": "choice",
-  "kind": "netinst",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-netinst-riscv64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "riscv64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current/riscv64/iso-cd/",
-  "pattern": "debian-(13\\.\\d+\\.\\d+)-riscv64-netinst\\.iso",
-  "edition": "netinst",
-  "sums": "SHA256SUMS",
-  "desktop": "choice",
-  "kind": "netinst",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-gnome-x86_64",
+  "id": "debian-13-live-${flavour}-x86_64",
   "name": "Debian",
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://www.debian.org/",
   "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-gnome\\.iso",
-  "edition": "live gnome",
+  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-${flavour}\\.iso",
+  "edition": "live ${flavour}",
   "sums": "SHA256SUMS",
-  "desktop": "gnome",
   "kind": "live",
   "ram_mb": 1024,
   "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
@@ -89,107 +105,40 @@
   "signature": {
    "suffix": ".sign",
    "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-kde-x86_64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-kde\\.iso",
-  "edition": "live kde",
-  "sums": "SHA256SUMS",
-  "desktop": "kde",
-  "kind": "live",
-  "ram_mb": 1024,
-  "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-xfce-x86_64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-xfce\\.iso",
-  "edition": "live xfce",
-  "sums": "SHA256SUMS",
-  "desktop": "xfce",
-  "kind": "live",
-  "ram_mb": 1024,
-  "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-cinnamon-x86_64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-cinnamon\\.iso",
-  "edition": "live cinnamon",
-  "sums": "SHA256SUMS",
-  "desktop": "cinnamon",
-  "kind": "live",
-  "ram_mb": 1024,
-  "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-mate-x86_64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-mate\\.iso",
-  "edition": "live mate",
-  "sums": "SHA256SUMS",
-  "desktop": "mate",
-  "kind": "live",
-  "ram_mb": 1024,
-  "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-13-live-lxqt-x86_64",
-  "name": "Debian",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/",
-  "pattern": "debian-live-(13\\.\\d+\\.\\d+)-amd64-lxqt\\.iso",
-  "edition": "live lxqt",
-  "sums": "SHA256SUMS",
-  "desktop": "lxqt",
-  "kind": "live",
-  "ram_mb": 1024,
-  "ram_source": "https://www.debian.org/releases/stable/amd64/ch03s04.en.html",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
+  },
+  "variants": [
+   {
+    "flavour": "gnome",
+    "desktop": "gnome"
+   },
+   {
+    "flavour": "kde",
+    "desktop": "kde"
+   },
+   {
+    "flavour": "xfce",
+    "desktop": "xfce"
+   },
+   {
+    "flavour": "cinnamon",
+    "desktop": "cinnamon"
+   },
+   {
+    "flavour": "mate",
+    "desktop": "mate"
+   },
+   {
+    "flavour": "lxqt",
+    "desktop": "lxqt"
+   },
+   {
+    "flavour": "lxde",
+    "desktop": "lxde"
+   },
+   {
+    "flavour": "debian-junior"
+   }
+  ]
  },
  {
   "id": "debian-13-live-standard-x86_64",
@@ -210,13 +159,12 @@
   }
  },
  {
-  "id": "debian-13-dvd-x86_64",
+  "id": "debian-13-dvd-${arch}",
   "name": "Debian",
   "channel": "stable",
-  "arch": "x86_64",
   "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/",
-  "pattern": "debian-(13\\.\\d+\\.\\d+)-amd64-DVD-1\\.iso",
+  "base": "https://cdimage.debian.org/debian-cd/current/${dir}/iso-dvd/",
+  "pattern": "debian-(13\\.\\d+\\.\\d+)-${dir}-DVD-1\\.iso",
   "edition": "DVD",
   "sums": "SHA256SUMS",
   "desktop": "choice",
@@ -225,16 +173,53 @@
   "signature": {
    "suffix": ".sign",
    "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   },
+   {
+    "arch": "riscv64",
+    "dir": "riscv64"
+   }
+  ]
  },
  {
-  "id": "debian-12-netinst-x86_64",
+  "id": "debian-13-mini-${arch}",
+  "name": "Debian",
+  "channel": "stable",
+  "homepage": "https://www.debian.org/",
+  "base": "https://deb.debian.org/debian/dists/trixie/main/installer-${dir}/current/images/",
+  "pattern": "netboot/(mini)\\.iso",
+  "version": "13",
+  "edition": "netboot mini",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   }
+  ]
+ },
+ {
+  "id": "debian-12-netinst-${arch}",
   "name": "Debian",
   "channel": "lts",
-  "arch": "x86_64",
   "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable/amd64/iso-cd/",
-  "pattern": "debian-(12\\.\\d+\\.\\d+)-amd64-netinst\\.iso",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable/${dir}/iso-cd/",
+  "pattern": "debian-(12\\.\\d+\\.\\d+)-${dir}-netinst\\.iso",
   "edition": "netinst",
   "sums": "SHA256SUMS",
   "desktop": "choice",
@@ -243,7 +228,231 @@
   "signature": {
    "suffix": ".sign",
    "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386"
+   }
+  ]
+ },
+ {
+  "id": "debian-edu-12-${slug}-${arch}",
+  "name": "Debian Edu",
+  "channel": "lts",
+  "homepage": "https://wiki.debian.org/DebianEdu",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable/${dir}/iso-${disc}/",
+  "pattern": "debian-edu-(12\\.\\d+\\.\\d+)-${dir}-${file}\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "slug": "netinst",
+    "disc": "cd",
+    "file": "netinst",
+    "edition": "edu-netinst",
+    "kind": "netinst",
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "slug": "bd",
+    "disc": "bd",
+    "file": "BD-1",
+    "edition": "edu-BD",
+    "kind": "installer",
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "slug": "netinst",
+    "disc": "cd",
+    "file": "netinst",
+    "edition": "edu-netinst",
+    "kind": "netinst",
+    "arch": "i686",
+    "dir": "i386"
+   },
+   {
+    "slug": "bd",
+    "disc": "bd",
+    "file": "BD-1",
+    "edition": "edu-BD",
+    "kind": "installer",
+    "arch": "i686",
+    "dir": "i386"
+   }
+  ]
+ },
+ {
+  "id": "debian-12-mac-netinst-${arch}",
+  "name": "Debian",
+  "channel": "lts",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable/${dir}/iso-cd/",
+  "pattern": "debian-mac-(12\\.\\d+\\.\\d+)-${dir}-netinst\\.iso",
+  "edition": "mac-netinst",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386"
+   }
+  ]
+ },
+ {
+  "id": "debian-12-live-${flavour}-x86_64",
+  "name": "Debian",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable-live/amd64/iso-hybrid/",
+  "pattern": "debian-live-(12\\.\\d+\\.\\d+)-amd64-${flavour}\\.iso",
+  "edition": "live ${flavour}",
+  "sums": "SHA256SUMS",
+  "kind": "live",
+  "ram_mb": 1024,
+  "ram_source": "https://www.debian.org/releases/bookworm/amd64/ch03s04.en.html",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "flavour": "gnome",
+    "desktop": "gnome"
+   },
+   {
+    "flavour": "kde",
+    "desktop": "kde"
+   },
+   {
+    "flavour": "xfce",
+    "desktop": "xfce"
+   },
+   {
+    "flavour": "cinnamon",
+    "desktop": "cinnamon"
+   },
+   {
+    "flavour": "mate",
+    "desktop": "mate"
+   },
+   {
+    "flavour": "lxqt",
+    "desktop": "lxqt"
+   },
+   {
+    "flavour": "lxde",
+    "desktop": "lxde"
+   }
+  ]
+ },
+ {
+  "id": "debian-12-live-standard-x86_64",
+  "name": "Debian",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable-live/amd64/iso-hybrid/",
+  "pattern": "debian-live-(12\\.\\d+\\.\\d+)-amd64-standard\\.iso",
+  "edition": "live standard",
+  "sums": "SHA256SUMS",
+  "desktop": "none",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
   }
+ },
+ {
+  "id": "debian-12-dvd-${arch}",
+  "name": "Debian",
+  "channel": "lts",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldstable/${dir}/iso-dvd/",
+  "pattern": "debian-(12\\.\\d+\\.\\d+)-${dir}-DVD-1\\.iso",
+  "edition": "DVD",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "installer",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386"
+   }
+  ]
+ },
+ {
+  "id": "debian-11-netinst-${arch}",
+  "name": "Debian",
+  "channel": "end_of_life",
+  "homepage": "https://www.debian.org/",
+  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldoldstable/${dir}/iso-cd/",
+  "pattern": "debian-(11\\.\\d+\\.\\d+)-${dir}-netinst\\.iso",
+  "edition": "netinst",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "signature": {
+   "suffix": ".sign",
+   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
+  },
+  "note": "Debian 11 long term support ended on 31 August 2026.",
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64"
+   },
+   {
+    "arch": "aarch64",
+    "dir": "arm64"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386"
+   }
+  ]
  },
  {
   "id": "debian-10-netinst-x86_64",
@@ -271,24 +480,6 @@
   "homepage": "https://www.debian.org/",
   "base": "https://cdimage.debian.org/cdimage/archive/9.13.0/amd64/iso-cd/",
   "pattern": "debian-(9\\.13\\.0)-amd64-netinst\\.iso",
-  "edition": "netinst",
-  "sums": "SHA256SUMS",
-  "desktop": "choice",
-  "kind": "netinst",
-  "media": "usb",
-  "signature": {
-   "suffix": ".sign",
-   "signer": "DF9B9C49EAA9298432589D76DA87E80D6294BE9B"
-  }
- },
- {
-  "id": "debian-11-netinst-x86_64",
-  "name": "Debian",
-  "channel": "lts",
-  "arch": "x86_64",
-  "homepage": "https://www.debian.org/",
-  "base": "https://cdimage.debian.org/cdimage/archive/latest-oldoldstable/amd64/iso-cd/",
-  "pattern": "debian-(11\\.\\d+\\.\\d+)-amd64-netinst\\.iso",
   "edition": "netinst",
   "sums": "SHA256SUMS",
   "desktop": "choice",
