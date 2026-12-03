@@ -183,5 +183,39 @@ class ReadOnce(unittest.TestCase):
         self.assertEqual(sorted(fetched), ["https://mirror/SHA256SUMS", "https://mirror/SHA256SUMS.gpg"])
 
 
+class PublicationLoad(unittest.TestCase):
+    def test_a_host_never_sees_more_than_its_slots(self):
+        lock, running, peak = threading.Lock(), [0], [0]
+
+        def resolve(source, **_):
+            with lock:
+                running[0] += 1
+                peak[0] = max(peak[0], running[0])
+            time.sleep(0.05)
+            with lock:
+                running[0] -= 1
+            return {"id": source["id"], "url": "https://same.host/" + source["id"]}
+
+        sources = [dict(SOURCE, id=f"image-{n}", base="https://same.host/") for n in range(8)]
+        with mock.patch.object(construction, "resolve", side_effect=resolve):
+            catalog, _ = construction.build(sources, [], {}, {}, 100)
+        self.assertEqual(len(catalog["images"]), 8)
+        self.assertEqual(peak[0], construction.PER_HOST)
+
+    def test_an_image_past_the_hash_budget_waits_without_a_failure(self):
+        def resolve(source, compute, **_):
+            return {"id": source["id"], "url": "https://x/" + source["id"], "sha256": compute("https://x/" + source["id"])}
+
+        previous = {"images": [{"id": "image-2", "url": "https://x/old"}]}
+        sources = [dict(SOURCE, id=f"image-{n}") for n in range(3)]
+        with mock.patch.object(construction, "resolve", side_effect=resolve), mock.patch.object(
+            construction, "COMPUTE_LIMIT", 2
+        ), mock.patch.object(construction, "WORKERS", 1):
+            catalog, failures = construction.build(sources, [], {}, previous, 100, compute=lambda url: "a" * 64)
+        self.assertEqual(failures, [])
+        self.assertEqual([(i["id"], i["status"]) for i in catalog["images"]],
+                         [("image-0", "online"), ("image-1", "online"), ("image-2", "stale")])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,7 @@ from catalogue.controles import FAMILY_OPTIONAL
 from catalogue.empreintes import hash_url
 from catalogue.reseau import Memo, SourceError, fetch_bytes, fetch_text
 from catalogue.couverture import vault_of
+from catalogue.limits import ComputeBudget, Deferred, HostSlots
 from catalogue.sources import resolve
 
 
@@ -25,6 +26,14 @@ STALE_DAYS = 30
 
 
 WORKERS = 8
+
+
+# A publisher sees at most this many of its sources read at once.
+PER_HOST = 2
+
+
+# Whole images downloaded to compute a hash in one publication; at most an hour each.
+COMPUTE_LIMIT = 8
 
 
 # Publisher servers drop requests now and then: a network error is tried once more after this pause.
@@ -60,27 +69,40 @@ def previous_catalog(urls, keys):
     return {}
 
 
+def resolve_with_retry(source, previous, reads, compute):
+    for retry in (True, False):
+        try:
+            return resolve(source, fetch=reads[0], fetch_raw=reads[1], previous=previous, compute=compute), None
+        except OSError as error:
+            if not retry:
+                return None, error
+            time.sleep(RETRY_PAUSE)
+        except (SourceError, ValueError) as error:
+            return None, error
+    raise AssertionError("unreachable")
+
+
+def unresolved(source_id, error, old, now):
+    """What stays of a source not read this time: its last entry, and the failure to report."""
+    if isinstance(error, Deferred):
+        print(f"DEFERRED {source_id}: {error}", file=sys.stderr)
+        return (dict(old, status="stale") if old else None), None
+    age = stale_days(old, now) if old else 0
+    if old and age > STALE_DAYS:
+        return None, {"id": source_id, "error": f"{error}; removed after {age} days without a good read"}
+    return (dict(old, status="stale") if old else None), {"id": source_id, "error": str(error)}
+
+
 def build(sources, families, icon_hashes, previous, now, compute=hash_url, proofs=None, coverage=None):
     proofs, coverage = proofs or {}, coverage or {}
     kept = {image["id"]: image for image in previous.get("images", [])}
     images, failures = [], []
     today = time.strftime("%Y-%m-%d", time.gmtime(now))
-    read_text, read_bytes = Memo(fetch_text), Memo(fetch_bytes)
+    reads, slots, budget = (Memo(fetch_text), Memo(fetch_bytes)), HostSlots(PER_HOST), ComputeBudget(compute, COMPUTE_LIMIT)
 
     def attempt(source):
-        for retry in (True, False):
-            try:
-                previous_image = kept.get(source["id"])
-                return resolve(
-                    source, fetch=read_text, fetch_raw=read_bytes, previous=previous_image, compute=compute
-                ), None
-            except OSError as error:
-                if not retry:
-                    return None, error
-                time.sleep(RETRY_PAUSE)
-            except (SourceError, ValueError) as error:
-                return None, error
-        raise AssertionError("unreachable")
+        with slots(source):
+            return resolve_with_retry(source, kept.get(source["id"]), reads, budget)
 
     # Each source waits on its publisher's servers: read them side by side, in the sources' order.
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
@@ -91,14 +113,9 @@ def build(sources, families, icon_hashes, previous, now, compute=hash_url, proof
                 dict(image, status="online", checked=today, **boot_of(proofs, source["id"]), **vault_of(coverage, source["id"]))
             )
             continue
-        old = kept.get(source["id"])
-        age = stale_days(old, now) if old else 0
-        if old and age > STALE_DAYS:
-            failures.append({"id": source["id"], "error": f"{error}; removed after {age} days without a good read"})
-            continue
-        failures.append({"id": source["id"], "error": str(error)})
-        if old:
-            images.append(dict(old, status="stale"))
+        entry, failure = unresolved(source["id"], error, kept.get(source["id"]), now)
+        images += [entry] if entry else []
+        failures += [failure] if failure else []
     catalog = {
         "schema_version": SCHEMA_VERSION,
         # The clock only moves forward between runs: a mirror cannot pass off an older file.
