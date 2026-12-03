@@ -26,5 +26,19 @@
   "desktop": "pixel",
   "kind": "preinstalled",
   "media": "sd"
+ },
+ {
+  "id": "raspios-desktop-x86_64",
+  "name": "Raspberry Pi OS",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.raspberrypi.com/software/",
+  "edition": "desktop",
+  "latest": "https://downloads.raspberrypi.com/rpd_x86_latest",
+  "pattern": "(?P<url>https://\\S+/(?P<version>\\d{4}-\\d{2}-\\d{2})-raspios-\\S+-amd64\\.iso)",
+  "hash_suffix": ".sha256",
+  "desktop": "pixel",
+  "kind": "live",
+  "media": "usb"
  }
 ]
