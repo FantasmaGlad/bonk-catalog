@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
+import concurrent.futures
 import subprocess
+import threading
 import tempfile
 import time
 import unittest
@@ -131,6 +133,54 @@ class Families(unittest.TestCase):
             pages["https://c/"] = b'{"images": [{"id": "b"}]}'
             with mock.patch.object(construction, "fetch_bytes", side_effect=pages.__getitem__):
                 self.assertEqual(construction.previous_catalog(["https://c/"], [public]), {})
+
+
+class ReadOnce(unittest.TestCase):
+    def test_an_address_is_read_once_even_side_by_side(self):
+        calls = []
+        gate = threading.Event()
+
+        def read(url):
+            calls.append(url)
+            gate.wait(1)
+            return url.upper()
+
+        memo = reseau.Memo(read)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(memo, ["https://a/SUMS"] * 4 + ["https://b/SUMS"]))
+            gate.set()
+        self.assertEqual(results, ["HTTPS://A/SUMS"] * 4 + ["HTTPS://B/SUMS"])
+        self.assertEqual(sorted(calls), ["https://a/SUMS", "https://b/SUMS"])
+
+    def test_a_failure_is_not_kept(self):
+        answers = iter([OSError("reset"), "listing"])
+
+        def read(url):
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        memo = reseau.Memo(read)
+        with self.assertRaises(OSError):
+            memo("https://a/")
+        self.assertEqual(memo("https://a/"), "listing")
+
+    def test_sources_of_one_build_share_their_reads(self):
+        fetched = []
+
+        def resolve(source, fetch, fetch_raw, **_):
+            fetch("https://mirror/SHA256SUMS")
+            fetch_raw("https://mirror/SHA256SUMS.gpg")
+            return {"id": source["id"], "url": "https://mirror/" + source["id"]}
+
+        sources = [dict(SOURCE, id=f"image-{n}") for n in range(3)]
+        with mock.patch.object(construction, "resolve", side_effect=resolve), mock.patch.object(
+            construction, "fetch_text", side_effect=lambda url: fetched.append(url) or ""
+        ), mock.patch.object(construction, "fetch_bytes", side_effect=lambda url: fetched.append(url) or b""):
+            catalog, _ = construction.build(sources, [], {}, {}, 100)
+        self.assertEqual(len(catalog["images"]), 3)
+        self.assertEqual(sorted(fetched), ["https://mirror/SHA256SUMS", "https://mirror/SHA256SUMS.gpg"])
 
 
 if __name__ == "__main__":
