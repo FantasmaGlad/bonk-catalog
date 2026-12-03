@@ -12,5 +12,28 @@
   "desktop": "kde",
   "kind": "live",
   "media": "usb"
+ },
+ {
+  "id": "kdeneon-${edition}-x86_64",
+  "name": "KDE neon",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://neon.kde.org/",
+  "base": "https://files.kde.org/neon/images/${edition}/user/current/",
+  "pattern": "neon-user-${file}-(\\d{8}-\\d{4})\\.iso",
+  "sums": "neon-user-${file}-current.sha256sum",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "mobile",
+    "file": "mobile"
+   },
+   {
+    "edition": "bigscreen",
+    "file": "big"
+   }
+  ]
  }
 ]
