@@ -4,9 +4,9 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalogue import empreintes, reseau, sources
-from donnees_essai import HASH_A, HASH_B, SOURCE
-from catalogue.image_sources import image_sources
+from catalog import hashes, network, sources
+from fixtures import HASH_A, HASH_B, SOURCE
+from catalog.image_sources import image_sources
 
 
 class Resolving(unittest.TestCase):
@@ -18,16 +18,16 @@ class Resolving(unittest.TestCase):
         self.assertEqual((image["size_bytes"], image["released"]), (5, "2026-08-01"))
 
     def test_plain_http_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             sources.resolve({**SOURCE, "base": "http://example.org/"}, None, None)
 
     def test_an_official_page_redirected_out_of_https_is_refused(self):
         answer = mock.MagicMock()
         answer.__enter__.return_value = answer
         answer.geturl.return_value = "http://h/p"
-        with mock.patch.object(reseau, "request", return_value=answer):
-            with self.assertRaisesRegex(reseau.SourceError, "redirected out of https"):
-                reseau.reachable("https://h/p")
+        with mock.patch.object(network, "request", return_value=answer):
+            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
+                network.reachable("https://h/p")
 
     def test_official_page_is_checked_not_downloaded(self):
         source = {
@@ -83,7 +83,7 @@ class Folders(unittest.TestCase):
 
     def test_no_folder_with_the_image_is_an_error(self):
         pages = {"https://h/hipster/": '<a href="./20261107/">x</a>', "https://h/hipster/20261107/": "autre"}
-        with self.assertRaisesRegex(reseau.SourceError, "no folder holds"):
+        with self.assertRaisesRegex(network.SourceError, "no folder holds"):
             sources.resolve(self.SOURCE, fetch=pages.__getitem__, stat=None)
 
 
@@ -131,9 +131,9 @@ class Signed(unittest.TestCase):
 
     def test_a_bad_signature_refuses_the_source(self):
         def refuse(*_):
-            raise reseau.SourceError("hash file not signed")
+            raise network.SourceError("hash file not signed")
 
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve(refuse)
 
     def test_a_pinned_key_exists_for_every_signer(self):
@@ -253,7 +253,7 @@ class Read(unittest.TestCase):
 
     def test_a_listed_name_that_is_not_a_plain_file_name_is_refused(self):
         listing = '{"data":[{"id":686,"name":"../G.iso"}]}'
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve(
                 {"page": "https://k/559", "pattern": r'"id":(?P<iso>\d+),"name":"(?P<file>[^"]+)"', "url_template": "https://k/{iso}/download", "version": "1"},
                 lambda _: listing,
@@ -302,7 +302,7 @@ class Read(unittest.TestCase):
 
     def test_a_page_date_that_is_not_a_date_is_refused(self):
         for written in ("2023.13.01", "April 2023"):
-            with self.subTest(written=written), self.assertRaises(reseau.SourceError):
+            with self.subTest(written=written), self.assertRaises(network.SourceError):
                 self.resolve(
                     {"page": "https://h/d", "pattern": r'href="(?P<url>b\.iso)" (?P<released>[^<]+)<', "url_prefix": "https://h/", "version": "1"},
                     lambda _: f'href="b.iso" {written}<',
@@ -324,14 +324,14 @@ class Read(unittest.TestCase):
         self.assertEqual((image["url"], image["version"]), ("https://a/d/t_Dec25.iso", "Dec25"))
 
     def test_a_published_hash_that_is_not_sha256_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve(
                 {"page": "https://h/j", "pattern": r'"url":"(?P<url>[^"]*a-(?P<version>\d+)\.iso)","sha_sum":"(?P<sha256>\w+)"'},
                 lambda _: '{"url":"https://h/a-7.iso","sha_sum":"abc"}',
             )
 
     def test_a_check_file_naming_no_algorithm_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve(
                 {"page": "https://h/p", "pattern": r"(?P<url>//h/a-(?P<version>\d+)\.iso)", "verify_suffix": ".sum"},
                 lambda _: "//h/a-7.iso",
@@ -395,7 +395,7 @@ class Read(unittest.TestCase):
 
     def test_a_list_that_does_not_name_the_image_is_refused(self):
         pages = {"https://h/p": "https://h/a-7.iso", "https://h/a-7.iso.sha256": f"{HASH_A}  b.iso\n{HASH_B}  c.iso"}
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve({"page": "https://h/p", "pattern": r"https://h/a-(?P<version>\d+)\.iso", "hash_suffix": ".sha256"}, pages.__getitem__)
 
     def test_a_listed_md5_is_checked_during_the_computation(self):
@@ -415,39 +415,39 @@ class Read(unittest.TestCase):
         body.geturl.return_value = final_url
         body.headers = {"Content-Length": length} if length else {}
         body.read.side_effect = [b"data", b""]
-        return mock.patch.object(reseau.urllib.request, "urlopen", return_value=body)
+        return mock.patch.object(network.urllib.request, "urlopen", return_value=body)
 
     def test_a_file_is_hashed_and_checked_against_the_publisher_hash(self):
         sha1 = "a17c9aaa61e80a1bf71d0d850af4e5baa9800bbd"
         sha256 = "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
         with self.served("https://h/a.iso"):
-            self.assertEqual(empreintes.hash_url("https://h/a.iso", "sha1", sha1), sha256)
+            self.assertEqual(hashes.hash_url("https://h/a.iso", "sha1", sha1), sha256)
 
     def test_a_wrong_publisher_hash_refuses_the_file(self):
         with self.served("https://h/a.iso"):
-            with self.assertRaisesRegex(reseau.SourceError, "does not match"):
-                empreintes.hash_url("https://h/a.iso", "sha1", "0" * 40)
+            with self.assertRaisesRegex(network.SourceError, "does not match"):
+                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
 
     def test_a_download_cut_short_is_a_network_error_not_a_wrong_hash(self):
         with self.served("https://h/a.iso", length="1396197376"):
             with self.assertRaisesRegex(ConnectionError, "cut at 4 of 1396197376 bytes"):
-                empreintes.hash_url("https://h/a.iso", "sha1", "0" * 40)
+                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
 
     def test_a_download_past_its_deadline_is_a_network_error(self):
         with self.served("https://h/a.iso"), mock.patch.object(
-            empreintes.time, "monotonic", side_effect=[0, empreintes.DOWNLOAD_SECONDS + 1]
+            hashes.time, "monotonic", side_effect=[0, hashes.DOWNLOAD_SECONDS + 1]
         ):
             with self.assertRaisesRegex(ConnectionError, "still downloading after 60 minutes"):
-                empreintes.hash_url("https://h/a.iso")
+                hashes.hash_url("https://h/a.iso")
 
     def test_a_download_without_length_is_hashed_as_served(self):
         with self.served("https://h/a.iso", length=None):
-            self.assertEqual(len(empreintes.hash_url("https://h/a.iso")), 64)
+            self.assertEqual(len(hashes.hash_url("https://h/a.iso")), 64)
 
     def test_a_file_redirected_out_of_https_is_not_hashed(self):
-        with self.served("http://miroir/a.iso"):
-            with self.assertRaisesRegex(reseau.SourceError, "redirected out of https"):
-                empreintes.hash_url("https://h/a.iso")
+        with self.served("http://mirror/a.iso"):
+            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
+                hashes.hash_url("https://h/a.iso")
 
     def test_a_kept_hash_is_reused_only_while_address_and_size_hold(self):
         extra = {"page": "https://h/p", "pattern": r"https://h/a\.iso", "version": "1"}
@@ -470,7 +470,7 @@ class Read(unittest.TestCase):
         with mock.patch.object(sources, "request", return_value=answer):
             image = self.resolve(extra, lambda _: f"{HASH_A}  a-7.img.xz")
             self.assertEqual((image["url"], image["version"], image["sha256"]), ("https://h/d/a-7.img.xz", "7", HASH_A))
-            with self.assertRaisesRegex(reseau.SourceError, "no address matches"):
+            with self.assertRaisesRegex(network.SourceError, "no address matches"):
                 self.resolve({**extra, "pattern": r"autre"}, lambda _: "")
 
     def test_prefix_size_and_fixed_version_from_the_source(self):
@@ -482,7 +482,7 @@ class Read(unittest.TestCase):
         self.assertEqual((image["url"], image["size_bytes"], image["version"]), ("https://h/d/a.img", 9, "stable"))
 
     def test_plain_http_is_refused(self):
-        with self.assertRaises(reseau.SourceError):
+        with self.assertRaises(network.SourceError):
             self.resolve({"page": "https://h/p", "pattern": r"http://h/a\.iso", "hash_suffix": ".s"}, lambda _: "http://h/a.iso")
 
 
@@ -539,19 +539,19 @@ class Windows(unittest.TestCase):
         source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
         for final in ("http://t/T.ISO", "https://t/T.zip"):
             with mock.patch.object(sources, "request", return_value=self.response(final)):
-                with self.assertRaisesRegex(reseau.SourceError, "leads to"):
+                with self.assertRaisesRegex(network.SourceError, "leads to"):
                     sources.resolve(source, compute=lambda _: HASH_A)
 
     def test_a_file_without_size_or_date_is_refused(self):
         answer = self.response("https://software-static.download.prss.microsoft.com/x/w.iso")
         answer.headers = {"Content-Length": "5"}
         with mock.patch.object(sources, "request", return_value=answer):
-            with self.assertRaisesRegex(reseau.SourceError, "no size or date"):
+            with self.assertRaisesRegex(network.SourceError, "no size or date"):
                 sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
 
     def test_a_link_leaving_microsoft_is_refused(self):
         with mock.patch.object(sources, "request", return_value=self.response("https://evil.example/w.iso")):
-            with self.assertRaises(reseau.SourceError):
+            with self.assertRaises(network.SourceError):
                 sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
 
 

@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from catalogue.couverture import measure, merge
+from catalog.coverage import measure, merge
 
 TIMEOUT_SECONDS = 300
 

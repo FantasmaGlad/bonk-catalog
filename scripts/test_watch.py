@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalogue import veille
-from donnees_essai import SOURCE
+from catalog import watch
+from fixtures import SOURCE
 
 
 class Newer(unittest.TestCase):
@@ -22,7 +22,7 @@ class Newer(unittest.TestCase):
             return pages[url]
 
         self.assertEqual(
-            veille.newer_releases(self.sources(), fetch),
+            watch.newer_releases(self.sources(), fetch),
             [{"family": "ubuntu", "version": "26.10", "where": "https://example.org/26.10/"}],
         )
 
@@ -42,7 +42,7 @@ class Newer(unittest.TestCase):
                 raise OSError("404")
             return pages[url]
 
-        self.assertEqual(veille.newer_releases(sources, fetch), [])
+        self.assertEqual(watch.newer_releases(sources, fetch), [])
 
     def test_a_shared_listing_is_read_once(self):
         sources = [
@@ -55,14 +55,14 @@ class Newer(unittest.TestCase):
             seen.append(url)
             return '<a href="1.0/">x</a>'
 
-        veille.newer_releases(sources, fetch)
+        watch.newer_releases(sources, fetch)
         self.assertEqual(seen, ["https://example.org/"])
 
     def test_an_unreadable_listing_reports_nothing(self):
         def fetch(url):
             raise OSError("down")
 
-        self.assertEqual(veille.newer_releases(self.sources(), fetch), [])
+        self.assertEqual(watch.newer_releases(self.sources(), fetch), [])
 
 
 class NewerNamed(unittest.TestCase):
@@ -79,7 +79,7 @@ class NewerNamed(unittest.TestCase):
         pages = {
             "https://dl/releases/": '<a href="44/">x</a><a href="45/">x</a><a href="46/">x</a><a href="47/">x</a>',
             "https://dl/releases/46/Workstation/x86_64/iso/": "Fedora-Workstation-46-1.2-x86_64-CHECKSUM",
-            "https://dl/releases/47/Workstation/x86_64/iso/": "rien encore",
+            "https://dl/releases/47/Workstation/x86_64/iso/": "nothing yet",
         }
 
         def fetch(url):
@@ -88,22 +88,22 @@ class NewerNamed(unittest.TestCase):
             return pages[url]
 
         self.assertEqual(
-            veille.newer_releases([self.SOURCE], fetch),
+            watch.newer_releases([self.SOURCE], fetch),
             [{"family": "fedora", "version": "46", "where": "https://m/releases/46/Workstation/x86_64/iso/"}],
         )
 
     def test_a_point_release_of_a_followed_major_is_not_news(self):
         source = dict(SOURCE, id="alma", family="alma", base="https://r/10/isos/x86_64/", sums="CHECKSUM")
         pages = {"https://r/": '<a href="10/">x</a><a href="10.2/">x</a>', "https://r/10.2/isos/x86_64/CHECKSUM": "ok"}
-        self.assertEqual(veille.newer_releases([source], pages.__getitem__), [])
+        self.assertEqual(watch.newer_releases([source], pages.__getitem__), [])
 
     def test_an_archived_release_reports_nothing(self):
         source = dict(SOURCE, id="d11", family="d", channel="archive", base="https://d/archive/11.11.0/amd64/", sums="S")
         pages = {"https://d/archive/": '<a href="11.11.0/">x</a><a href="12.0.0/">x</a>', "https://d/archive/12.0.0/amd64/S": "ok"}
-        self.assertEqual(veille.newer_releases([source], pages.__getitem__), [])
+        self.assertEqual(watch.newer_releases([source], pages.__getitem__), [])
 
     def test_a_release_number_inside_a_word_is_left_alone(self):
-        self.assertEqual(veille.with_release("Rocky-8-x86_64-CHECKSUM", "8", "9"), "Rocky-9-x86_64-CHECKSUM")
+        self.assertEqual(watch.with_release("Rocky-8-x86_64-CHECKSUM", "8", "9"), "Rocky-9-x86_64-CHECKSUM")
 
 
 if __name__ == "__main__":

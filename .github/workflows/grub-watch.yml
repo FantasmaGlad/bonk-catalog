@@ -1,0 +1,60 @@
+name: grub-watch
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: watch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Look for a newer signed release
+        id: watch
+        run: |
+          version=$(python3 scripts/grub.py watch)
+          echo "$version"
+          if git diff --quiet sources/grub.json; then
+            echo "new_version=" >> "$GITHUB_OUTPUT"
+          else
+            echo "new_version=$version" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build tools
+        if: steps.watch.outputs.new_version != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
+      - name: Build the new release
+        if: steps.watch.outputs.new_version != ''
+        run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"
+      # Never merged here: a boot loader is published only after the maintainer reviews it.
+      - name: Propose the update
+        if: steps.watch.outputs.new_version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.watch.outputs.new_version }}
+        run: |
+          branch="grub/$VERSION"
+          if git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY" "$branch" > /dev/null; then
+            echo "branch $branch already proposed"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "feat(grub): update to GRUB $VERSION"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/$GITHUB_REPOSITORY" "$branch"
+          body="GRUB $VERSION: archive verified by the GPG signature of the signer in sources/grub.json, built without error by the watch. Review, then merge: the catalog then publishes this loader."
+          gh pr create --base main --head "$branch" --title "feat(grub): update to GRUB $VERSION" --body "$body" \
+            || gh issue create --title "GRUB $VERSION available" --body "$body (no pull request opened, branch $branch pushed)"

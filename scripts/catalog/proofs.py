@@ -2,7 +2,7 @@
 
 import re
 
-from catalogue.banc import FIRMWARE
+from catalog.bench import FIRMWARE
 
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 RUN = re.compile(r"\d{1,20}")

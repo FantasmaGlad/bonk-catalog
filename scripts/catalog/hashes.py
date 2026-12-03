@@ -2,7 +2,7 @@ import hashlib
 import re
 import time
 
-from catalogue.reseau import SourceError, request
+from catalog.network import SourceError, request
 
 
 # A slow mirror fails its own source, kept from the last catalog, instead of the whole publication.

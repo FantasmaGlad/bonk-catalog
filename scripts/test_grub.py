@@ -103,10 +103,10 @@ class Prepare(unittest.TestCase):
         previous = dict(self.previous(files), build="0" * 16)
         by_path = {"https://x/" + item["path"]: data for item, data in zip(grub.files(previous), files.values())}
         with mock.patch.object(grub, "download", side_effect=lambda url, limit=None: by_path[url]), \
-                mock.patch.object(grub, "fetch_archive", side_effect=OSError("miroir absent")):
+                mock.patch.object(grub, "fetch_archive", side_effect=OSError("mirror missing")):
             entry, error = grub.prepare(self.output, previous, published="https://x/")
         self.assertEqual(entry, previous)
-        self.assertIn("miroir absent", error)
+        self.assertIn("mirror missing", error)
 
     def builder(self, built=None, data=None):
         def build(archive, arch, path):

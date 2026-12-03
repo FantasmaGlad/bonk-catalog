@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from bonk_sources import key_files
-from catalogue.construction import signed
+from catalog.build import signed
 
 
 def main():

@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FantasmaGlad/bonk-catalog/actions/workflows/publier.yml"><img src="https://github.com/FantasmaGlad/bonk-catalog/actions/workflows/publier.yml/badge.svg?branch=main" alt="Publish"></a>
+  <a href="https://github.com/FantasmaGlad/bonk-catalog/actions/workflows/publish.yml"><img src="https://github.com/FantasmaGlad/bonk-catalog/actions/workflows/publish.yml/badge.svg?branch=main" alt="Publish"></a>
 </p>
 
 ## Files

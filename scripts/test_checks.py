@@ -3,16 +3,16 @@ import json
 import unittest
 from pathlib import Path
 
-from catalogue import controles, sources
-from donnees_essai import HASH_A, SOURCE
-from catalogue.image_sources import image_sources
+from catalog import checks, sources
+from fixtures import HASH_A, SOURCE
+from catalog.image_sources import image_sources
 
 
 class Duplicates(unittest.TestCase):
     def test_a_duplicate_identifier_is_refused(self):
         family = {"id": "ubuntu", "name": "Ubuntu", "category": "ubuntu", "icon": "ubuntu.png", "uses": ["office"]}
         taxonomy = {"uses": [{"id": "office"}], "bases": [{"id": "ubuntu"}]}
-        errors = controles.source_errors([family], [SOURCE, dict(SOURCE)], taxonomy)
+        errors = checks.source_errors([family], [SOURCE, dict(SOURCE)], taxonomy)
         self.assertIn(f"image {SOURCE['id']}: duplicate identifier", errors)
 
     def test_the_published_sources_have_unique_identifiers(self):
@@ -30,7 +30,7 @@ class SourceErrors(unittest.TestCase):
     }
 
     def errors(self, family=None, image=None, taxonomy=None):
-        return controles.source_errors([dict(self.FAMILY, **(family or {}))],
+        return checks.source_errors([dict(self.FAMILY, **(family or {}))],
                                      [dict(SOURCE, family="debian", **(image or {}))],
                                      taxonomy or self.TAXONOMY)
 
@@ -60,7 +60,7 @@ class SourceErrors(unittest.TestCase):
     def test_the_published_taxonomy_labels_every_family(self):
         root = Path(__file__).resolve().parent.parent
         load = lambda name: json.loads((root / "sources" / name).read_text())
-        errors = controles.source_errors(load("families.json"), image_sources(root), load("taxonomy.json"))
+        errors = checks.source_errors(load("families.json"), image_sources(root), load("taxonomy.json"))
         self.assertEqual(errors, [])
         self.assertTrue(all(family.get("uses") for family in load("families.json")))
 
@@ -69,7 +69,7 @@ class SourceErrors(unittest.TestCase):
         self.assertEqual(len(self.errors(image={"ram_mb": "1 GB", "ram_source": "https://x.org/"})), 1)
 
     def test_an_image_of_an_unknown_family_is_refused(self):
-        errors = controles.source_errors([self.FAMILY], [SOURCE], self.TAXONOMY)
+        errors = checks.source_errors([self.FAMILY], [SOURCE], self.TAXONOMY)
         self.assertEqual(errors, ["image ubuntu-26.04-desktop-x86_64: unknown family ubuntu"])
 
     def test_variant_fields_reach_the_catalog(self):

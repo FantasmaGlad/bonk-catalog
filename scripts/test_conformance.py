@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 
-from conformite import catalog_errors
+from conformance import catalog_errors
 
 FAMILY = {"id": "debian", "icon": "icons/debian.png", "icon_sha256": "a" * 64}
 IMAGE = {
