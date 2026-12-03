@@ -142,5 +142,56 @@
   "desktop": "choice",
   "kind": "netinst",
   "media": "usb"
+ },
+ {
+  "id": "mageia-10-${slug}-${arch}",
+  "name": "Mageia",
+  "channel": "stable",
+  "homepage": "https://www.mageia.org/",
+  "page": "https://ftp.fau.de/mageia/distrib/10/${arch}/install/images/",
+  "pattern": "href=\"(?P<url>Mageia-(?P<version>10)-${file}-${arch}\\.${ext})\"",
+  "url_prefix": "https://ftp.fau.de/mageia/distrib/10/${arch}/install/images/",
+  "verify_suffix": ".sha512",
+  "note": "Hash computed from the file on a mirror the publisher lists, checked against its SHA-512.",
+  "desktop": "choice",
+  "kind": "netinst",
+  "media": "usb",
+  "variants": [
+   {
+    "slug": "netinstall-nonfree",
+    "edition": "netinstall nonfree",
+    "file": "netinstall-nonfree",
+    "ext": "iso",
+    "arch": "i686"
+   },
+   {
+    "slug": "usb-all",
+    "edition": "usb all",
+    "file": "all",
+    "ext": "img",
+    "arch": "x86_64"
+   },
+   {
+    "slug": "usb-all",
+    "edition": "usb all",
+    "file": "all",
+    "ext": "img",
+    "arch": "i686"
+   },
+   {
+    "slug": "usb-all-nonfree",
+    "edition": "usb all nonfree",
+    "file": "all-nonfree",
+    "ext": "img",
+    "arch": "x86_64"
+   },
+   {
+    "slug": "usb-all-nonfree",
+    "edition": "usb all nonfree",
+    "file": "all-nonfree",
+    "ext": "img",
+    "arch": "i686"
+   }
+  ]
  }
 ]
