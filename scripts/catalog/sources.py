@@ -53,9 +53,10 @@ def read_address(source, fetch):
     if not matches:
         raise SourceError(f"no address matches {source['pattern']}")
     # A listing that keeps every release names the newest anywhere: `newest` picks it by version, or by the
-    # group `newest_by` names when versions do not sort (month names, upload times).
-    newest_by = source.get("newest_by", "version")
-    match = max(matches, key=lambda m: version_key(m[newest_by])) if source.get("newest") else matches[0]
+    # groups `newest_by` names, in order, when versions do not sort (month names, upload times) or a revision
+    # follows them (Zorin `-r2`); a group the match leaves empty sorts first.
+    order = source.get("newest_by", ["version"])
+    match = max(matches, key=lambda m: [version_key(m[group] or "") for group in order]) if source.get("newest") else matches[0]
     groups = match.groupdict()
     # A share that names its files by number (kDrive) gives the address and the hash file from the listing.
     if "url_template" in source:

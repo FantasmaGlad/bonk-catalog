@@ -216,6 +216,15 @@ class Read(unittest.TestCase):
         )
         self.assertEqual(image["url"], "https://h/l/a_26.8.3_x.img")
 
+    def test_newest_by_orders_a_revision_after_the_version(self):
+        listing = "".join(f'<a href="Z-{name}.iso">' for name in ("18-Core-r1", "18-Core-r3", "18.1-Core", "17.3-Core-r2", "17.3-Core"))
+        source = {"page": "https://h/l/", "url_prefix": "https://h/l/", "newest": True, "newest_by": ["version", "revision"]}
+        for release, expected in (("18", "Z-18.1-Core.iso"), ("17", "Z-17.3-Core-r2.iso")):
+            with self.subTest(release=release):
+                pattern = rf'href="(?P<url>Z-(?P<version>{release}(?:\.\d+)?)-Core(?:-r(?P<revision>\d+))?\.iso)"'
+                image = self.resolve(dict(source, pattern=pattern), lambda _: listing, compute=lambda *_: HASH_A)
+                self.assertEqual(image["url"], "https://h/l/" + expected)
+
     def test_a_share_listing_gives_the_address_and_the_hash_file_by_number(self):
         listing = '{"data":[{"id":686,"name":"G-QUAKE.iso","type":"file"},{"id":687,"name":"G-QUAKE.iso.sha256sum"}]}'
         pages = {"https://k/559": listing, "https://k/687/download": f"{HASH_A}  G-QUAKE.iso"}
@@ -317,7 +326,7 @@ class Read(unittest.TestCase):
         )
         image = self.resolve(
             {"page": "https://a/m", "pattern": r'"name":"(?P<file>t_(?P<version>[A-Z][a-z]{2}\d{2})\.iso)","mtime":"(?P<mtime>\d+)","sha1":"(?P<sha1>[0-9a-f]{40})"',
-             "url_template": "https://a/d/{file}", "newest": True, "newest_by": "mtime"},
+             "url_template": "https://a/d/{file}", "newest": True, "newest_by": ["mtime"]},
             lambda _: listing,
             compute=lambda *_: HASH_A,
         )
