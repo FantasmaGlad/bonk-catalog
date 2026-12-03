@@ -49,5 +49,82 @@
    "suffix": ".gpg",
    "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
   }
+ },
+ {
+  "id": "xubuntu-26.04-minimal-${arch}",
+  "name": "Xubuntu",
+  "channel": "lts",
+  "homepage": "https://xubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/xubuntu/releases/26.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "xubuntu-(26\\.04(?:\\.\\d+)*)-minimal-${file}\\.iso",
+  "edition": "minimal",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "file": "amd64"
+   },
+   {
+    "arch": "riscv64",
+    "file": "riscv64"
+   }
+  ]
+ },
+ {
+  "id": "xubuntu-26.10-minimal-${arch}",
+  "name": "Xubuntu",
+  "channel": "stable",
+  "homepage": "https://xubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/xubuntu/releases/26.10/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "xubuntu-(26\\.10(?:\\.\\d+)*)-minimal-${file}\\.iso",
+  "edition": "minimal",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "file": "amd64"
+   },
+   {
+    "arch": "riscv64",
+    "file": "riscv64"
+   }
+  ]
+ },
+ {
+  "id": "xubuntu-24.04-minimal-${arch}",
+  "name": "Xubuntu",
+  "channel": "lts",
+  "homepage": "https://xubuntu.org/",
+  "base": "https://cdimage.ubuntu.com/xubuntu/releases/24.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "xubuntu-(24\\.04(?:\\.\\d+)*)-minimal-${file}\\.iso",
+  "edition": "minimal",
+  "desktop": "xfce",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "arch": "x86_64",
+    "file": "amd64"
+   }
+  ]
  }
 ]
