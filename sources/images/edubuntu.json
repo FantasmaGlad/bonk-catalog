@@ -85,5 +85,23 @@
    "suffix": ".gpg",
    "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
   }
+ },
+ {
+  "id": "edubuntu-24.04-raspi-aarch64",
+  "name": "Edubuntu",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://edubuntu.org/",
+  "edition": "Raspberry Pi",
+  "base": "https://cdimage.ubuntu.com/edubuntu/releases/24.04/release/",
+  "pattern": "edubuntu-(24\\.04(?:\\.\\d+)*)-preinstalled-desktop-arm64\\+raspi\\.img\\.xz",
+  "sums": "SHA256SUMS",
+  "desktop": "gnome",
+  "kind": "preinstalled",
+  "media": "sd",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  }
  }
 ]
