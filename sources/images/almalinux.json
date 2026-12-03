@@ -277,5 +277,235 @@
   "kind": "netinst",
   "media": "optical",
   "vault": true
+ },
+ {
+  "id": "almalinux-10-${edition}-${arch}",
+  "name": "AlmaLinux",
+  "channel": "lts",
+  "homepage": "https://almalinux.org/",
+  "base": "https://repo.almalinux.org/almalinux/10/live/${dir}/",
+  "pattern": "AlmaLinux-(10\\.\\d+)-${dir}-Live-${file}\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-gnome",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-gnome-x86-64-v2",
+    "arch": "x86_64",
+    "dir": "x86_64_v2",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde-x86-64-v2",
+    "arch": "x86_64",
+    "dir": "x86_64_v2",
+    "file": "KDE",
+    "desktop": "kde"
+   }
+  ]
+ },
+ {
+  "id": "almalinux-10-${edition}-x86_64",
+  "name": "AlmaLinux",
+  "channel": "lts",
+  "arch": "x86_64",
+  "homepage": "https://almalinux.org/",
+  "base": "https://repo.almalinux.org/almalinux/10/isos/x86_64_v2/",
+  "pattern": "AlmaLinux-(10\\.\\d+)-x86_64_v2-${file}\\.iso",
+  "sums": "CHECKSUM",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "minimal-x86-64-v2",
+    "file": "minimal",
+    "desktop": "none",
+    "kind": "installer"
+   },
+   {
+    "edition": "dvd-x86-64-v2",
+    "file": "dvd",
+    "desktop": "choice",
+    "kind": "installer"
+   },
+   {
+    "edition": "boot-x86-64-v2",
+    "file": "boot",
+    "desktop": "choice",
+    "kind": "netinst"
+   }
+  ]
+ },
+ {
+  "id": "almalinux-9-${edition}-${arch}",
+  "name": "AlmaLinux",
+  "channel": "lts",
+  "homepage": "https://almalinux.org/",
+  "base": "https://repo.almalinux.org/almalinux/9/live/${dir}/",
+  "pattern": "AlmaLinux-(9\\.\\d+)-${dir}-Live-${file}\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-gnome",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-gnome-mini",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "GNOME-Mini",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
+  "id": "almalinux-8-${edition}-${arch}",
+  "name": "AlmaLinux",
+  "channel": "lts",
+  "homepage": "https://almalinux.org/",
+  "base": "https://repo.almalinux.org/almalinux/8/live/${dir}/",
+  "pattern": "AlmaLinux-(8\\.\\d+)-${dir}-Live-${file}\\.iso",
+  "sums": "CHECKSUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-gnome",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-gnome-mini",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "GNOME-Mini",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "x86_64",
+    "dir": "x86_64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
+  "id": "almalinux-${release}-${edition}-aarch64",
+  "name": "AlmaLinux",
+  "channel": "lts",
+  "arch": "aarch64",
+  "homepage": "https://almalinux.org/",
+  "base": "https://repo.almalinux.org/almalinux/${release}/raspberrypi/images/",
+  "pattern": "AlmaLinux-${release}-RaspberryPi-${file}-(${release}\\.\\d+)-\\d+\\.aarch64\\.raw\\.xz",
+  "sums": "CHECKSUM",
+  "kind": "preinstalled",
+  "media": "sd",
+  "variants": [
+   {
+    "release": "10",
+    "edition": "raspberrypi",
+    "file": "gpt",
+    "desktop": "none"
+   },
+   {
+    "release": "10",
+    "edition": "raspberrypi-gnome",
+    "file": "GNOME-gpt",
+    "desktop": "gnome"
+   },
+   {
+    "release": "9",
+    "edition": "raspberrypi",
+    "file": "gpt",
+    "desktop": "none"
+   },
+   {
+    "release": "9",
+    "edition": "raspberrypi-gnome",
+    "file": "GNOME-gpt",
+    "desktop": "gnome"
+   },
+   {
+    "release": "9",
+    "edition": "raspberrypi-mbr",
+    "file": "mbr",
+    "desktop": "none"
+   },
+   {
+    "release": "9",
+    "edition": "raspberrypi-gnome-mbr",
+    "file": "GNOME-mbr",
+    "desktop": "gnome"
+   },
+   {
+    "release": "8",
+    "edition": "raspberrypi",
+    "file": "mbr",
+    "desktop": "none"
+   },
+   {
+    "release": "8",
+    "edition": "raspberrypi-gnome",
+    "file": "GNOME-mbr",
+    "desktop": "gnome"
+   }
+  ]
  }
 ]
