@@ -184,5 +184,94 @@
   "desktop": "gnome",
   "kind": "live",
   "media": "usb"
+ },
+ {
+  "id": "openmandriva-6.0-${slug}-znver1-x86_64",
+  "name": "OpenMandriva Lx",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.openmandriva.org/",
+  "base": "https://mirror.openmandriva.org/release_current/6.0/",
+  "pattern": "openmandriva-(6\\.0(?:\\.\\d+)*)-${file}\\.znver1\\.${ext}",
+  "sums": "sha256sums",
+  "note": "Build for AMD Zen processors (znver1).",
+  "media": "usb",
+  "variants": [
+   {
+    "slug": "plasma-wayland",
+    "edition": "plasma wayland znver1",
+    "file": "plasma6-wayland",
+    "desktop": "kde",
+    "kind": "live",
+    "ext": "iso"
+   },
+   {
+    "slug": "plasma-x11",
+    "edition": "plasma x11 znver1",
+    "file": "plasma6-x11",
+    "desktop": "kde",
+    "kind": "live",
+    "ext": "iso"
+   },
+   {
+    "slug": "plasma-x11-slim",
+    "edition": "plasma x11 slim znver1",
+    "file": "plasma6-x11-slim",
+    "desktop": "kde",
+    "kind": "live",
+    "ext": "iso"
+   },
+   {
+    "slug": "lxqt",
+    "edition": "lxqt znver1",
+    "file": "lxqt",
+    "desktop": "lxqt",
+    "kind": "live",
+    "ext": "iso"
+   },
+   {
+    "slug": "server-ext4",
+    "edition": "server ext4 znver1",
+    "file": "server-ext4",
+    "desktop": "none",
+    "kind": "preinstalled",
+    "ext": "img"
+   },
+   {
+    "slug": "server-btrfs",
+    "edition": "server btrfs znver1",
+    "file": "server-btrfs",
+    "desktop": "none",
+    "kind": "preinstalled",
+    "ext": "img"
+   }
+  ]
+ },
+ {
+  "id": "openmandriva-rome-${slug}-znver1-x86_64",
+  "name": "OpenMandriva Lx ROME",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://www.openmandriva.org/",
+  "page": "https://mirror.openmandriva.org/release_current/ROME/",
+  "pattern": "href=\"(?P<url>OpenMandrivaLx\\.rolling-snapshot\\.(?P<version>\\d{8})\\.\\d+-${file}\\.znver1\\.iso)\"",
+  "url_prefix": "https://mirror.openmandriva.org/release_current/ROME/",
+  "hash_suffix": ".sha256sum",
+  "note": "Build for AMD Zen processors (znver1).",
+  "desktop": "kde",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "slug": "plasma-wayland",
+    "edition": "rome plasma wayland znver1",
+    "file": "plasma6wayland"
+   },
+   {
+    "slug": "plasma-x11",
+    "edition": "rome plasma x11 znver1",
+    "file": "plasma6x11"
+   }
+  ]
  }
 ]
