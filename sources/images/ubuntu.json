@@ -414,5 +414,231 @@
    "suffix": ".gpg",
    "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
   }
+ },
+ {
+  "id": "ubuntu-26.04-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-(26\\.04(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "preinstalled-server",
+    "arch": "aarch64",
+    "file": "preinstalled-server-arm64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "usb",
+    "desktop": "none"
+   },
+   {
+    "edition": "preinstalled-server",
+    "arch": "x86_64",
+    "file": "preinstalled-server-amd64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "usb",
+    "desktop": "none"
+   },
+   {
+    "edition": "preinstalled-server",
+    "arch": "riscv64",
+    "file": "preinstalled-server-riscv64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "none"
+   },
+   {
+    "edition": "raspi-desktop",
+    "arch": "aarch64",
+    "file": "preinstalled-desktop-arm64\\+raspi\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "raspi-server",
+    "arch": "aarch64",
+    "file": "preinstalled-server-arm64\\+raspi\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "none"
+   },
+   {
+    "edition": "server-largemem",
+    "arch": "aarch64",
+    "file": "live-server-arm64\\+largemem\\.iso",
+    "kind": "installer",
+    "media": "usb",
+    "desktop": "none"
+   }
+  ]
+ },
+ {
+  "id": "ubuntu-26.10-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/26.10/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-(26\\.10(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "preinstalled-server",
+    "arch": "aarch64",
+    "file": "preinstalled-server-arm64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "usb",
+    "desktop": "none"
+   },
+   {
+    "edition": "preinstalled-server",
+    "arch": "x86_64",
+    "file": "preinstalled-server-amd64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "usb",
+    "desktop": "none"
+   },
+   {
+    "edition": "preinstalled-server",
+    "arch": "riscv64",
+    "file": "preinstalled-server-riscv64\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "none"
+   },
+   {
+    "edition": "raspi-desktop",
+    "arch": "aarch64",
+    "file": "preinstalled-desktop-arm64\\+raspi\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "raspi-server",
+    "arch": "aarch64",
+    "file": "preinstalled-server-arm64\\+raspi\\.img\\.xz",
+    "kind": "preinstalled",
+    "media": "sd",
+    "desktop": "none"
+   },
+   {
+    "edition": "server-largemem",
+    "arch": "aarch64",
+    "file": "live-server-arm64\\+largemem\\.iso",
+    "kind": "installer",
+    "media": "usb",
+    "desktop": "none"
+   },
+   {
+    "edition": "desktop-amd64v3",
+    "arch": "x86_64",
+    "file": "desktop-amd64v3\\.iso",
+    "kind": "live",
+    "media": "usb",
+    "desktop": "gnome"
+   }
+  ]
+ },
+ {
+  "id": "ubuntu-24.04-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/24.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-(24\\.04(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "server",
+    "arch": "riscv64",
+    "file": "live-server-riscv64\\.iso",
+    "kind": "installer",
+    "media": "usb",
+    "desktop": "none"
+   }
+  ]
+ },
+ {
+  "id": "ubuntu-22.04-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/releases/22.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-(22\\.04(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "server",
+    "arch": "aarch64",
+    "file": "live-server-arm64\\.iso",
+    "kind": "installer",
+    "media": "usb",
+    "desktop": "none"
+   }
+  ]
+ },
+ {
+  "id": "ubuntu-26.04-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "lts",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/ubuntu-mini-iso/releases/26.04/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-mini-iso-(26\\.04(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "mini",
+    "arch": "x86_64",
+    "file": "mini-iso-amd64\\.iso",
+    "kind": "netinst",
+    "media": "usb",
+    "desktop": "choice"
+   }
+  ]
+ },
+ {
+  "id": "ubuntu-26.10-${edition}-${arch}",
+  "name": "Ubuntu",
+  "channel": "stable",
+  "homepage": "https://ubuntu.com/download",
+  "base": "https://cdimage.ubuntu.com/ubuntu-mini-iso/releases/26.10/release/",
+  "sums": "SHA256SUMS",
+  "pattern": "ubuntu-mini-iso-(26\\.10(?:\\.\\d+)*)-${file}",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "843938DF228D22F7B3742BC0D94AA3F0EFE21092"
+  },
+  "variants": [
+   {
+    "edition": "mini",
+    "arch": "x86_64",
+    "file": "mini-iso-amd64\\.iso",
+    "kind": "netinst",
+    "media": "usb",
+    "desktop": "choice"
+   }
+  ]
  }
 ]
