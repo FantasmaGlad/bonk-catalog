@@ -68,5 +68,103 @@
   "kind": "live",
   "media": "usb",
   "desktop": "none"
+ },
+ {
+  "id": "devuan-5-${slug}-${arch}",
+  "name": "Devuan",
+  "channel": "lts",
+  "homepage": "https://www.devuan.org/",
+  "base": "https://files.devuan.org/devuan_daedalus/${folder}/",
+  "pattern": "devuan_daedalus_(5(?:\\.\\d+)*)_${dir}_${slug}\\.iso",
+  "sums": "SHA256SUMS.txt",
+  "media": "usb",
+  "variants": [
+   {
+    "arch": "x86_64",
+    "dir": "amd64",
+    "slug": "desktop",
+    "folder": "installer-iso",
+    "edition": "desktop",
+    "kind": "installer",
+    "desktop": "choice"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386",
+    "slug": "desktop",
+    "folder": "installer-iso",
+    "edition": "desktop",
+    "kind": "installer",
+    "desktop": "choice"
+   },
+   {
+    "arch": "x86_64",
+    "dir": "amd64",
+    "slug": "server",
+    "folder": "installer-iso",
+    "edition": "server",
+    "kind": "installer"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386",
+    "slug": "server",
+    "folder": "installer-iso",
+    "edition": "server",
+    "kind": "installer"
+   },
+   {
+    "arch": "x86_64",
+    "dir": "amd64",
+    "slug": "netinstall",
+    "folder": "installer-iso",
+    "edition": "netinstall",
+    "kind": "netinst",
+    "desktop": "choice"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386",
+    "slug": "netinstall",
+    "folder": "installer-iso",
+    "edition": "netinstall",
+    "kind": "netinst",
+    "desktop": "choice"
+   },
+   {
+    "arch": "x86_64",
+    "dir": "amd64",
+    "slug": "desktop-live",
+    "folder": "desktop-live",
+    "edition": "desktop live",
+    "kind": "live"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386",
+    "slug": "desktop-live",
+    "folder": "desktop-live",
+    "edition": "desktop live",
+    "kind": "live"
+   },
+   {
+    "arch": "x86_64",
+    "dir": "amd64",
+    "slug": "minimal-live",
+    "folder": "minimal-live",
+    "edition": "minimal live",
+    "kind": "live",
+    "desktop": "none"
+   },
+   {
+    "arch": "i686",
+    "dir": "i386",
+    "slug": "minimal-live",
+    "folder": "minimal-live",
+    "edition": "minimal live",
+    "kind": "live",
+    "desktop": "none"
+   }
+  ]
  }
 ]
