@@ -208,5 +208,78 @@
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
+ },
+ {
+  "id": "linuxmint-22.3-${desktop}-hwe-${kernel}-x86_64",
+  "name": "Linux Mint",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://linuxmint.com/",
+  "base": "https://mirrors.edge.kernel.org/linuxmint/hwe/",
+  "pattern": "linuxmint-(22\\.3)-${desktop}-64bit-hwe-${kernel_pattern}\\.iso",
+  "sums": "sha256sum.txt",
+  "edition": "${desktop}-hwe-${kernel}",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "desktop": "cinnamon",
+    "kernel": "6.17",
+    "kernel_pattern": "6\\.17"
+   },
+   {
+    "desktop": "cinnamon",
+    "kernel": "7.0",
+    "kernel_pattern": "7\\.0"
+   },
+   {
+    "desktop": "mate",
+    "kernel": "6.17",
+    "kernel_pattern": "6\\.17"
+   },
+   {
+    "desktop": "mate",
+    "kernel": "7.0",
+    "kernel_pattern": "7\\.0"
+   },
+   {
+    "desktop": "xfce",
+    "kernel": "6.17",
+    "kernel_pattern": "6\\.17"
+   },
+   {
+    "desktop": "xfce",
+    "kernel": "7.0",
+    "kernel_pattern": "7\\.0"
+   }
+  ]
+ },
+ {
+  "id": "linuxmint-21.3-cinnamon-edge-x86_64",
+  "name": "Linux Mint",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://linuxmint.com/",
+  "base": "https://mirrors.edge.kernel.org/linuxmint/stable/21.3/",
+  "pattern": "linuxmint-(21\\.3)-cinnamon-64bit-edge\\.iso",
+  "edition": "cinnamon-edge",
+  "sums": "sha256sum.txt",
+  "desktop": "cinnamon",
+  "kind": "live",
+  "media": "usb"
+ },
+ {
+  "id": "lmde-7-cinnamon-x86_64",
+  "name": "Linux Mint Debian Edition",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://linuxmint.com/",
+  "base": "https://mirrors.edge.kernel.org/linuxmint/debian/",
+  "pattern": "lmde-(7)-cinnamon-64bit\\.iso",
+  "edition": "lmde-cinnamon",
+  "sums": "sha256sum.txt",
+  "desktop": "cinnamon",
+  "kind": "live",
+  "media": "usb"
  }
 ]
