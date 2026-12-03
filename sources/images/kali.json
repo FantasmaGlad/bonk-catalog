@@ -40,5 +40,62 @@
   "desktop": "choice",
   "kind": "installer",
   "media": "usb"
+ },
+ {
+  "id": "kali-rolling-${slug}",
+  "name": "Kali Linux",
+  "channel": "stable",
+  "homepage": "https://www.kali.org/",
+  "base": "https://cdimage.kali.org/current/",
+  "pattern": "kali-linux-(\\d{4}\\.\\d+)-${file}\\.iso",
+  "sums": "SHA256SUMS",
+  "desktop": "choice",
+  "media": "usb",
+  "variants": [
+   {
+    "slug": "purple-x86_64",
+    "file": "installer-purple-amd64",
+    "arch": "x86_64",
+    "edition": "purple",
+    "kind": "installer"
+   },
+   {
+    "slug": "netinst-aarch64",
+    "file": "installer-netinst-arm64",
+    "arch": "aarch64",
+    "edition": "netinst",
+    "kind": "netinst"
+   }
+  ]
+ },
+ {
+  "id": "kali-rolling-${slug}-aarch64",
+  "name": "Kali Linux",
+  "channel": "stable",
+  "arch": "aarch64",
+  "homepage": "https://www.kali.org/",
+  "base": "https://kali.download/arm-images/current/",
+  "pattern": "kali-linux-(\\d{4}\\.\\d+)-${slug}-arm64\\.img\\.xz",
+  "sums": "SHA256SUMS",
+  "kind": "preinstalled",
+  "media": "sd",
+  "variants": [
+   {
+    "slug": "raspberry-pi",
+    "edition": "Raspberry Pi"
+   },
+   {
+    "slug": "pinebook",
+    "edition": "Pinebook"
+   },
+   {
+    "slug": "pinebook-pro",
+    "edition": "Pinebook Pro"
+   },
+   {
+    "slug": "gateworks-newport",
+    "edition": "Gateworks Newport"
+   }
+  ]
  }
 ]
