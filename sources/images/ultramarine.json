@@ -118,5 +118,87 @@
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
+ },
+ {
+  "id": "ultramarine-44-${edition}-${arch}",
+  "name": "Ultramarine Linux",
+  "channel": "stable",
+  "homepage": "https://ultramarine-linux.org/",
+  "page": "https://images.fyralabs.com/images/ultramarine/44/",
+  "pattern": "href=\"(?P<url>${file}-base-disk-${arch}\\.img\\.zst)\"",
+  "url_prefix": "https://images.fyralabs.com/images/ultramarine/44/",
+  "version": "44",
+  "hash_suffix": ".sha256sum",
+  "kind": "preinstalled",
+  "variants": [
+   {
+    "edition": "disk-base",
+    "arch": "x86_64",
+    "file": "base",
+    "media": "usb"
+   },
+   {
+    "edition": "disk-base",
+    "arch": "aarch64",
+    "file": "base",
+    "media": "sd"
+   },
+   {
+    "edition": "disk-budgie",
+    "arch": "x86_64",
+    "file": "budgie",
+    "media": "usb",
+    "desktop": "budgie"
+   },
+   {
+    "edition": "disk-budgie",
+    "arch": "aarch64",
+    "file": "budgie",
+    "media": "sd",
+    "desktop": "budgie"
+   },
+   {
+    "edition": "disk-gnome",
+    "arch": "x86_64",
+    "file": "gnome",
+    "media": "usb",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "disk-gnome",
+    "arch": "aarch64",
+    "file": "gnome",
+    "media": "sd",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "disk-plasma",
+    "arch": "x86_64",
+    "file": "plasma",
+    "media": "usb",
+    "desktop": "kde"
+   },
+   {
+    "edition": "disk-plasma",
+    "arch": "aarch64",
+    "file": "plasma",
+    "media": "sd",
+    "desktop": "kde"
+   },
+   {
+    "edition": "disk-xfce",
+    "arch": "x86_64",
+    "file": "xfce",
+    "media": "usb",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "disk-xfce",
+    "arch": "aarch64",
+    "file": "xfce",
+    "media": "sd",
+    "desktop": "xfce"
+   }
+  ]
  }
 ]
