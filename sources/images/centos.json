@@ -118,5 +118,169 @@
   "desktop": "choice",
   "kind": "netinst",
   "media": "usb"
+ },
+ {
+  "id": "centos-stream-10-${edition}-${arch}",
+  "name": "CentOS Stream",
+  "channel": "stable",
+  "homepage": "https://www.centos.org/",
+  "base": "https://mirror.stream.centos.org/SIGs/10-stream/altimages/images/live/${arch}/",
+  "pattern": "CentOS-Stream-Image-${file}-Live\\.${arch}-10-(\\d{12})\\.iso",
+  "sums": "SHA256SUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-gnome",
+    "arch": "x86_64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-gnome",
+    "arch": "aarch64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "aarch64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-max",
+    "arch": "x86_64",
+    "file": "MAX"
+   },
+   {
+    "edition": "live-max",
+    "arch": "aarch64",
+    "file": "MAX"
+   },
+   {
+    "edition": "live-min",
+    "arch": "x86_64",
+    "file": "MIN"
+   },
+   {
+    "edition": "live-min",
+    "arch": "aarch64",
+    "file": "MIN"
+   }
+  ]
+ },
+ {
+  "id": "centos-stream-9-${edition}-${arch}",
+  "name": "CentOS Stream",
+  "channel": "stable",
+  "homepage": "https://www.centos.org/",
+  "base": "https://mirror.stream.centos.org/SIGs/9-stream/altimages/images/live/${arch}/",
+  "pattern": "CentOS-Stream-Image-${file}-Live\\.${arch}-9-(\\d{12})\\.iso",
+  "sums": "SHA256SUM",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "live-cinnamon",
+    "arch": "x86_64",
+    "file": "CINNAMON",
+    "desktop": "cinnamon"
+   },
+   {
+    "edition": "live-cinnamon",
+    "arch": "aarch64",
+    "file": "CINNAMON",
+    "desktop": "cinnamon"
+   },
+   {
+    "edition": "live-gnome",
+    "arch": "x86_64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-gnome",
+    "arch": "aarch64",
+    "file": "GNOME",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "x86_64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-kde",
+    "arch": "aarch64",
+    "file": "KDE",
+    "desktop": "kde"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "x86_64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-mate",
+    "arch": "aarch64",
+    "file": "MATE",
+    "desktop": "mate"
+   },
+   {
+    "edition": "live-max",
+    "arch": "x86_64",
+    "file": "MAX"
+   },
+   {
+    "edition": "live-max",
+    "arch": "aarch64",
+    "file": "MAX"
+   },
+   {
+    "edition": "live-min",
+    "arch": "x86_64",
+    "file": "MIN"
+   },
+   {
+    "edition": "live-min",
+    "arch": "aarch64",
+    "file": "MIN"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "x86_64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "live-xfce",
+    "arch": "aarch64",
+    "file": "XFCE",
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
+  "id": "centos-stream-10-server-p550-riscv64",
+  "name": "CentOS Stream",
+  "channel": "stable",
+  "arch": "riscv64",
+  "homepage": "https://www.centos.org/",
+  "base": "https://mirror.stream.centos.org/SIGs/10-stream/altimages/images/riscv/riscv64/",
+  "pattern": "CentOS-Stream-Image-Server-P550\\.riscv64-10-(\\d{8})\\.raw\\.xz",
+  "edition": "server-p550",
+  "sums": "SHA256SUM",
+  "desktop": "none",
+  "kind": "preinstalled",
+  "media": "sd"
  }
 ]
