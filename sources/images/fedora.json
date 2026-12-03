@@ -258,5 +258,469 @@
    "signer_from": "fedora",
    "release": "43"
   }
+ },
+ {
+  "id": "fedora-45-${edition}-${arch}",
+  "name": "Fedora",
+  "channel": "stable",
+  "homepage": "https://fedoraproject.org/",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "sums_pattern": "Fedora-${dir}-45-[\\d.]+-${arch}-CHECKSUM",
+  "signature": {
+   "clearsigned": true,
+   "signer_from": "fedora",
+   "release": "45"
+  },
+  "pattern": "Fedora-${file}-(45-[\\d.]+)\\.${arch}\\.iso",
+  "kind": "live",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "budgie",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "Budgie-Live",
+    "desktop": "budgie"
+   },
+   {
+    "edition": "cinnamon",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "Cinnamon-Live",
+    "desktop": "cinnamon"
+   },
+   {
+    "edition": "cosmic",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "COSMIC-Live",
+    "desktop": "cosmic"
+   },
+   {
+    "edition": "i3",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "i3-Live",
+    "desktop": "i3"
+   },
+   {
+    "edition": "kde-mobile",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "KDE-Mobile-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "lxde",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "LXDE-Live",
+    "desktop": "lxde"
+   },
+   {
+    "edition": "lxqt",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "LXQt-Live",
+    "desktop": "lxqt"
+   },
+   {
+    "edition": "mate",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "MATE_Compiz-Live",
+    "desktop": "mate"
+   },
+   {
+    "edition": "miraclewm",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "MiracleWM-Live"
+   },
+   {
+    "edition": "soas",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "SoaS-Live"
+   },
+   {
+    "edition": "sway",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "Sway-Live",
+    "desktop": "sway"
+   },
+   {
+    "edition": "xfce",
+    "arch": "x86_64",
+    "dir": "Spins",
+    "file": "Xfce-Live",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "cosmic",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "COSMIC-Live",
+    "desktop": "cosmic"
+   },
+   {
+    "edition": "i3",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "i3-Live",
+    "desktop": "i3"
+   },
+   {
+    "edition": "kde-mobile",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "KDE-Mobile-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "lxqt",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "LXQt-Live",
+    "desktop": "lxqt"
+   },
+   {
+    "edition": "miraclewm",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "MiracleWM-Live"
+   },
+   {
+    "edition": "soas",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "SoaS-Live"
+   },
+   {
+    "edition": "xfce",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "Xfce-Live",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "astronomy",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Astronomy_KDE-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "design-suite",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Design_suite-Live"
+   },
+   {
+    "edition": "games",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Games-Live"
+   },
+   {
+    "edition": "jam",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Jam_KDE-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "python-classroom",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Python-Classroom-Live"
+   },
+   {
+    "edition": "scientific",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Scientific_KDE-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "security-lab",
+    "arch": "x86_64",
+    "dir": "Labs",
+    "file": "Security-Live"
+   },
+   {
+    "edition": "python-classroom",
+    "arch": "aarch64",
+    "dir": "Labs",
+    "file": "Python-Classroom-Live"
+   },
+   {
+    "edition": "scientific",
+    "arch": "aarch64",
+    "dir": "Labs",
+    "file": "Scientific_KDE-Live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "kde",
+    "arch": "aarch64",
+    "dir": "KDE",
+    "file": "KDE-Desktop-Live",
+    "desktop": "kde"
+   }
+  ]
+ },
+ {
+  "id": "fedora-45-${edition}-${arch}",
+  "name": "Fedora",
+  "channel": "stable",
+  "homepage": "https://fedoraproject.org/",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "sums_pattern": "Fedora-${dir}-45-[\\d.]+-${arch}-CHECKSUM",
+  "signature": {
+   "clearsigned": true,
+   "signer_from": "fedora",
+   "release": "45"
+  },
+  "pattern": "Fedora-${file}-(45-[\\d.]+)\\.${arch}\\.iso",
+  "kind": "installer",
+  "media": "usb",
+  "variants": [
+   {
+    "edition": "kinoite",
+    "arch": "x86_64",
+    "dir": "Kinoite",
+    "file": "Kinoite-Installer",
+    "desktop": "kde"
+   },
+   {
+    "edition": "kinoite",
+    "arch": "aarch64",
+    "dir": "Kinoite",
+    "file": "Kinoite-Installer",
+    "desktop": "kde"
+   },
+   {
+    "edition": "silverblue",
+    "arch": "x86_64",
+    "dir": "Silverblue",
+    "file": "Silverblue-Installer",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "silverblue",
+    "arch": "aarch64",
+    "dir": "Silverblue",
+    "file": "Silverblue-Installer",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "cosmic-atomic",
+    "arch": "x86_64",
+    "dir": "COSMIC-Atomic",
+    "file": "CosmicAtomic-Installer",
+    "desktop": "cosmic"
+   },
+   {
+    "edition": "cosmic-atomic",
+    "arch": "aarch64",
+    "dir": "COSMIC-Atomic",
+    "file": "CosmicAtomic-Installer",
+    "desktop": "cosmic"
+   },
+   {
+    "edition": "budgie-atomic",
+    "arch": "x86_64",
+    "dir": "Budgie-Atomic",
+    "file": "BudgieAtomic-Installer",
+    "desktop": "budgie"
+   },
+   {
+    "edition": "sway-atomic",
+    "arch": "x86_64",
+    "dir": "Sway-Atomic",
+    "file": "SwayAtomic-Installer",
+    "desktop": "sway"
+   }
+  ]
+ },
+ {
+  "id": "fedora-45-${edition}-${arch}",
+  "name": "Fedora",
+  "channel": "stable",
+  "homepage": "https://fedoraproject.org/",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/images/",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/images/",
+  "sums_pattern": "Fedora-${dir}-45-[\\d.]+-${arch}-CHECKSUM",
+  "signature": {
+   "clearsigned": true,
+   "signer_from": "fedora",
+   "release": "45"
+  },
+  "pattern": "Fedora-${file}-(45-[\\d.]+)\\.${arch}\\.raw\\.xz",
+  "kind": "preinstalled",
+  "media": "sd",
+  "variants": [
+   {
+    "edition": "cosmic-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "COSMIC-Disk",
+    "desktop": "cosmic"
+   },
+   {
+    "edition": "kde-mobile-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "KDE-Mobile-Disk",
+    "desktop": "kde"
+   },
+   {
+    "edition": "lxqt-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "LXQt-Disk",
+    "desktop": "lxqt"
+   },
+   {
+    "edition": "minimal-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "Minimal",
+    "desktop": "none"
+   },
+   {
+    "edition": "miraclewm-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "MiracleWM-Disk"
+   },
+   {
+    "edition": "soas-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "SoaS-Disk"
+   },
+   {
+    "edition": "xfce-disk",
+    "arch": "aarch64",
+    "dir": "Spins",
+    "file": "Xfce-Disk",
+    "desktop": "xfce"
+   },
+   {
+    "edition": "python-classroom-disk",
+    "arch": "aarch64",
+    "dir": "Labs",
+    "file": "Python-Classroom-Disk"
+   },
+   {
+    "edition": "scientific-disk",
+    "arch": "aarch64",
+    "dir": "Labs",
+    "file": "Scientific_KDE-Disk",
+    "desktop": "kde"
+   },
+   {
+    "edition": "kde-disk",
+    "arch": "aarch64",
+    "dir": "KDE",
+    "file": "KDE-Desktop-Disk",
+    "desktop": "kde"
+   },
+   {
+    "edition": "kinoite-disk",
+    "arch": "aarch64",
+    "dir": "Kinoite",
+    "file": "Kinoite-Disk",
+    "desktop": "kde"
+   },
+   {
+    "edition": "silverblue-disk",
+    "arch": "aarch64",
+    "dir": "Silverblue",
+    "file": "Silverblue-Disk",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "workstation-disk",
+    "arch": "aarch64",
+    "dir": "Workstation",
+    "file": "Workstation-Disk",
+    "desktop": "gnome"
+   },
+   {
+    "edition": "server-disk",
+    "arch": "aarch64",
+    "dir": "Server",
+    "file": "Server-Host-Generic",
+    "desktop": "none"
+   }
+  ]
+ },
+ {
+  "id": "fedora-45-${edition}-${arch}",
+  "name": "Fedora",
+  "channel": "stable",
+  "homepage": "https://fedoraproject.org/",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/45/${dir}/${arch}/iso/",
+  "sums_pattern": "Fedora-${dir}-45-[\\d.]+-${arch}-CHECKSUM",
+  "signature": {
+   "clearsigned": true,
+   "signer_from": "fedora",
+   "release": "45"
+  },
+  "pattern": "Fedora-${file}-${arch}-(45-[\\d.]+)\\.iso",
+  "variants": [
+   {
+    "edition": "everything-netinst",
+    "arch": "x86_64",
+    "dir": "Everything",
+    "file": "Everything-netinst",
+    "desktop": "choice",
+    "kind": "netinst",
+    "media": "usb"
+   },
+   {
+    "edition": "everything-netinst",
+    "arch": "aarch64",
+    "dir": "Everything",
+    "file": "Everything-netinst",
+    "desktop": "choice",
+    "kind": "netinst",
+    "media": "usb"
+   },
+   {
+    "edition": "server-netinst",
+    "arch": "x86_64",
+    "dir": "Server",
+    "file": "Server-netinst",
+    "desktop": "none",
+    "kind": "netinst",
+    "media": "usb"
+   },
+   {
+    "edition": "server-netinst",
+    "arch": "aarch64",
+    "dir": "Server",
+    "file": "Server-netinst",
+    "desktop": "none",
+    "kind": "netinst",
+    "media": "usb"
+   },
+   {
+    "edition": "server",
+    "arch": "aarch64",
+    "dir": "Server",
+    "file": "Server-dvd",
+    "desktop": "none",
+    "kind": "installer",
+    "media": "usb"
+   }
+  ]
  }
 ]
