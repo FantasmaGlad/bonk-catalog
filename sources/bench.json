@@ -12,11 +12,11 @@
   },
   "proof": "\\[!!\\]",
   "options": [
-   "--entree",
+   "--entry",
    "1",
-   "--memoire",
+   "--memory",
    "2048",
-   "--delai",
+   "--timeout",
    "300"
   ]
  },
@@ -33,13 +33,13 @@
   },
   "proof": "[Aa]naconda",
   "options": [
-   "--ligne",
+   "--line",
    "2",
-   "--attente",
+   "--wait",
    "4",
-   "--memoire",
+   "--memory",
    "3072",
-   "--delai",
+   "--timeout",
    "300"
   ]
  },
@@ -55,13 +55,13 @@
   },
   "proof": "login:",
   "options": [
-   "--attente",
+   "--wait",
    "2",
-   "--delai",
+   "--timeout",
    "300"
   ],
   "bios_options": [
-   "--attente",
+   "--wait",
    "8"
   ]
  }
