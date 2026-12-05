@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalog import network, signatures
+from catalog import fedora, keyring, network, signatures
 from fixtures import HASH_A, HASH_B
 
 
@@ -92,7 +92,7 @@ class FedoraKeys(GpgHome):
 
     def setUp(self):
         self.fetched = tempfile.TemporaryDirectory()
-        patch = mock.patch.object(signatures, "FETCHED_KEYS", Path(self.fetched.name))
+        patch = mock.patch.object(keyring, "FETCHED_KEYS", Path(self.fetched.name))
         patch.start()
         self.addCleanup(patch.stop)
         self.addCleanup(self.fetched.cleanup)
@@ -102,7 +102,7 @@ class FedoraKeys(GpgHome):
         return f"<p>Fedora {release}</p><p>ID: rsa4096/00 2026-01-01</p><p>Fingerprint: {spaced}</p>"
 
     def signer(self, release, page, pinned):
-        return signatures.fedora_signer(release, fetch_text=lambda _: page, fetch_raw=lambda _: self.keyring, pinned=pinned)
+        return fedora.fedora_signer(release, fetch_text=lambda _: page, fetch_raw=lambda _: self.keyring, pinned=pinned)
 
     def test_an_unpinned_release_key_is_taken_from_the_official_page_and_keyring(self):
         self.assertEqual(self.signer("46", self.page("46", self.fedora), self.keys), self.fedora)
@@ -112,7 +112,7 @@ class FedoraKeys(GpgHome):
         pinned = Path(self.fetched.name, "pinned")
         pinned.mkdir()
         (pinned / f"{self.fedora}.asc").write_bytes(self.gpg("--armor", "--export", self.fedora, text=False).stdout)
-        self.assertEqual(signatures.fedora_signer("46", fetch_text=self.fail, fetch_raw=self.fail, pinned=pinned), self.fedora)
+        self.assertEqual(fedora.fedora_signer("46", fetch_text=self.fail, fetch_raw=self.fail, pinned=pinned), self.fedora)
 
     def test_a_fingerprint_the_keyring_does_not_carry_is_refused(self):
         with self.assertRaises(network.SourceError):

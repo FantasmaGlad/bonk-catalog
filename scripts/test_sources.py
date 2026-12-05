@@ -138,7 +138,7 @@ class Signed(unittest.TestCase):
 
     def test_a_pinned_key_exists_for_every_signer(self):
         sources = image_sources(Path(__file__).resolve().parents[1])
-        keys = Path(__file__).resolve().parents[1] / "keys/editeurs"
+        keys = Path(__file__).resolve().parents[1] / "keys/publishers"
         for signer in {s["signature"]["signer"] for s in sources if "signer" in s.get("signature", {})}:
             self.assertTrue((keys / f"{signer}.asc").is_file(), signer)
         for source in sources:
