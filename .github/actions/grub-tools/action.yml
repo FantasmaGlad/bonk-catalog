@@ -1,0 +1,10 @@
+name: GRUB build tools
+description: Packages that build GRUB for x86_64 and arm64.
+runs:
+  using: composite
+  steps:
+    - name: GRUB build tools
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu

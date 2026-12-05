@@ -31,11 +31,8 @@ jobs:
           else
             echo "new_version=$version" >> "$GITHUB_OUTPUT"
           fi
-      - name: Build tools
+      - uses: ./.github/actions/grub-tools
         if: steps.watch.outputs.new_version != ''
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
       - name: Build the new release
         if: steps.watch.outputs.new_version != ''
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"
