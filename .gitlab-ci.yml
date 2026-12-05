@@ -1,4 +1,4 @@
-# Runs on the GitLab copy of this repository: it still fails, and GitLab mails the maintainer, when
+# Runs on the GitLab copy of this repository: it still fails, and GitLab sends a failure mail, when
 # GitHub has stopped the scheduled publication.
 workflow:
   rules:

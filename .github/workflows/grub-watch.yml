@@ -37,7 +37,7 @@ jobs:
       - name: Build the new release
         if: steps.watch.outputs.new_version != ''
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"
-      # Never merged here: a boot loader is published only after the maintainer reviews it.
+      # Never merged here: a boot loader is published only after a manual review.
       - name: Propose the update
         if: steps.watch.outputs.new_version != ''
         env:
