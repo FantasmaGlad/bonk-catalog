@@ -50,9 +50,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
+        run: bash scripts/grub-tools.sh
       - name: Verify the GNU archive and build
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"
 
@@ -71,9 +69,7 @@ jobs:
         with:
           persist-credentials: false
       - name: GRUB build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
+        run: bash scripts/grub-tools.sh
       # Written by the weekly bench only, on its own branch; absent before its first run.
       - name: Bench proofs
         run: |

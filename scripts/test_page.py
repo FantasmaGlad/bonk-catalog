@@ -39,6 +39,16 @@ class Page(unittest.TestCase):
         self.assertIn("ubuntu 26.10", catalog_page.index_page(catalog, [update]))
 
 
+class VaultRate(unittest.TestCase):
+    def test_the_rate_counts_the_isos_of_the_catalog(self):
+        images = [
+            {"id": "live", "url": "https://h/live.iso", "vault_family": "debian_live"},
+            {"id": "bsd", "url": "https://h/bsd.iso"},
+            {"id": "arm", "url": "https://h/arm.img.xz"},
+        ]
+        self.assertEqual(catalog_page.summary({"images": images}), (1, 2))
+
+
 class Sizes(unittest.TestCase):
     def test_megabytes_under_a_gigabyte(self):
         self.assertEqual(catalog_page.size_label(17_350_656), "17 MB")

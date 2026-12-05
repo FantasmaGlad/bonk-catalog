@@ -144,27 +144,19 @@ def resolve_read(source, image, previous, fetch, stat, compute, fetch_raw=fetch_
     return image
 
 
-def resolve(
-    source, fetch=fetch_text, stat=head, previous=None, compute=hash_url, reach=reachable,
-    fetch_raw=fetch_bytes, verify=verify_signed,
-):
-    image = {
-        key: source[key]
-        for key in IMAGE_KEPT
-        if key in source
-    }
-    if "official_page" in source:
-        reach(source["official_page"])
-        image.update(
-            version=source["version"],
-            released=source["released"],
-            official_page=source["official_page"],
-        )
-        return image
-    if "fwlink" in source or "direct" in source:
-        return resolve_computed(source, image, previous or {}, compute)
-    if "page" in source or "latest" in source:
-        return resolve_read(source, image, previous or {}, fetch, stat, compute, fetch_raw, verify)
+def resolve_official(source, image, reach):
+    """A publisher that serves no direct file: the catalog links its download page."""
+    reach(source["official_page"])
+    image.update(
+        version=source["version"],
+        released=source["released"],
+        official_page=source["official_page"],
+    )
+    return image
+
+
+def listing_sums(source, fetch):
+    """The folder of the release and the name of its hash file."""
     if "folders" in source:
         base, sums = newest_folder(source, fetch)
     else:
@@ -175,6 +167,12 @@ def resolve(
         sums = source.get("sums") or find_in_listing(
             fetch(source.get("listing", base)), source["sums_pattern"]
         )
+    return base, sums
+
+
+def resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, verify):
+    """A folder that publishes a hash list: the image is the newest file the list names."""
+    base, sums = listing_sums(source, fetch)
     if "signature" in source:
         text = signed_text(source, base + sums, fetch_raw, verify)
     else:
@@ -182,8 +180,6 @@ def resolve(
     name, version, published = pick_file(parse_sums(text), source["pattern"])
     url = base + name
     size, released = stat(url)
-    version = source.get("version", version)
-    previous = previous or {}
     if len(published) == 64:
         sha256 = published
     elif previous.get("url") == url and previous.get("size_bytes") == size:
@@ -191,5 +187,26 @@ def resolve(
     else:
         # Only a SHA-512 list (Kicksecure): the SHA-256 is computed while checking it.
         sha256 = compute(url, "sha512", published)
-    image.update(version=version, released=released, url=url, sha256=sha256, size_bytes=size)
+    image.update(
+        version=source.get("version", version), released=released, url=url, sha256=sha256, size_bytes=size
+    )
     return image
+
+
+def resolve(
+    source, fetch=fetch_text, stat=head, previous=None, compute=hash_url, reach=reachable,
+    fetch_raw=fetch_bytes, verify=verify_signed,
+):
+    image = {
+        key: source[key]
+        for key in IMAGE_KEPT
+        if key in source
+    }
+    previous = previous or {}
+    if "official_page" in source:
+        return resolve_official(source, image, reach)
+    if "fwlink" in source or "direct" in source:
+        return resolve_computed(source, image, previous, compute)
+    if "page" in source or "latest" in source:
+        return resolve_read(source, image, previous, fetch, stat, compute, fetch_raw, verify)
+    return resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, verify)

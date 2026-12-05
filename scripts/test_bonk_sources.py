@@ -4,7 +4,7 @@ import unittest
 from bonk_sources import pem_of, trusted_keys
 
 CURRENT = "0aa9f466763f33450ae82117f300d4903262a84a2111ae313df1e8b15ab167d4"
-# The PEM that verified the catalog while the keys were copied into this repository.
+# Known-good PEM of CURRENT that the catalog signature check accepts, pinning the encoding.
 CURRENT_PEM = "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACqn0ZnY/M0UK6CEX8wDUkDJiqEohEa4xPfHosVqxZ9Q=\n-----END PUBLIC KEY-----\n"
 
 

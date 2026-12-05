@@ -1,7 +1,7 @@
 import re
 
-# Same rules as Bonk's reader (bonk-catalog/src/manifest/verify.rs, link.rs): one failing entry makes Bonk
-# refuse the whole catalog, so a catalog that breaks one is never signed.
+# Same rules as Bonk's reader (Bonk/crates/bonk-catalog/src/manifest/verify.rs and src/link.rs): one failing
+# entry makes Bonk refuse the whole catalog, so a catalog that breaks one is never signed.
 IMAGE_ID = re.compile(r"[a-z0-9._][a-z0-9._-]{0,127}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SHA256 = re.compile(r"[0-9a-fA-F]{64}")

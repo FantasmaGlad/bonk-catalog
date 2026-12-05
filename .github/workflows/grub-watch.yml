@@ -33,9 +33,7 @@ jobs:
           fi
       - name: Build tools
         if: steps.watch.outputs.new_version != ''
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
+        run: bash scripts/grub-tools.sh
       - name: Build the new release
         if: steps.watch.outputs.new_version != ''
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"

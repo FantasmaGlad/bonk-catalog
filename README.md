@@ -32,7 +32,7 @@
 
 ## Sources
 
-No image is hosted. Every day, links and hashes are read from each publisher; a publisher's signature is checked against its key pinned in `keys/editeurs/`. An image that can no longer be read is kept 30 days, then removed; the catalog expires 14 days after publication. Each week, representative images are started under QEMU and the proof is published with them.
+No image is hosted. Every day, links and hashes are read from each publisher; a publisher's signature is checked against its key pinned in `keys/publishers/`. An image that can no longer be read is kept 30 days, then removed; the catalog expires 14 days after publication. Each week, representative images are started under QEMU and the proof is published with them.
 
 GRUB is built from the signed GNU archive named in [`sources/grub.json`](sources/grub.json), under the GPL-3.0-or-later, its source published next to it.
 

@@ -1,7 +1,7 @@
 import html
 import time
 
-from catalog.coverage import is_iso, summary
+from catalog.coverage import is_iso
 
 
 def newer_section(updates):
@@ -73,6 +73,12 @@ def base_sections(catalog):
         ]
         sections.append(base_section(bases.get(category, category), images, vault_names))
     return sections
+
+
+def summary(catalog):
+    """ISOs a vault family starts, and ISOs in the catalog."""
+    isos = [image for image in catalog["images"] if is_iso(image)]
+    return sum(bool(image.get("vault_family")) for image in isos), len(isos)
 
 
 def index_page(catalog, updates=()):
