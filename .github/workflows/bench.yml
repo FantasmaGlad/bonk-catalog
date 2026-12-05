@@ -106,7 +106,7 @@ jobs:
           "$BONK" info "$image" --json > "$work/info.json" || rm -f "$work/info.json"
           "$BONK" write --simulate "$work/drive.img" --image "$IMAGE" --cache-dir "$work/cache" --yes --progress none
           read -r -a options <<< "$OPTIONS"
-          python3 bonk-source/.github/scripts/demarrage-qemu.py "$work/drive.img" "$FIRMWARE" "$LOADER" "$PROOF" "$work" "${options[@]}"
+          python3 bonk-source/.github/scripts/boot-qemu.py "$work/drive.img" "$FIRMWARE" "$LOADER" "$PROOF" "$work" "${options[@]}"
       - name: Result
         if: always()
         working-directory: scripts
@@ -132,7 +132,7 @@ jobs:
         with:
           name: trace-${{ matrix.image }}-${{ matrix.firmware }}
           path: |
-            ${{ runner.temp }}/bench/serie.log
+            ${{ runner.temp }}/bench/serial.log
             ${{ runner.temp }}/bench/*.png
           retention-days: 7
 

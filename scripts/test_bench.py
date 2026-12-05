@@ -8,8 +8,8 @@ DEBIAN = {
     "firmware": ["bios", "uefi", "secureboot"],
     "loader": {"bios": "isolinux", "uefi": "grub"},
     "proof": "login:",
-    "options": ["--delai", "300"],
-    "bios_options": ["--attente", "8"],
+    "options": ["--timeout", "300"],
+    "bios_options": ["--wait", "8"],
 }
 RUN = "https://github.com/o/r/actions/runs/1"
 
@@ -23,8 +23,8 @@ class Bench(unittest.TestCase):
         boots = matrix([DEBIAN])
         self.assertEqual([boot["firmware"] for boot in boots], ["bios", "uefi", "secureboot"])
         self.assertEqual([boot["loader"] for boot in boots], ["isolinux", "grub", "grub"])
-        self.assertEqual(boots[0]["options"], "--delai 300 --attente 8")
-        self.assertEqual(boots[1]["options"], "--delai 300")
+        self.assertEqual(boots[0]["options"], "--timeout 300 --wait 8")
+        self.assertEqual(boots[1]["options"], "--timeout 300")
 
     def test_a_bench_entry_outside_the_rules_is_refused(self):
         self.assertEqual(list(bench_errors([DEBIAN], {"debian"})), [])
