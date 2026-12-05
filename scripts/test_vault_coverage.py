@@ -6,7 +6,7 @@ from pathlib import Path
 
 from vault_coverage import bonk_info
 
-from catalog.coverage import is_iso, measure, merge, summary, vault_of
+from catalog.coverage import is_iso, measure, merge, vault_of
 
 DAY = "2026-11-30"
 
@@ -64,14 +64,6 @@ class Coverage(unittest.TestCase):
         self.assertEqual(vault_of(coverage, "live"), {"vault_family": "debian_live"})
         self.assertEqual(vault_of(coverage, "bsd"), {})
         self.assertEqual(vault_of(coverage, "other"), {})
-
-    def test_the_rate_counts_the_isos_of_the_catalog(self):
-        images = [
-            image("live", "https://h/live.iso", vault_family="debian_live"),
-            image("bsd", "https://h/bsd.iso"),
-            image("arm", "https://h/arm.img.xz"),
-        ]
-        self.assertEqual(summary({"images": images}), (1, 2))
 
 
 class Command(unittest.TestCase):

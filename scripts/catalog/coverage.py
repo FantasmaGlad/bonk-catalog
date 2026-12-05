@@ -33,9 +33,3 @@ def merge(measures, previous, day):
 def vault_of(coverage, image_id):
     family = coverage.get(image_id, {}).get("family")
     return {"vault_family": family} if family else {}
-
-
-def summary(catalog):
-    """ISOs a vault family starts, and ISOs in the catalog."""
-    isos = [image for image in catalog["images"] if is_iso(image)]
-    return sum(bool(image.get("vault_family")) for image in isos), len(isos)
