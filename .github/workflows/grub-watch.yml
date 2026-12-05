@@ -31,8 +31,9 @@ jobs:
           else
             echo "new_version=$version" >> "$GITHUB_OUTPUT"
           fi
-      - uses: ./.github/actions/grub-tools
+      - name: Build tools
         if: steps.watch.outputs.new_version != ''
+        run: bash scripts/grub-tools.sh
       - name: Build the new release
         if: steps.watch.outputs.new_version != ''
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"

@@ -31,7 +31,11 @@ jobs:
           persist-credentials: false
       - name: Tests
         run: python3 -m unittest discover -s scripts -v
-      - uses: ./.github/actions/bonk-keys
+      - name: Vault families and trusted keys of Bonk's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BONK: ${{ github.repository_owner }}/Bonk
+        run: python3 scripts/bonk_sources.py "$BONK" "$RUNNER_TEMP/bonk"
       - name: Read the real sources, without signing
         env:
           GH_TOKEN: ${{ github.token }}
@@ -45,7 +49,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/grub-tools
+      - name: Build tools
+        run: bash scripts/grub-tools.sh
       - name: Verify the GNU archive and build
         run: python3 scripts/grub.py build --output "$RUNNER_TEMP/grub"
 
@@ -63,7 +68,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/grub-tools
+      - name: GRUB build tools
+        run: bash scripts/grub-tools.sh
       # Written by the weekly bench only, on its own branch; absent before its first run.
       - name: Bench proofs
         run: |
@@ -75,7 +81,11 @@ jobs:
             2) echo '{}' > "$RUNNER_TEMP/boot.json"; echo '{}' > "$RUNNER_TEMP/vault.json" ;;
             *) exit "$status" ;;
           esac
-      - uses: ./.github/actions/bonk-keys
+      - name: Vault families and trusted keys of Bonk's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BONK: ${{ github.repository_owner }}/Bonk
+        run: python3 scripts/bonk_sources.py "$BONK" "$RUNNER_TEMP/bonk"
       - name: Generate
         env:
           GH_TOKEN: ${{ github.token }}
@@ -154,9 +164,13 @@ jobs:
         with:
           name: signature
           path: site/v2
-      - uses: ./.github/actions/bonk-keys
       - name: Check the signature against the keys Bonk trusts
-        run: python3 scripts/check_signature.py "$RUNNER_TEMP/bonk" site/v2/catalog.json site/v2/catalog.json.sig
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BONK: ${{ github.repository_owner }}/Bonk
+        run: |
+          python3 scripts/bonk_sources.py "$BONK" "$RUNNER_TEMP/bonk"
+          python3 scripts/check_signature.py "$RUNNER_TEMP/bonk" site/v2/catalog.json site/v2/catalog.json.sig
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
@@ -209,11 +223,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/bonk-keys
       - name: Check the public signature against the keys Bonk trusts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BONK: ${{ github.repository_owner }}/Bonk
         run: |
           curl -fsSL --retry 5 --retry-all-errors -o catalog.json https://catalog.bonk-os.app/v2/catalog.json
           curl -fsSL --retry 5 --retry-all-errors -o catalog.json.sig https://catalog.bonk-os.app/v2/catalog.json.sig
+          python3 scripts/bonk_sources.py "$BONK" "$RUNNER_TEMP/bonk"
           python3 scripts/check_signature.py "$RUNNER_TEMP/bonk" catalog.json catalog.json.sig
       - name: Check GRUB at its public address
         run: python3 scripts/grub.py check-published
