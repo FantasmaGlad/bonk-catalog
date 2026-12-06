@@ -21,7 +21,7 @@ KEY = ROOT / "keys/grub-signer.asc"
 PUBLISHED = "https://catalog.bonk-os.app/v2/"
 ARCHIVE = re.compile(r"grub-(\d+\.\d+(?:\.\d+)?)\.tar\.xz(?![.\w])")
 # Removable-media names: the firmware of each processor loads its own.
-ARCHITECTURES = {"x86_64": "BOOTX64.EFI", "aarch64": "BOOTAA64.EFI"}
+ARCHITECTURES = {"x86_64": "BOOTX64.EFI", "aarch64": "BOOTAA64.EFI", "riscv64": "BOOTRISCV64.EFI"}
 BIOS = {"boot": "bios/boot.img", "core": "bios/core.img"}
 TIMEOUT_SECONDS = 120
 LISTING_LIMIT = 4 << 20
