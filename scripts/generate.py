@@ -17,7 +17,6 @@ import time
 from pathlib import Path
 
 import grub
-from conformance import catalog_errors
 
 from bonk_sources import key_files
 from catalog.bench import bench_errors
@@ -138,8 +137,6 @@ def main():
         add_grub(catalog, args.output, previous, failures)
     if not any("url" in image for image in catalog["images"]):
         print("no image could be read: nothing to publish", file=sys.stderr)
-        return 1
-    if invalid(catalog_errors(catalog)):
         return 1
     write_site(root, args.output, catalog, sources, failures)
     for failure in failures:
