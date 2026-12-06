@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/FantasmaGlad/Bonk/security/advisories/new
+    about: Privately, never in a public issue.
+  - name: Report a bug in Bonk
+    url: https://github.com/FantasmaGlad/Bonk/issues/new/choose
+    about: Bugs of the application go to its repository.
+  - name: Ask a question
+    url: https://github.com/FantasmaGlad/Bonk/discussions/new?category=q-a
+    about: Usage and help, in the Bonk discussions.

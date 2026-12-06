@@ -1,0 +1,33 @@
+name: Image problem
+description: A system of the catalog is missing, outdated or does not download.
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Broken link
+        - Hash does not match
+        - Newer version published
+        - System missing
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and version
+      description: As shown by Bonk or on bonk-os.app/images, for example Debian 13 netinst amd64.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Publisher page
+      description: Where the publisher offers the image and its checksum.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Error code (Exxxx) and message, if Bonk gave one.
