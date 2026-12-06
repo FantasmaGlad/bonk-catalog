@@ -40,6 +40,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/generate.py --no-compute --bonk "$RUNNER_TEMP/bonk" --output "$RUNNER_TEMP/site/v2"
+      # One entry Bonk refuses makes it refuse the whole catalog: the published reader decides before signing.
+      - name: Read the catalog with the published Bonk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG: ${{ runner.temp }}/site/v2/catalog.json
+        run: |
+          version=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq .tagName)
+          bonk=$(scripts/published-bonk.sh "$version")
+          "$bonk" catalog check "$CATALOG"
 
   grub:
     name: grub
@@ -95,6 +104,15 @@ jobs:
           --proofs "$RUNNER_TEMP/boot.json"
           --coverage "$RUNNER_TEMP/vault.json"
           --bonk "$RUNNER_TEMP/bonk"
+      # One entry Bonk refuses makes it refuse the whole catalog: the published reader decides before signing.
+      - name: Read the catalog with the published Bonk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CATALOG: site/v2/catalog.json
+        run: |
+          version=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq .tagName)
+          bonk=$(scripts/published-bonk.sh "$version")
+          "$bonk" catalog check "$CATALOG"
       - name: Report failing sources
         env:
           GH_TOKEN: ${{ github.token }}
