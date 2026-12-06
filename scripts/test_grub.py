@@ -77,14 +77,14 @@ class Prepare(unittest.TestCase):
         files = {"efi_aarch64": b"arm", "efi_x86_64": b"efi", "bios_boot": b"mbr", "bios_core": b"core",
                  "source": b"tar", "source_signature": b"sig"}
         previous = self.previous(files)
-        served = lambda url, limit=None: b"autre" if url.endswith("EFI") else files["source"]
+        served = lambda url, limit=None: b"other" if url.endswith("EFI") else files["source"]
         built = []
         with mock.patch.object(grub, "download", side_effect=served), \
                 mock.patch.object(grub, "fetch_archive", side_effect=self.fake_archive):
             entry, error = grub.prepare(self.output, previous, published="https://x/",
-                                 build=self.builder(built, b"neuf"))
+                                 build=self.builder(built, b"new"))
         self.assertEqual(built, ["x86_64", "aarch64", "bios"])
-        self.assertEqual(entry["efi"]["x86_64"]["sha256"], hashlib.sha256(b"neuf").hexdigest())
+        self.assertEqual(entry["efi"]["x86_64"]["sha256"], hashlib.sha256(b"new").hexdigest())
         self.assertEqual(entry["efi"]["aarch64"]["path"], f"grub/{self.source['version']}/BOOTAA64.EFI")
 
     def test_a_new_build_id_rebuilds(self):
@@ -142,7 +142,7 @@ class Status(unittest.TestCase):
         self.assertEqual((report["status"], report["signed"]), ("ok", "2026-01-14"))
         self.assertEqual(report["efi"]["x86_64"]["url"], "https://c/efi_x86_64")
         self.assertEqual(report["bios"]["core"]["url"], "https://c/bios_core")
-        (output / "bios_core").write_bytes(b"autre")
+        (output / "bios_core").write_bytes(b"other")
         report = grub.status_report(entry, output, None, "2026-11-09", published="https://c/")
         self.assertEqual(report["status"], "failed")
 
@@ -157,8 +157,8 @@ class Status(unittest.TestCase):
         self.assertEqual((report["status"], report["signature_verified"]), ("failed", False))
 
     def test_no_entry_is_missing(self):
-        report = grub.status_report(None, Path("."), "miroirs absents", "2026-11-09")
-        self.assertEqual((report["status"], report["error"]), ("missing", "miroirs absents"))
+        report = grub.status_report(None, Path("."), "mirrors missing", "2026-11-09")
+        self.assertEqual((report["status"], report["error"]), ("missing", "mirrors missing"))
 
 
 class Archive(unittest.TestCase):

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import json
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -82,7 +81,7 @@ class Folders(unittest.TestCase):
         self.assertEqual((image["version"], image["sha256"]), ("20261030", HASH_A))
 
     def test_no_folder_with_the_image_is_an_error(self):
-        pages = {"https://h/hipster/": '<a href="./20261107/">x</a>', "https://h/hipster/20261107/": "autre"}
+        pages = {"https://h/hipster/": '<a href="./20261107/">x</a>', "https://h/hipster/20261107/": "other"}
         with self.assertRaisesRegex(network.SourceError, "no folder holds"):
             sources.resolve(self.SOURCE, fetch=pages.__getitem__, stat=None)
 
@@ -480,7 +479,7 @@ class Read(unittest.TestCase):
             image = self.resolve(extra, lambda _: f"{HASH_A}  a-7.img.xz")
             self.assertEqual((image["url"], image["version"], image["sha256"]), ("https://h/d/a-7.img.xz", "7", HASH_A))
             with self.assertRaisesRegex(network.SourceError, "no address matches"):
-                self.resolve({**extra, "pattern": r"autre"}, lambda _: "")
+                self.resolve({**extra, "pattern": r"other"}, lambda _: "")
 
     def test_prefix_size_and_fixed_version_from_the_source(self):
         extra = {

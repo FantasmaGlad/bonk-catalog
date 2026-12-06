@@ -56,7 +56,7 @@ class Bench(unittest.TestCase):
 
     def test_an_image_that_no_longer_boots_keeps_its_last_proof(self):
         old = {"firmware": ["uefi"], "proved": {"date": "2026-11-16", "bench": "https://old"}}
-        proofs, failures = merge([DEBIAN], [result("uefi", False)], {"debian": old, "partie": old}, RUN, "2026-11-23")
+        proofs, failures = merge([DEBIAN], [result("uefi", False)], {"debian": old, "gone": old}, RUN, "2026-11-23")
         self.assertEqual(proofs, {"debian": old})
         self.assertEqual(failures, [{"id": "debian", "error": "boot failed: bios, uefi, secureboot"}])
 

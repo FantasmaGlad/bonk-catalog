@@ -36,7 +36,7 @@ class Building(unittest.TestCase):
         proof = {"firmware": ["bios", "uefi"], "proved": {"date": "2026-11-23", "bench": "https://run"}}
         with mock.patch.object(build, "resolve", return_value={"id": SOURCE["id"], "url": "https://new/"}):
             catalog, _ = build.build([SOURCE], [], {}, {}, 100, proofs={SOURCE["id"]: proof})
-            unproved, _ = build.build([SOURCE], [], {}, {}, 100, proofs={"autre": proof})
+            unproved, _ = build.build([SOURCE], [], {}, {}, 100, proofs={"other": proof})
         self.assertEqual(catalog["images"][0]["boot"], proof)
         self.assertNotIn("boot", unproved["images"][0])
 

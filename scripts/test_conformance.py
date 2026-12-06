@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-import json
 import unittest
-from pathlib import Path
 
 from conformance import catalog_errors
 
