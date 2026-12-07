@@ -52,9 +52,8 @@ def read_address(source, fetch):
     matches = list(re.finditer(source["pattern"], text, re.DOTALL))
     if not matches:
         raise SourceError(f"no address matches {source['pattern']}")
-    # A listing that keeps every release names the newest anywhere: `newest` picks it by version, or by the
-    # groups `newest_by` names, in order, when versions do not sort (month names, upload times) or a revision
-    # follows them (Zorin `-r2`); a group the match leaves empty sorts first.
+    # `newest` picks the highest version of a listing that keeps every release; `newest_by` names the groups
+    # to sort by, in order, when the version alone does not order them.
     order = source.get("newest_by", ["version"])
     match = max(matches, key=lambda m: [version_key(m[group] or "") for group in order]) if source.get("newest") else matches[0]
     groups = match.groupdict()
