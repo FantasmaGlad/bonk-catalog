@@ -1,98 +1,170 @@
 {
+ "aerynos-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "almalinux-10-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "almalinux-10-boot-x86-64-v2-x86_64": {
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-10-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-10-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "almalinux-10-dvd-x86-64-v2-x86_64": {
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-10-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "almalinux-10-live-gnome-x86-64-v2-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-10-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-10-live-kde-x86-64-v2-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-10-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
  "almalinux-10-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "almalinux-10-minimal-x86-64-v2-x86_64": {
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-10-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-8-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-8-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-8-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-8-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "almalinux-8-live-gnome-mini-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-8-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-8-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-8-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-8-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
  "almalinux-8-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-8-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-9-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-9-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-9-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-9-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "almalinux-9-live-gnome-mini-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-9-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-9-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-9-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "almalinux-9-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
  "almalinux-9-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "almalinux-9-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "alpine-latest-extended-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "alpine-latest-standard-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "alpine-latest-standard-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "alpine-latest-standard-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "alpine-latest-virt-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "alpine-latest-virt-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "altlinux-workstation-11-x86_64": {
@@ -100,659 +172,1123 @@
   "family": null
  },
  "antix-core-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "antix-core-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "antix-full-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "antix-full-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "arch-rolling-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "arch"
  },
  "artix-plasma-openrc-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "artix-xfce-openrc-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "bazzite-deck-gnome-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "bazzite-deck-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "bazzite-gnome-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "bazzite-nvidia-open-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "bazzite-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "blackarch-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "blackarch-slim-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "bluefin-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "bodhi-apppack-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
  "bodhi-hwe-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
  "bodhi-s76-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
  "bodhi-standard-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
  "cachyos-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "caine-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
  "centos-stream-10-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-10-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-10-dvd1-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-10-dvd1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "centos-stream-10-live-gnome-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-kde-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-max-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-max-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-min-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-10-live-min-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "centos-stream-9-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-9-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-9-dvd1-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "centos-stream-9-dvd1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "centos-stream-9-live-cinnamon-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-cinnamon-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-gnome-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-kde-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-mate-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-max-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-max-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-min-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-min-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-xfce-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "centos-stream-9-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "chimera-gnome-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "chimera-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "chimera-plasma-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "chimera-plasma-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "chimeraos-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
+ "clonezilla-live-alternative-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
  "clonezilla-live-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-10-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-11-netinst-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-11-netinst-i686": {
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-11-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-dvd-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-dvd-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-dvd-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-live-cinnamon-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-gnome-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-lxde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-lxqt-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-standard-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-12-mac-netinst-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-mac-netinst-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-netinst-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-12-netinst-i686": {
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-12-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-13-dvd-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-13-dvd-riscv64": {
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-13-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-13-live-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-13-live-debian-junior-x86_64": {
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "debian-13-live-lxde-x86_64": {
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-lxqt-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-mate-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-standard-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "debian-13-live-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
+ "debian-13-mac-netinst-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-13-mini-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-13-mini-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "debian-13-netinst-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-13-netinst-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-13-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-9-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-edu-12-bd-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-edu-12-bd-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-edu-12-netinst-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-edu-12-netinst-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "debian-edu-13-bd-x86_64": {
+  "checked": "2026-12-07",
   "family": null
  },
  "debian-edu-13-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "deepin-25-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "deepin-25-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-desktop-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-desktop-live-i686": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "devuan-5-desktop-live-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "devuan-5-desktop-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-minimal-live-i686": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "devuan-5-minimal-live-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
+ "devuan-5-netinstall-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-netinstall-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-server-i686": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "devuan-5-server-x86_64": {
+  "checked": "2026-12-07",
   "family": null
  },
  "devuan-6-desktop-live-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "devuan-6-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "devuan-6-minimal-live-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "devuan-6-netinstall-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "devuan-6-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "edubuntu-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "edubuntu-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "edubuntu-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "endeavouros-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "arch"
  },
  "fedora-40-workstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_lorax"
  },
  "fedora-41-workstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_lorax"
  },
  "fedora-42-workstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-43-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-43-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "fedora-43-workstation-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-43-workstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-budgie-atomic-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-budgie-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-cinnamon-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-cosmic-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-cosmic-atomic-aarch64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-cosmic-atomic-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-cosmic-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-design-suite-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-everything-netinst-aarch64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-everything-netinst-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-games-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-i3-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-i3-x86_64": {
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-45-iot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "fedora-45-iot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
- "fedora-45-kde-x86_64": {
-  "checked": "2026-11-30",
+ "fedora-45-jam-x86_64": {
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
- "fedora-45-server-x86_64": {
-  "checked": "2026-11-30",
+ "fedora-45-kde-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-kde-mobile-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-kde-mobile-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-kinoite-aarch64": {
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "fedora-45-kinoite-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-lxde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-lxqt-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-lxqt-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-miraclewm-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-miraclewm-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-python-classroom-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-python-classroom-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-scientific-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-scientific-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-security-lab-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-server-aarch64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-server-netinst-aarch64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-server-netinst-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-server-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-silverblue-aarch64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-silverblue-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-soas-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-soas-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-sway-atomic-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
+ "fedora-45-sway-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
  "fedora-45-workstation-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-45-workstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-xfce-aarch64": {
+  "checked": "2026-12-07",
+  "family": "fedora_live"
+ },
+ "fedora-45-xfce-x86_64": {
+  "checked": "2026-12-07",
   "family": "fedora_live"
  },
  "fedora-coreos-stable-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "fedora-coreos-stable-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-14.3-disc1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-14.5-disc1-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-14.5-disc1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-14.5-dvd1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-15.1-disc1-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-15.1-disc1-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-15.1-disc1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "freebsd-15.1-dvd1-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "garuda-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-dr460nized-gaming-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-dr460nized-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-hyprland-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-i3-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-kde-lite-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-mokka-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-sway-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "garuda-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "garuda"
  },
  "gentoo-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ghostbsd-mate-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ghostbsd-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "gparted-live-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "grml-full-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "grml-full-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "grml-small-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "grml-small-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "haiku-r1beta6-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "hellosystem-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "hirens-bootcd-pe-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ipfire-2-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ipfire-2-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "kali-rolling-installer-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "kali-rolling-installer-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "kali-rolling-netinst-aarch64": {
+  "checked": "2026-12-07",
   "family": null
  },
  "kali-rolling-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
+ "kali-rolling-purple-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "kdeneon-bigscreen-x86_64": {
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "kdeneon-mobile-x86_64": {
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
  "kdeneon-user-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "kicksecure-lxqt-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "kubuntu-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "kubuntu-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "kubuntu-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "linuxlite-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "casper_gz"
  },
+ "linuxmint-21.3-cinnamon-edge-x86_64": {
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
  "linuxmint-21.3-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-21.3-mate-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-21.3-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22-mate-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22-xfce-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.1-cinnamon-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.1-mate-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.1-xfce-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.2-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.2-mate-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.2-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-cinnamon-hwe-6.17-x86_64": {
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-cinnamon-hwe-7.0-x86_64": {
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.3-cinnamon-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-mate-hwe-6.17-x86_64": {
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-mate-hwe-7.0-x86_64": {
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.3-mate-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-xfce-hwe-6.17-x86_64": {
+  "checked": "2026-12-07",
+  "family": "mint"
+ },
+ "linuxmint-22.3-xfce-hwe-7.0-x86_64": {
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "linuxmint-22.3-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
+ "lmde-7-cinnamon-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "lubuntu-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "lubuntu-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "lubuntu-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "mageia-10-dvd-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "mageia-10-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "mageia-10-live-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mageia"
  },
  "mageia-10-live-plasma-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mageia"
  },
  "mageia-10-live-xfce-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mageia"
  },
  "mageia-10-live-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mageia"
  },
  "mageia-10-netinstall-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "mageia-10-netinstall-nonfree-i686": {
+  "checked": "2026-12-07",
   "family": null
  },
  "mageia-10-netinstall-nonfree-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "mageia-10-netinstall-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "manjaro-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "manjaro"
  },
  "manjaro-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "manjaro"
  },
  "manjaro-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "manjaro"
  },
  "mikrotik-routeros-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "mikrotik-routeros-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "minios-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "mxlinux-fluxbox-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "mxlinux-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "mxlinux-xfce-ahs-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "mxlinux-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "antix"
  },
  "nitrux-mesa-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nitrux-nvopen-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-25.11-graphical-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-25.11-graphical-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-25.11-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-25.11-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-26.05-graphical-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-26.05-graphical-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-26.05-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nixos-26.05-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "nobara-official-x86_64": {
@@ -760,735 +1296,927 @@
   "family": null
  },
  "openeuler-24.03-lts-sp4-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-24.03-lts-sp4-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-24.03-lts-sp4-everything-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-24.03-lts-sp4-everything-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-24.03-lts-sp4-netinst-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-24.03-lts-sp4-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-devstation-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_lorax"
  },
+ "openeuler-26.09-devstation-everything-x86_64": {
+  "checked": "2026-12-07",
+  "family": "anaconda"
+ },
  "openeuler-26.09-devstation-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "fedora_lorax"
  },
  "openeuler-26.09-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-everything-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-everything-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-netinst-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openeuler-26.09-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "openmandriva-6.0-cosmic-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-lxqt-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-6.0-lxqt-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-plasma-wayland-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-6.0-plasma-wayland-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-plasma-x11-slim-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-6.0-plasma-x11-slim-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-plasma-x11-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-6.0-plasma-x11-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-6.0-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-rome-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-rome-plasma-wayland-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-rome-plasma-wayland-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "openmandriva-rome-plasma-x11-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "openmandriva"
+ },
+ "openmandriva-rome-plasma-x11-znver1-x86_64": {
+  "checked": "2026-12-07",
   "family": "openmandriva"
  },
  "opensuse-leap-15.6-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "opensuse-leap-16.0-offline-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "agama"
  },
  "opensuse-leap-16.0-offline-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "agama"
  },
  "opensuse-leap-16.0-online-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "agama"
  },
  "opensuse-leap-16.0-online-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "agama"
  },
  "opensuse-microos-dvd-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": null
  },
  "opensuse-tumbleweed-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "opensuse-tumbleweed-dvd-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "opensuse-tumbleweed-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "opensuse-tumbleweed-net-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "oraclelinux-10-boot-uek-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-10-boot-uek-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-10-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-10-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-10-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-9-boot-uek-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-9-boot-uek-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-9-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-9-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "oraclelinux-9-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "parrot-home-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "peppermint-debian-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "peppermint-devuan-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "popos-24.04-intel-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "popos-24.04-nvidia-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "porteus-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "porteus-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "proxmox-ve-8-x86_64": {
   "checked": "2026-11-30",
   "family": null
  },
+ "proxmox-ve-9-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "proxmox-ve-9-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "puppy-bookwormpup64-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "puppy-trixiepup64-legacy-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "puppy-trixiepup64-wayland-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "q4os-plasma-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live_derivative"
  },
  "q4os-trinity-install-cd-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "q4os-trinity-install-cd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "q4os-trinity-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live_derivative"
  },
  "qubes-4-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "raspios-desktop-x86_64": {
+  "checked": "2026-12-07",
+  "family": "debian_live"
+ },
  "rescuezilla-noble-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "rescuezilla-oracular-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "rescuezilla-questing-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "rescuezilla-resolute-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "rhino-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "mint"
  },
  "rhino-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "rockylinux-10-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-10-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-10-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-10-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "rockylinux-10-live-kde-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-10-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-10-live-workstation-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-10-live-workstation-lite-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-10-live-workstation-lite-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-10-live-workstation-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "rockylinux-10-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-10-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-8-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-8-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-8-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-8-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "rockylinux-8-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "rockylinux-8-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "rockylinux-8-live-workstation-lite-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "rockylinux-8-live-workstation-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
+ "rockylinux-8-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": "fedora_lorax"
+ },
  "rockylinux-8-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-8-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-9-boot-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-9-boot-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-9-dvd-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-9-dvd-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
+ "rockylinux-9-live-cinnamon-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-cinnamon-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-kde-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-kde-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-mate-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-mate-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-workstation-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-workstation-lite-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-workstation-lite-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-workstation-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-xfce-aarch64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "rockylinux-9-live-xfce-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "rockylinux-9-minimal-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "rockylinux-9-minimal-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "anaconda"
  },
  "slackware-15.0-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "slackware-15.0-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "slax-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": null
  },
  "solus-budgie-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "solus-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "solus-plasma-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "solus-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "sparky-kde-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-lxqt-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-mate-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-minimalcli-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-minimalcli-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-minimalgui-i686": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-minimalgui-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "sparky-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "systemrescue-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "talos-amd64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "talos-arm64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "templeos-5.03-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "tiny10-23h2-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
   "family": null
  },
  "tiny11core-25h2-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "tribblix-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "trisquel-12-mini-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "trisquel-12-netinst-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "trisquel-12-netinst-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "trisquel-12-sugar-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "trisquel-12-triskel-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "trisquel-12-trisquel-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "truenas-scale-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "turnkey-core-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "tuxedo-os-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ubuntu-16.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-18.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-20.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-22.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-22.04-server-aarch64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-22.04-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-24.04-desktop-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-24.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-24.04-server-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
+ "ubuntu-24.04-server-riscv64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
  "ubuntu-24.04-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.04-desktop-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.04-desktop-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ubuntu-26.04-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-26.04-mini-x86_64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.04-server-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-26.04-server-largemem-aarch64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.04-server-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ubuntu-26.04-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.10-desktop-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-26.10-desktop-amd64v3-x86_64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.10-desktop-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ubuntu-26.10-desktop-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-26.10-mini-x86_64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.10-server-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "ubuntu-26.10-server-largemem-aarch64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-26.10-server-riscv64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "ubuntu-26.10-server-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-budgie-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-budgie-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-budgie-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-mate-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-mate-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-unity-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-unity-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntu-unity-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntucinnamon-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntucinnamon-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntucinnamon-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntukylin-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntukylin-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntukylin-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntustudio-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntustudio-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ubuntustudio-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "ultramarine-44-budgie-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-budgie-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-gnome-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-gnome-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-plasma-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-plasma-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-xfce-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "ultramarine-44-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "livemedia"
  },
  "unraid-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "vanillaos-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live_derivative"
  },
  "vanillaos-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "void-base-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "void-xfce-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "vyos-stream-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "debian_live"
  },
  "windows-10-enterprise-ltsc-2021-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-11-enterprise-26h2-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-11-enterprise-ltsc-2024-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-11-iot-ltsc-2024-aarch64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-11-iot-ltsc-2024-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-server-2022-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "windows-server-2025-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "xcpng-8.3-netinstall-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "xcpng-8.3-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
+ "xubuntu-24.04-minimal-x86_64": {
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
  "xubuntu-24.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "xubuntu-26.04-minimal-riscv64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "xubuntu-26.04-minimal-x86_64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "xubuntu-26.04-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
+  "family": "ubuntu"
+ },
+ "xubuntu-26.10-minimal-riscv64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "xubuntu-26.10-minimal-x86_64": {
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "xubuntu-26.10-x86_64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": "ubuntu"
  },
  "yunohost-12-amd64": {
-  "checked": "2026-11-30",
+  "checked": "2026-12-07",
   "family": null
  },
  "zorin-17-core-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "zorin-17-education-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "zorin-17-lite-x86_64": {
+  "checked": "2026-12-07",
   "family": null
  },
  "zorin-18-core-x86_64": {
-  "checked": "2026-11-27",
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "zorin-18-education-x86_64": {
+  "checked": "2026-12-07",
+  "family": null
+ },
+ "zorin-18-lite-x86_64": {
+  "checked": "2026-12-07",
   "family": null
  }
 }
