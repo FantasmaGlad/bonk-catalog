@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+import unittest
+from unittest import mock
+
+from catalog import network, sources
+from fixtures import HASH_A, HASH_B, SOURCE
+
+
+class Windows(unittest.TestCase):
+    SOURCE = {
+        "id": "w",
+        "family": "windows",
+        "name": "Windows",
+        "channel": "lts",
+        "arch": "x86_64",
+        "homepage": "https://h/",
+        "version": "11",
+        "fwlink": 1,
+        "note": "evaluation",
+    }
+
+    def response(self, url):
+        answer = mock.MagicMock()
+        answer.__enter__.return_value = answer
+        answer.geturl.return_value = url
+        answer.headers = {"Content-Length": "5", "Last-Modified": "Thu, 17 Sep 2026 10:00:00 GMT"}
+        return answer
+
+    def test_hash_computed_once_then_kept(self):
+        url = "https://software-static.download.prss.microsoft.com/x/w.iso"
+        with mock.patch.object(sources, "request", return_value=self.response(url)):
+            first = sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
+            kept = sources.resolve(
+                self.SOURCE,
+                previous={"url": url, "size_bytes": 5, "sha256": HASH_B},
+                compute=lambda _: self.fail("must not download again"),
+            )
+        self.assertEqual((first["sha256"], kept["sha256"]), (HASH_A, HASH_B))
+        self.assertEqual(first["note"], "evaluation")
+
+    def test_a_changed_size_computes_the_hash_again(self):
+        url = "https://software-static.download.prss.microsoft.com/x/w.iso"
+        with mock.patch.object(sources, "request", return_value=self.response(url)):
+            image = sources.resolve(
+                self.SOURCE, previous={"url": url, "size_bytes": 4, "sha256": HASH_B}, compute=lambda _: HASH_A
+            )
+        self.assertEqual(image["sha256"], HASH_A)
+
+    def test_a_direct_address_is_hashed_and_dated(self):
+        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
+        with mock.patch.object(sources, "request", return_value=self.response("https://t/T.ISO")):
+            image = sources.resolve(source, compute=lambda _: HASH_A)
+        self.assertEqual(
+            (image["url"], image["sha256"], image["size_bytes"], image["released"]),
+            ("https://t/T.ISO", HASH_A, 5, "2026-09-17"),
+        )
+
+    def test_a_direct_address_leaving_https_or_iso_is_refused(self):
+        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
+        for final in ("http://t/T.ISO", "https://t/T.zip"):
+            with mock.patch.object(sources, "request", return_value=self.response(final)):
+                with self.assertRaisesRegex(network.SourceError, "leads to"):
+                    sources.resolve(source, compute=lambda _: HASH_A)
+
+    def test_a_file_without_size_or_date_is_refused(self):
+        answer = self.response("https://software-static.download.prss.microsoft.com/x/w.iso")
+        answer.headers = {"Content-Length": "5"}
+        with mock.patch.object(sources, "request", return_value=answer):
+            with self.assertRaisesRegex(network.SourceError, "no size or date"):
+                sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
+
+    def test_a_link_leaving_microsoft_is_refused(self):
+        with mock.patch.object(sources, "request", return_value=self.response("https://evil.example/w.iso")):
+            with self.assertRaises(network.SourceError):
+                sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
+
+
+if __name__ == "__main__":
+    unittest.main()

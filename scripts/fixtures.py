@@ -1,5 +1,6 @@
 HASH_A = "a" * 64
 HASH_B = "b" * 64
+BARE_SOURCE = {"id": "r", "family": "f", "name": "F", "channel": "stable", "arch": "x86_64", "homepage": "https://h/"}
 SOURCE = {
     "id": "ubuntu-26.04-desktop-x86_64",
     "family": "ubuntu",

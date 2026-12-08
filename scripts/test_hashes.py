@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import unittest
+from unittest import mock
 
 from catalog import hashes, network
 from fixtures import HASH_A, HASH_B
@@ -29,6 +30,48 @@ class ListingOrder(unittest.TestCase):
     def test_a_listing_without_hash_file_is_refused(self):
         with self.assertRaisesRegex(network.SourceError, "no hash file matches"):
             hashes.find_in_listing("nothing", r"F-\d+-CHECKSUM")
+
+class HashUrl(unittest.TestCase):
+    @staticmethod
+    def served(final_url, length="4"):
+        body = mock.MagicMock()
+        body.__enter__.return_value = body
+        body.geturl.return_value = final_url
+        body.headers = {"Content-Length": length} if length else {}
+        body.read.side_effect = [b"data", b""]
+        return mock.patch.object(network.urllib.request, "urlopen", return_value=body)
+
+    def test_a_file_is_hashed_and_checked_against_the_publisher_hash(self):
+        sha1 = "a17c9aaa61e80a1bf71d0d850af4e5baa9800bbd"
+        sha256 = "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
+        with self.served("https://h/a.iso"):
+            self.assertEqual(hashes.hash_url("https://h/a.iso", "sha1", sha1), sha256)
+
+    def test_a_wrong_publisher_hash_refuses_the_file(self):
+        with self.served("https://h/a.iso"):
+            with self.assertRaisesRegex(network.SourceError, "does not match"):
+                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
+
+    def test_a_download_cut_short_is_a_network_error_not_a_wrong_hash(self):
+        with self.served("https://h/a.iso", length="1396197376"):
+            with self.assertRaisesRegex(ConnectionError, "cut at 4 of 1396197376 bytes"):
+                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
+
+    def test_a_download_past_its_deadline_is_a_network_error(self):
+        with self.served("https://h/a.iso"), mock.patch.object(
+            hashes.time, "monotonic", side_effect=[0, hashes.DOWNLOAD_SECONDS + 1]
+        ):
+            with self.assertRaisesRegex(ConnectionError, "still downloading after 60 minutes"):
+                hashes.hash_url("https://h/a.iso")
+
+    def test_a_download_without_length_is_hashed_as_served(self):
+        with self.served("https://h/a.iso", length=None):
+            self.assertEqual(len(hashes.hash_url("https://h/a.iso")), 64)
+
+    def test_a_file_redirected_out_of_https_is_not_hashed(self):
+        with self.served("http://mirror/a.iso"):
+            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
+                hashes.hash_url("https://h/a.iso")
 
 
 if __name__ == "__main__":

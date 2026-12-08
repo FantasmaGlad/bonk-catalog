@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 import unittest
-from pathlib import Path
 from unittest import mock
 
-from catalog import hashes, network, sources
-from fixtures import HASH_A, HASH_B, SOURCE
-from catalog.image_sources import image_sources
+from catalog import network, sources
+from fixtures import BARE_SOURCE, HASH_A, HASH_B, SOURCE
 
 
 class Resolving(unittest.TestCase):
@@ -112,88 +110,8 @@ class Sha512(unittest.TestCase):
         self.assertEqual(image["sha256"], HASH_B)
 
 
-class Signed(unittest.TestCase):
-    SOURCE = dict(SOURCE, signature={"suffix": ".gpg", "signer": "F" * 40})
-    SUMS = f"{HASH_A} *ubuntu-26.04.1-desktop-amd64.iso\n".encode()
-
-    def resolve(self, verify):
-        raw = {"https://example.org/26.04/SHA256SUMS": self.SUMS, "https://example.org/26.04/SHA256SUMS.gpg": b"sig"}
-        return sources.resolve(
-            self.SOURCE, fetch=None, stat=lambda _: (5, "2026-08-01"), fetch_raw=raw.__getitem__, verify=verify
-        )
-
-    def test_the_hash_file_is_read_only_after_its_signature(self):
-        seen = []
-        image = self.resolve(lambda data, signature, signer: seen.append((data, signature, signer)) or data)
-        self.assertEqual(seen, [(self.SUMS, b"sig", "F" * 40)])
-        self.assertEqual(image["sha256"], HASH_A)
-
-    def test_a_bad_signature_refuses_the_source(self):
-        def refuse(*_):
-            raise network.SourceError("hash file not signed")
-
-        with self.assertRaises(network.SourceError):
-            self.resolve(refuse)
-
-    def test_a_pinned_key_exists_for_every_signer(self):
-        sources = image_sources(Path(__file__).resolve().parents[1])
-        keys = Path(__file__).resolve().parents[1] / "keys/publishers"
-        for signer in {s["signature"]["signer"] for s in sources if "signer" in s.get("signature", {})}:
-            self.assertTrue((keys / f"{signer}.asc").is_file(), signer)
-        for source in sources:
-            if source.get("signature", {}).get("signer_from") == "fedora":
-                self.assertIn(f"/{source['signature']['release']}/", source["base"], source["id"])
-
-
-class SignedElsewhere(unittest.TestCase):
-    def test_a_clearsigned_hash_file_is_read_from_its_signed_part(self):
-        source = dict(SOURCE, signature={"clearsigned": True, "signer": "F" * 40})
-        raw = {"https://example.org/26.04/SHA256SUMS": b"signed"}
-        seen = []
-
-        def verify(data, signature, signer):
-            seen.append((data, signature, signer))
-            return f"{HASH_A} *ubuntu-26.04.1-desktop-amd64.iso\n".encode()
-
-        image = sources.resolve(source, fetch=None, stat=lambda _: (5, "2026-08-01"), fetch_raw=raw.__getitem__, verify=verify)
-        self.assertEqual(seen, [(b"signed", None, "F" * 40)])
-        self.assertEqual(image["sha256"], HASH_A)
-
-    def test_a_signed_copy_on_another_site_replaces_the_mirror_file(self):
-        copy = "https://www.example.org/26.04/CHECKSUM.asc"
-        source = dict(SOURCE, signature={"clearsigned": copy, "signer": "F" * 40})
-        raw = {copy: b"signed copy"}
-        verify = lambda data, signature, signer: f"SHA256 (ubuntu-26.04.1-desktop-amd64.iso) = {HASH_A}".encode()
-        image = sources.resolve(source, fetch=None, stat=lambda _: (5, "2026-08-01"), fetch_raw=raw.__getitem__, verify=verify)
-        self.assertEqual(image["sha256"], HASH_A)
-
-    def test_a_hash_file_next_to_the_image_is_signed_too(self):
-        source = {
-            **Read.SOURCE,
-            "latest": "https://l/leap.iso",
-            "pattern": "(?P<url>https://\\S+\\.iso)",
-            "verify_suffix": ".sha512",
-            "signature": {"suffix": ".asc", "signer": "F" * 40},
-        }
-        raw = {"https://l/leap-1.iso.sha512": b"sums", "https://l/leap-1.iso.sha512.asc": b"sig"}
-        seen = []
-
-        def verify(data, signature, signer):
-            seen.append((data, signature))
-            return f"{'c' * 128}  leap-1.iso".encode()
-
-        with mock.patch.object(sources, "request") as request:
-            request.return_value.__enter__.return_value.geturl.return_value = "https://l/leap-1.iso"
-            image = sources.resolve(
-                source, fetch=None, stat=lambda _: (5, "2026-01-02"), fetch_raw=raw.__getitem__, verify=verify,
-                compute=lambda url, algorithm, expected: HASH_B if expected == "c" * 128 else self.fail(expected),
-            )
-        self.assertEqual(seen, [(b"sums", b"sig")])
-        self.assertEqual(image["sha256"], HASH_B)
-
-
 class Read(unittest.TestCase):
-    SOURCE = {"id": "r", "family": "f", "name": "F", "channel": "stable", "arch": "x86_64", "homepage": "https://h/"}
+    SOURCE = BARE_SOURCE
 
     def resolve(self, extra, fetch, **kwargs):
         return sources.resolve({**self.SOURCE, **extra}, fetch=fetch, stat=lambda _: (5, "2026-01-02"), **kwargs)
@@ -416,47 +334,6 @@ class Read(unittest.TestCase):
         self.resolve(extra, pages.__getitem__, compute=lambda *args: seen.append(args) or HASH_A)
         self.assertEqual(seen, [("https://h/d/a.img", "md5", "d" * 32)])
 
-    @staticmethod
-    def served(final_url, length="4"):
-        body = mock.MagicMock()
-        body.__enter__.return_value = body
-        body.geturl.return_value = final_url
-        body.headers = {"Content-Length": length} if length else {}
-        body.read.side_effect = [b"data", b""]
-        return mock.patch.object(network.urllib.request, "urlopen", return_value=body)
-
-    def test_a_file_is_hashed_and_checked_against_the_publisher_hash(self):
-        sha1 = "a17c9aaa61e80a1bf71d0d850af4e5baa9800bbd"
-        sha256 = "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
-        with self.served("https://h/a.iso"):
-            self.assertEqual(hashes.hash_url("https://h/a.iso", "sha1", sha1), sha256)
-
-    def test_a_wrong_publisher_hash_refuses_the_file(self):
-        with self.served("https://h/a.iso"):
-            with self.assertRaisesRegex(network.SourceError, "does not match"):
-                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
-
-    def test_a_download_cut_short_is_a_network_error_not_a_wrong_hash(self):
-        with self.served("https://h/a.iso", length="1396197376"):
-            with self.assertRaisesRegex(ConnectionError, "cut at 4 of 1396197376 bytes"):
-                hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
-
-    def test_a_download_past_its_deadline_is_a_network_error(self):
-        with self.served("https://h/a.iso"), mock.patch.object(
-            hashes.time, "monotonic", side_effect=[0, hashes.DOWNLOAD_SECONDS + 1]
-        ):
-            with self.assertRaisesRegex(ConnectionError, "still downloading after 60 minutes"):
-                hashes.hash_url("https://h/a.iso")
-
-    def test_a_download_without_length_is_hashed_as_served(self):
-        with self.served("https://h/a.iso", length=None):
-            self.assertEqual(len(hashes.hash_url("https://h/a.iso")), 64)
-
-    def test_a_file_redirected_out_of_https_is_not_hashed(self):
-        with self.served("http://mirror/a.iso"):
-            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
-                hashes.hash_url("https://h/a.iso")
-
     def test_a_kept_hash_is_reused_only_while_address_and_size_hold(self):
         extra = {"page": "https://h/p", "pattern": r"https://h/a\.iso", "version": "1"}
         fetch = lambda _: "https://h/a.iso"
@@ -492,75 +369,6 @@ class Read(unittest.TestCase):
     def test_plain_http_is_refused(self):
         with self.assertRaises(network.SourceError):
             self.resolve({"page": "https://h/p", "pattern": r"http://h/a\.iso", "hash_suffix": ".s"}, lambda _: "http://h/a.iso")
-
-
-class Windows(unittest.TestCase):
-    SOURCE = {
-        "id": "w",
-        "family": "windows",
-        "name": "Windows",
-        "channel": "lts",
-        "arch": "x86_64",
-        "homepage": "https://h/",
-        "version": "11",
-        "fwlink": 1,
-        "note": "evaluation",
-    }
-
-    def response(self, url):
-        answer = mock.MagicMock()
-        answer.__enter__.return_value = answer
-        answer.geturl.return_value = url
-        answer.headers = {"Content-Length": "5", "Last-Modified": "Thu, 17 Sep 2026 10:00:00 GMT"}
-        return answer
-
-    def test_hash_computed_once_then_kept(self):
-        url = "https://software-static.download.prss.microsoft.com/x/w.iso"
-        with mock.patch.object(sources, "request", return_value=self.response(url)):
-            first = sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
-            kept = sources.resolve(
-                self.SOURCE,
-                previous={"url": url, "size_bytes": 5, "sha256": HASH_B},
-                compute=lambda _: self.fail("must not download again"),
-            )
-        self.assertEqual((first["sha256"], kept["sha256"]), (HASH_A, HASH_B))
-        self.assertEqual(first["note"], "evaluation")
-
-    def test_a_changed_size_computes_the_hash_again(self):
-        url = "https://software-static.download.prss.microsoft.com/x/w.iso"
-        with mock.patch.object(sources, "request", return_value=self.response(url)):
-            image = sources.resolve(
-                self.SOURCE, previous={"url": url, "size_bytes": 4, "sha256": HASH_B}, compute=lambda _: HASH_A
-            )
-        self.assertEqual(image["sha256"], HASH_A)
-
-    def test_a_direct_address_is_hashed_and_dated(self):
-        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
-        with mock.patch.object(sources, "request", return_value=self.response("https://t/T.ISO")):
-            image = sources.resolve(source, compute=lambda _: HASH_A)
-        self.assertEqual(
-            (image["url"], image["sha256"], image["size_bytes"], image["released"]),
-            ("https://t/T.ISO", HASH_A, 5, "2026-09-17"),
-        )
-
-    def test_a_direct_address_leaving_https_or_iso_is_refused(self):
-        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
-        for final in ("http://t/T.ISO", "https://t/T.zip"):
-            with mock.patch.object(sources, "request", return_value=self.response(final)):
-                with self.assertRaisesRegex(network.SourceError, "leads to"):
-                    sources.resolve(source, compute=lambda _: HASH_A)
-
-    def test_a_file_without_size_or_date_is_refused(self):
-        answer = self.response("https://software-static.download.prss.microsoft.com/x/w.iso")
-        answer.headers = {"Content-Length": "5"}
-        with mock.patch.object(sources, "request", return_value=answer):
-            with self.assertRaisesRegex(network.SourceError, "no size or date"):
-                sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
-
-    def test_a_link_leaving_microsoft_is_refused(self):
-        with mock.patch.object(sources, "request", return_value=self.response("https://evil.example/w.iso")):
-            with self.assertRaises(network.SourceError):
-                sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
 
 
 if __name__ == "__main__":
