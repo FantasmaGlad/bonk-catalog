@@ -9,7 +9,7 @@
   "pattern": "\"name\":\"(?P<file>tiny10 x64 (?P<version>23h2)\\.iso)\",\"source\":\"original\",\"mtime\":\"\\d+\",\"size\":\"(?P<size>\\d+)\",\"md5\":\"[0-9a-f]{32}\",\"crc32\":\"[0-9a-f]+\",\"sha1\":\"(?P<sha1>[0-9a-f]{40})\"",
   "url_template": "https://archive.org/download/tiny-10-23-h2/{file}",
   "file_name": "tiny10-x64-{version}.iso",
-  "note": "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows licence and activation remain the user's.",
+  "note": "Unofficial Windows 10 build by NTDEV; Windows 10 support has ended. Windows license and activation remain the user's.",
   "kind": "installer",
   "media": "usb"
  }

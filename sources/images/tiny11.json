@@ -13,7 +13,7 @@
   "newest_by": [
    "mtime"
   ],
-  "note": "Unofficial Windows 11 build by NTDEV; Windows licence and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.",
+  "note": "Unofficial Windows 11 build by NTDEV; Windows license and activation remain the user's. Core: no Windows Update or recovery, Defender disabled, meant for test virtual machines.",
   "kind": "installer",
   "media": "usb"
  }

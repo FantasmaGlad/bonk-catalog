@@ -45,8 +45,8 @@ def main():
     previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous.exists() else {}
     coverage, unreadable = merge(measure(catalog["images"], bonk_info(args.bonk)), previous, args.date)
     args.out.write_text(json.dumps(coverage, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    recognised = sum(1 for entry in coverage.values() if entry["family"])
-    print(f"{recognised} of {len(coverage)} measured ISO images recognised, {len(unreadable)} not read this time")
+    recognized = sum(1 for entry in coverage.values() if entry["family"])
+    print(f"{recognized} of {len(coverage)} measured ISO images recognized, {len(unreadable)} not read this time")
     return 0
 
 

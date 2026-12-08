@@ -19,7 +19,7 @@ def merge(measures, previous, day):
     """This run's measures; an ISO not read this time keeps its last one, and is listed."""
     coverage, unreadable = {}, []
     for image_id, report in measures.items():
-        # A Bonk older than the field gives no measure: absent, not "not recognised".
+        # A Bonk older than the field gives no measure: absent, not "not recognized".
         if report is None or "vault" not in report:
             unreadable.append(image_id)
             if image_id in previous:
