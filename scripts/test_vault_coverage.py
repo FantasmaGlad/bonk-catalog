@@ -59,7 +59,7 @@ class Coverage(unittest.TestCase):
         coverage, unreadable = merge({"live": {"route": "raw"}}, {}, DAY)
         self.assertEqual((coverage, unreadable), ({}, ["live"]))
 
-    def test_the_family_goes_to_the_image_only_when_recognised(self):
+    def test_the_family_goes_to_the_image_only_when_recognized(self):
         coverage = {"live": {"family": "debian_live", "checked": DAY}, "bsd": {"family": None, "checked": DAY}}
         self.assertEqual(vault_of(coverage, "live"), {"vault_family": "debian_live"})
         self.assertEqual(vault_of(coverage, "bsd"), {})

@@ -32,7 +32,7 @@ def vault_cell(image, names):
     if not is_iso(image):
         return ""
     family = image.get("vault_family")
-    return names.get(family, family) if family else "not recognised"
+    return names.get(family, family) if family else "not recognized"
 
 
 def image_row(image, names):
@@ -85,7 +85,7 @@ def index_page(catalog, updates=()):
     """A readable view of the catalog, for people: Bonk itself only reads the signed JSON."""
     day = lambda unix: time.strftime("%Y-%m-%d", time.gmtime(unix))
     sections = base_sections(catalog)
-    recognised, isos = summary(catalog)
+    recognized, isos = summary(catalog)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -113,7 +113,7 @@ def index_page(catalog, updates=()):
 <dt>Published</dt><dd>{day(catalog["sequence"])}</dd>
 <dt>Expires</dt><dd>{day(catalog["expires_unix"])}</dd>
 <dt>Content</dt><dd>{len(catalog["images"])} images, {len(catalog["families"])} systems</dd>
-<dt>Vault</dt><dd>{recognised} of {isos} ISO images start from a Bonk vault (structure read by the published Bonk at each weekly bench)</dd>
+<dt>Vault</dt><dd>{recognized} of {isos} ISO images start from a Bonk vault (structure read by the published Bonk at each weekly bench)</dd>
 <dt>Links</dt><dd>{sum(i.get("status") == "online" for i in catalog["images"])} online, {sum(i.get("status") == "stale" for i in catalog["images"])} stale (checked at each daily run)</dd>
 </dl>
 </section>
