@@ -60,7 +60,7 @@ def write_site(root, output, catalog, sources, failures):
     page = index_page(catalog, updates)
     for target in (output.parent, output):
         (target / "index.html").write_text(page)
-    for asset in ("site.css", "logo.png"):
+    for asset in ("site.css", "logo.png", "robots.txt", "sitemap.xml"):
         shutil.copyfile(root / "page" / asset, output.parent / asset)
     (output.parent / "failures.json").write_text(json.dumps(failures, indent=1) + "\n")
 
