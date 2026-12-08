@@ -1,6 +1,6 @@
 #!/bin/sh
-# Usage: grub-build.sh <verified archive> <early config> <x86_64 | aarch64 | bios> <output EFI image or BIOS folder>
-# Needs gcc, make, gawk, bison, flex and python3; aarch64 also needs gcc-aarch64-linux-gnu.
+# Usage: grub-build.sh <verified archive> <early config> <x86_64 | aarch64 | riscv64 | bios> <output EFI image or BIOS folder>
+# Needs gcc, make, gawk, bison, flex and python3; aarch64 and riscv64 also need their gcc-<triplet> cross compiler.
 set -eu
 archive=$(realpath "$1")
 early=$(realpath "$2")
@@ -9,6 +9,7 @@ output=$(realpath -m "$4")
 case "$arch" in
   x86_64) target=x86_64 platform=efi format=x86_64-efi ;;
   aarch64) target=aarch64-linux-gnu platform=efi format=arm64-efi ;;
+  riscv64) target=riscv64-linux-gnu platform=efi format=riscv64-efi ;;
   bios) target=i386 platform=pc format=i386-pc ;;
   *) echo "unknown architecture: $arch" >&2; exit 2 ;;
 esac

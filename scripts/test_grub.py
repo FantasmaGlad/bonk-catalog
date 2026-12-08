@@ -35,15 +35,15 @@ class Prepare(unittest.TestCase):
 
     def previous(self, files):
         folder = f"grub/{self.source['version']}/"
-        names = {"efi_x86_64": "BOOTX64.EFI", "efi_aarch64": "BOOTAA64.EFI", "bios_boot": "bios/boot.img",
-                 "bios_core": "bios/core.img", "source": self.source["archive"],
-                 "source_signature": self.source["archive"] + ".sig"}
+        names = {f"efi_{arch}": name for arch, name in grub.ARCHITECTURES.items()}
+        names.update({"bios_boot": "bios/boot.img", "bios_core": "bios/core.img", "source": self.source["archive"],
+                      "source_signature": self.source["archive"] + ".sig"})
         entry = {"version": self.source["version"], "released": self.source["released"],
                  "build": grub.build_id()}
         for key, name in names.items():
             if key in files:
                 entry[key] = dict(entry_for(files[key]), path=folder + name)
-        entry["efi"] = {arch: entry.pop(f"efi_{arch}") for arch in ("x86_64", "aarch64") if f"efi_{arch}" in entry}
+        entry["efi"] = {arch: entry.pop(f"efi_{arch}") for arch in grub.ARCHITECTURES if f"efi_{arch}" in entry}
         bios = {key: entry.pop(f"bios_{key}") for key in ("boot", "core") if f"bios_{key}" in entry}
         if bios:
             entry["bios"] = bios
@@ -57,13 +57,13 @@ class Prepare(unittest.TestCase):
             entry, error = grub.prepare(self.output, previous,
                                         build=self.builder(built))
         download.assert_not_called()
-        self.assertEqual(built, ["x86_64", "aarch64", "bios"])
+        self.assertEqual(built, [*grub.ARCHITECTURES, "bios"])
         self.assertEqual(entry["efi"]["aarch64"]["sha256"], hashlib.sha256(b"aarch64").hexdigest())
         self.assertEqual(entry["bios"]["core"]["path"], f"grub/{self.source['version']}/bios/core.img")
 
     def test_published_bytes_are_reused_when_nothing_changed(self):
-        files = {"efi_aarch64": b"arm", "efi_x86_64": b"efi", "bios_boot": b"mbr", "bios_core": b"core",
-                 "source": b"tar", "source_signature": b"sig"}
+        files = {"efi_aarch64": b"arm", "efi_riscv64": b"riscv", "efi_x86_64": b"efi", "bios_boot": b"mbr",
+                 "bios_core": b"core", "source": b"tar", "source_signature": b"sig"}
         previous = self.previous(files)
         by_path = {"https://x/" + item["path"]: data for item, data in zip(grub.files(previous), files.values())}
         build = mock.Mock()
@@ -74,8 +74,8 @@ class Prepare(unittest.TestCase):
         self.assertEqual((self.output / previous["efi"]["x86_64"]["path"]).read_bytes(), b"efi")
 
     def test_a_tampered_published_file_is_rebuilt(self):
-        files = {"efi_aarch64": b"arm", "efi_x86_64": b"efi", "bios_boot": b"mbr", "bios_core": b"core",
-                 "source": b"tar", "source_signature": b"sig"}
+        files = {"efi_aarch64": b"arm", "efi_riscv64": b"riscv", "efi_x86_64": b"efi", "bios_boot": b"mbr",
+                 "bios_core": b"core", "source": b"tar", "source_signature": b"sig"}
         previous = self.previous(files)
         served = lambda url, limit=None: b"other" if url.endswith("EFI") else files["source"]
         built = []
@@ -83,7 +83,7 @@ class Prepare(unittest.TestCase):
                 mock.patch.object(grub, "fetch_archive", side_effect=self.fake_archive):
             entry, error = grub.prepare(self.output, previous, published="https://x/",
                                  build=self.builder(built, b"new"))
-        self.assertEqual(built, ["x86_64", "aarch64", "bios"])
+        self.assertEqual(built, [*grub.ARCHITECTURES, "bios"])
         self.assertEqual(entry["efi"]["x86_64"]["sha256"], hashlib.sha256(b"new").hexdigest())
         self.assertEqual(entry["efi"]["aarch64"]["path"], f"grub/{self.source['version']}/BOOTAA64.EFI")
 
@@ -98,8 +98,8 @@ class Prepare(unittest.TestCase):
         self.assertEqual(entry["source"]["sha256"], hashlib.sha256(b"archive").hexdigest())
 
     def test_a_failed_build_keeps_the_published_one(self):
-        files = {"efi_aarch64": b"arm", "efi_x86_64": b"efi", "bios_boot": b"mbr", "bios_core": b"core",
-                 "source": b"tar", "source_signature": b"sig"}
+        files = {"efi_aarch64": b"arm", "efi_riscv64": b"riscv", "efi_x86_64": b"efi", "bios_boot": b"mbr",
+                 "bios_core": b"core", "source": b"tar", "source_signature": b"sig"}
         previous = dict(self.previous(files), build="0" * 16)
         by_path = {"https://x/" + item["path"]: data for item, data in zip(grub.files(previous), files.values())}
         with mock.patch.object(grub, "download", side_effect=lambda url, limit=None: by_path[url]), \

@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 sudo apt-get update
-sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu
+sudo apt-get install -y --no-install-recommends bison flex gawk gcc-aarch64-linux-gnu gcc-riscv64-linux-gnu
