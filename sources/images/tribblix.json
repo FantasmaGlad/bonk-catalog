@@ -6,7 +6,7 @@
   "arch": "x86_64",
   "homepage": "https://www.tribblix.org/",
   "page": "https://www.tribblix.org/download.html",
-  "pattern": "href=\"(?P<url>https://iso\\.tribblix\\.org/iso/tribblix-(?P<version>0m\\d+\\.\\d+)\\.iso)\".*?sha1 hash: (?P<sha1>[0-9a-fA-F]{40})",
+  "pattern": "href=\"(?P<url>https://iso\\.tribblix\\.org/iso/tribblix-(?P<version>0m\\d+\\.\\d+)\\.iso)\">[^<]*</a>\\s*\\(sha1 hash:\\s*(?P<sha1>[0-9a-fA-F]{40})",
   "kind": "live",
   "media": "usb"
  }
