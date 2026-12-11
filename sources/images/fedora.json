@@ -120,6 +120,26 @@
   }
  },
  {
+  "id": "fedora-43-workstation-x86_64",
+  "name": "Fedora",
+  "channel": "archive",
+  "arch": "x86_64",
+  "homepage": "https://fedoraproject.org/",
+  "base": "https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/43/Workstation/x86_64/iso/",
+  "listing": "https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/43/Workstation/x86_64/iso/",
+  "pattern": "Fedora-Workstation-Live-(?:x86_64-)?(43(?:-[\\d.]+)?)(?:\\.x86_64)?\\.iso",
+  "edition": "workstation",
+  "sums_pattern": "Fedora-Workstation-43-[\\d.]+-x86_64-CHECKSUM",
+  "desktop": "gnome",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "clearsigned": true,
+   "signer_from": "fedora",
+   "release": "43"
+  }
+ },
+ {
   "id": "fedora-42-workstation-x86_64",
   "name": "Fedora",
   "channel": "archive",
@@ -180,83 +200,83 @@
   }
  },
  {
-  "id": "fedora-43-workstation-x86_64",
+  "id": "fedora-44-workstation-x86_64",
   "name": "Fedora",
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://fedoraproject.org/",
-  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/43/Workstation/x86_64/iso/",
-  "pattern": "Fedora-Workstation-Live-(?:x86_64-)?(43(?:-[\\d.]+)?)(?:\\.x86_64)?\\.iso",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/x86_64/iso/",
+  "pattern": "Fedora-Workstation-Live-(?:x86_64-)?(44(?:-[\\d.]+)?)(?:\\.x86_64)?\\.iso",
   "edition": "workstation",
-  "sums_pattern": "Fedora-Workstation-43-[\\d.]+-x86_64-CHECKSUM",
-  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Workstation/x86_64/iso/",
+  "sums_pattern": "Fedora-Workstation-44-[\\d.]+-x86_64-CHECKSUM",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/x86_64/iso/",
   "desktop": "gnome",
   "kind": "live",
   "media": "usb",
   "signature": {
    "clearsigned": true,
    "signer_from": "fedora",
-   "release": "43"
+   "release": "44"
   }
  },
  {
-  "id": "fedora-43-kde-x86_64",
+  "id": "fedora-44-kde-x86_64",
   "name": "Fedora",
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://fedoraproject.org/",
-  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/43/KDE/x86_64/iso/",
-  "pattern": "Fedora-KDE-Desktop-Live-(?:x86_64-)?(43(?:-[\\d.]+)?)(?:\\.x86_64)?\\.iso",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/44/KDE/x86_64/iso/",
+  "pattern": "Fedora-KDE-Desktop-Live-(?:x86_64-)?(44(?:-[\\d.]+)?)(?:\\.x86_64)?\\.iso",
   "edition": "kde",
-  "sums_pattern": "Fedora-KDE-43-[\\d.]+-x86_64-CHECKSUM",
-  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/KDE/x86_64/iso/",
+  "sums_pattern": "Fedora-KDE-44-[\\d.]+-x86_64-CHECKSUM",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/KDE/x86_64/iso/",
   "desktop": "kde",
   "kind": "live",
   "media": "usb",
   "signature": {
    "clearsigned": true,
    "signer_from": "fedora",
-   "release": "43"
+   "release": "44"
   }
  },
  {
-  "id": "fedora-43-server-x86_64",
+  "id": "fedora-44-server-x86_64",
   "name": "Fedora",
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://fedoraproject.org/",
-  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/43/Server/x86_64/iso/",
-  "pattern": "Fedora-Server-dvd-x86_64-(43-[\\d.]+)\\.iso",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/44/Server/x86_64/iso/",
+  "pattern": "Fedora-Server-dvd-x86_64-(44-[\\d.]+)\\.iso",
   "edition": "server",
-  "sums_pattern": "Fedora-Server-43-[\\d.]+-x86_64-CHECKSUM",
-  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Server/x86_64/iso/",
+  "sums_pattern": "Fedora-Server-44-[\\d.]+-x86_64-CHECKSUM",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Server/x86_64/iso/",
   "desktop": "none",
   "kind": "installer",
   "media": "usb",
   "signature": {
    "clearsigned": true,
    "signer_from": "fedora",
-   "release": "43"
+   "release": "44"
   }
  },
  {
-  "id": "fedora-43-workstation-aarch64",
+  "id": "fedora-44-workstation-aarch64",
   "name": "Fedora",
   "channel": "stable",
   "arch": "aarch64",
   "homepage": "https://fedoraproject.org/",
-  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/43/Workstation/aarch64/iso/",
-  "pattern": "Fedora-Workstation-Live-(?:aarch64-)?(43(?:-[\\d.]+)?)(?:\\.aarch64)?\\.iso",
+  "base": "https://download.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/aarch64/iso/",
+  "pattern": "Fedora-Workstation-Live-(?:aarch64-)?(44(?:-[\\d.]+)?)(?:\\.aarch64)?\\.iso",
   "edition": "workstation",
-  "sums_pattern": "Fedora-Workstation-43-[\\d.]+-aarch64-CHECKSUM",
-  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/43/Workstation/aarch64/iso/",
+  "sums_pattern": "Fedora-Workstation-44-[\\d.]+-aarch64-CHECKSUM",
+  "listing": "https://dl.fedoraproject.org/pub/fedora/linux/releases/44/Workstation/aarch64/iso/",
   "desktop": "gnome",
   "kind": "live",
   "media": "usb",
   "signature": {
    "clearsigned": true,
    "signer_from": "fedora",
-   "release": "43"
+   "release": "44"
   }
  },
  {
