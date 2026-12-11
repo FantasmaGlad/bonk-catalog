@@ -40,7 +40,7 @@ GRUB is built from the signed GNU archive named in [`sources/grub.json`](sources
 
 View-only, all rights reserved: [LICENSE](LICENSE). Logos are trademarks of their owners, used to identify their systems.
 
-Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md).
+Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 
 ## Related
 
