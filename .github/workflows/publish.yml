@@ -76,7 +76,6 @@ jobs:
     timeout-minutes: 240
     permissions:
       contents: read
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -118,15 +117,16 @@ jobs:
           version=$(gh release view --repo FantasmaGlad/Bonk --json tagName --jq .tagName)
           bonk=$(scripts/published-bonk.sh "$version")
           "$bonk" catalog check "$CATALOG"
-      - name: Report failing sources
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
+      - name: Move the report out of the site
         run: |
-          python3 scripts/report_issue.py site/failures.json
-          python3 scripts/report_issue.py site/v2/updates.json "New versions outside the catalog"
-      - name: Remove the report from the site
-        run: rm -f site/failures.json
+          mkdir report
+          mv site/failures.json report/
+          cp site/v2/updates.json report/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: report
+          retention-days: 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -137,6 +137,31 @@ jobs:
           name: catalog
           path: site/v2/catalog.json
           retention-days: 1
+
+  report:
+    name: report
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: report
+          path: report
+      - name: Report failing sources and new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          python3 scripts/report_issue.py report/failures.json
+          python3 scripts/report_issue.py report/updates.json "New versions outside the catalog"
 
   # The key never meets the job that reads publishers' pages: this job runs no code of the repository and
   # receives catalog.json only; its environment gives the key to main alone.
