@@ -115,6 +115,18 @@ class Families(unittest.TestCase):
             self.assertEqual(build.previous_catalog(["https://c/v2/", "https://c/v1/"], []), {"images": []})
             self.assertEqual(build.previous_catalog(None, []), {})
 
+    def test_a_previous_catalog_is_read_again_after_a_network_error(self):
+        answers = [OSError("reset"), b'{"images": []}', b"s"]
+        with mock.patch.object(build, "fetch_bytes", side_effect=answers), mock.patch.object(
+            build, "signed", return_value=True
+        ):
+            self.assertEqual(build.previous_catalog(["https://c/"], []), {"images": []})
+
+    def test_no_previous_catalog_read_is_told_apart_from_none_asked(self):
+        with mock.patch.object(build, "fetch_bytes", side_effect=OSError("down")) as fetch:
+            self.assertIsNone(build.previous_catalog(["https://c/"], []))
+        self.assertEqual(fetch.call_count, 2)
+
     def test_only_a_signed_previous_catalog_is_trusted(self):
         with tempfile.TemporaryDirectory() as folder:
             key, public = Path(folder, "k.pem"), Path(folder, "p.pem")
@@ -132,7 +144,7 @@ class Families(unittest.TestCase):
                 self.assertEqual(build.previous_catalog(["https://c/"], [public]), {"images": [{"id": "a"}]})
             pages["https://c/"] = b'{"images": [{"id": "b"}]}'
             with mock.patch.object(build, "fetch_bytes", side_effect=pages.__getitem__):
-                self.assertEqual(build.previous_catalog(["https://c/"], [public]), {})
+                self.assertIsNone(build.previous_catalog(["https://c/"], [public]))
 
 
 class ReadOnce(unittest.TestCase):
@@ -215,6 +227,18 @@ class PublicationLoad(unittest.TestCase):
         self.assertEqual(failures, [])
         self.assertEqual([(i["id"], i["status"]) for i in catalog["images"]],
                          [("image-0", "online"), ("image-1", "online"), ("image-2", "stale")])
+
+    def test_without_a_previous_catalog_an_image_past_the_budget_is_lost(self):
+        def resolve(source, compute, **_):
+            return {"id": source["id"], "url": "https://x/" + source["id"], "sha256": compute("https://x/" + source["id"])}
+
+        sources = [dict(SOURCE, id=f"image-{n}") for n in range(3)]
+        with mock.patch.object(build, "resolve", side_effect=resolve), mock.patch.object(
+            build, "COMPUTE_LIMIT", 2
+        ), mock.patch.object(build, "WORKERS", 1):
+            catalog, failures = build.build(sources, [], {}, {}, 100, compute=lambda url: "a" * 64)
+        self.assertEqual(failures, [])
+        self.assertEqual([image["id"] for image in catalog["images"]], ["image-0", "image-1"])
 
 
 if __name__ == "__main__":

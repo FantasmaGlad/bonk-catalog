@@ -55,18 +55,27 @@ def signed(manifest, signature, keys):
         )
 
 
+def signed_catalog(url, keys):
+    manifest = fetch_bytes(url)
+    if not signed(manifest, fetch_bytes(url + ".sig"), keys):
+        raise ValueError("bad signature")
+    return json.loads(manifest)
+
+
 def previous_catalog(urls, keys):
-    """The first that answers with a valid signature: its hashes are carried into the new catalog."""
+    """The first that answers with a valid signature, its hashes carried into the new catalog; None if none does."""
     for url in urls or ():
-        try:
-            manifest = fetch_bytes(url)
-            if not signed(manifest, fetch_bytes(url + ".sig"), keys):
-                print(f"previous catalog at {url}: bad signature, ignored", file=sys.stderr)
-                continue
-            return json.loads(manifest)
-        except (OSError, ValueError) as error:
-            print(f"no previous catalog at {url}: {error}", file=sys.stderr)
-    return {}
+        for retry in (True, False):
+            try:
+                return signed_catalog(url, keys)
+            except OSError as error:
+                print(f"no previous catalog at {url}: {error}", file=sys.stderr)
+                if retry:
+                    time.sleep(RETRY_PAUSE)
+            except ValueError as error:
+                print(f"previous catalog at {url} ignored: {error}", file=sys.stderr)
+                break
+    return None if urls else {}
 
 
 def resolve_with_retry(source, previous, reads, compute):
