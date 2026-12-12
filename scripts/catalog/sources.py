@@ -1,7 +1,7 @@
 import re
 from datetime import date
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 from catalog.hashes import find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, version_key
 from catalog.network import SourceError, fetch_bytes, fetch_text, head, reachable, request
@@ -25,7 +25,8 @@ def resolve_computed(source, image, previous, compute):
         url = response.geturl()
         size = int(response.headers.get("Content-Length") or 0)
         modified = response.headers.get("Last-Modified")
-    trusted_host = "fwlink" not in source or ".microsoft.com/" in url
+    host = urlsplit(url).hostname or ""
+    trusted_host = "fwlink" not in source or host == "microsoft.com" or host.endswith(".microsoft.com")
     if not url.startswith("https://") or not trusted_host or not url.lower().endswith(".iso"):
         raise SourceError(f"{link}: leads to {url}")
     if size <= 0 or not modified:
