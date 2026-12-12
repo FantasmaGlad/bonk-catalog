@@ -123,6 +123,9 @@ def main():
         return 1
     hashes = copy_icons(root, families, args.output)
     previous = previous_catalog(args.previous, key_files(args.bonk))
+    if previous is None:
+        print("no previous catalog could be read: its entries and hashes would be lost", file=sys.stderr)
+        return 1
     vault_families = json.loads((args.bonk / "vault-families.json").read_text())
     proofs, proof_failures = bench_data(args, vault_families)
     catalog, failures = build(
