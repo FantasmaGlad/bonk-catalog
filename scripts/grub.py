@@ -8,10 +8,10 @@ import re
 import subprocess
 import sys
 import tempfile
-import urllib.request
 from pathlib import Path
 
 from catalog.hashes import version_key
+from catalog.network import fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "sources/grub.json"
@@ -23,7 +23,6 @@ ARCHIVE = re.compile(r"grub-(\d+\.\d+(?:\.\d+)?)\.tar\.xz(?![.\w])")
 # Removable-media names: the firmware of each processor loads its own.
 ARCHITECTURES = {"x86_64": "BOOTX64.EFI", "aarch64": "BOOTAA64.EFI", "riscv64": "BOOTRISCV64.EFI"}
 BIOS = {"boot": "bios/boot.img", "core": "bios/core.img"}
-TIMEOUT_SECONDS = 120
 LISTING_LIMIT = 4 << 20
 
 
@@ -32,9 +31,7 @@ class GrubError(Exception):
 
 
 def download(url, limit=None):
-    request = urllib.request.Request(url, headers={"User-Agent": "bonk-catalog"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        return response.read(limit) if limit else response.read()
+    return fetch_bytes(url, limit)
 
 
 def sha256(data):

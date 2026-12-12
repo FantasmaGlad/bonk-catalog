@@ -70,9 +70,15 @@ class Windows(unittest.TestCase):
                 sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
 
     def test_a_link_leaving_microsoft_is_refused(self):
-        with mock.patch.object(sources, "request", return_value=self.response("https://evil.example/w.iso")):
-            with self.assertRaises(network.SourceError):
-                sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
+        for final in (
+            "https://evil.example/w.iso",
+            "https://evil.example/.microsoft.com/w.iso",
+            "https://evil.example/x?u=.microsoft.com/w.iso",
+            "https://microsoft.com.evil.example/w.iso",
+        ):
+            with mock.patch.object(sources, "request", return_value=self.response(final)):
+                with self.assertRaisesRegex(network.SourceError, "leads to"):
+                    sources.resolve(self.SOURCE, compute=lambda _: HASH_A)
 
 
 if __name__ == "__main__":

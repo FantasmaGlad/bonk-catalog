@@ -27,9 +27,9 @@ def request(url, method="GET"):
     return urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS)
 
 
-def fetch_bytes(url):
+def fetch_bytes(url, limit=TEXT_LIMIT):
     with request(url) as response:
-        return response.read(TEXT_LIMIT)
+        return response.read(limit)
 
 
 def fetch_text(url):

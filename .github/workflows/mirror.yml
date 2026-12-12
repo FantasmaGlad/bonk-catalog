@@ -3,6 +3,7 @@ name: mirror
 # Pushes made with the workflow token start no workflow: the schedule catches them.
 on:
   push:
+    branches: [main]
   delete:
   schedule:
     - cron: "17 */6 * * *"

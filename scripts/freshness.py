@@ -7,7 +7,8 @@ Fails when the published catalog was built longer ago than the maximum age, or c
 import json
 import sys
 import time
-import urllib.request
+
+from catalog.network import fetch_bytes
 
 
 def age_error(catalog, now, max_age):
@@ -23,9 +24,7 @@ def age_error(catalog, now, max_age):
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    request = urllib.request.Request(sys.argv[1], headers={"User-Agent": "bonk-catalog"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        catalog = json.load(response)
+    catalog = json.loads(fetch_bytes(sys.argv[1]))
     error = age_error(catalog, int(time.time()), int(sys.argv[2]))
     if error:
         sys.exit(f"ERROR {error}")
