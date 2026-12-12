@@ -4,6 +4,8 @@ import subprocess
 import sys
 
 TITLE = "Catalog sources failing"
+MISMATCH_TITLE = "Catalog hashes not matching the publisher"
+MISMATCH = ("does not match", "not signed by")
 
 
 def gh(*args, stdin=None):
@@ -20,19 +22,31 @@ def body_of(items):
     )
 
 
-def main():
-    failures = json.load(open(sys.argv[1], encoding="utf-8"))
-    title = sys.argv[2] if len(sys.argv) > 2 else TITLE
+def issues_of(items, title):
+    if title != TITLE:
+        return {title: items}
+    mismatch = [item for item in items if any(word in item.get("error", "") for word in MISMATCH)]
+    return {TITLE: [item for item in items if item not in mismatch], MISMATCH_TITLE: mismatch}
+
+
+def sync(title, items):
     found = json.loads(
         gh("issue", "list", "--state", "open", "--search", f'in:title "{title}"', "--json", "number,title")
     )
     issue = next((item["number"] for item in found if item["title"] == title), None)
-    if failures and issue:
-        gh("issue", "edit", str(issue), "--body-file", "-", stdin=body_of(failures))
-    elif failures:
-        gh("issue", "create", "--title", title, "--body-file", "-", stdin=body_of(failures))
+    if items and issue:
+        gh("issue", "edit", str(issue), "--body-file", "-", stdin=body_of(items))
+    elif items:
+        gh("issue", "create", "--title", title, "--body-file", "-", stdin=body_of(items))
     elif issue:
         gh("issue", "close", str(issue))
+
+
+def main():
+    with open(sys.argv[1], encoding="utf-8") as report:
+        items = json.load(report)
+    for title, group in issues_of(items, sys.argv[2] if len(sys.argv) > 2 else TITLE).items():
+        sync(title, group)
 
 
 if __name__ == "__main__":
