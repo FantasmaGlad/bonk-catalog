@@ -6,8 +6,8 @@
    "secureboot"
   ],
   "proved": {
-   "date": "2026-12-07",
-   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/47828962380"
+   "date": "2026-12-14",
+   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/49368473505"
   },
   "route": "raw",
   "secure_boot": {
@@ -24,8 +24,8 @@
    "secureboot"
   ],
   "proved": {
-   "date": "2026-12-07",
-   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/47828962380"
+   "date": "2026-12-14",
+   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/49368473505"
   },
   "route": "raw",
   "secure_boot": {
@@ -41,8 +41,8 @@
    "uefi"
   ],
   "proved": {
-   "date": "2026-12-07",
-   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/47828962380"
+   "date": "2026-12-14",
+   "bench": "https://github.com/FantasmaGlad/bonk-catalog/actions/runs/49368473505"
   },
   "route": "raw",
   "secure_boot": "unsigned"
