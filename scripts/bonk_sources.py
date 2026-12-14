@@ -15,7 +15,6 @@ from catalog.network import fetch_bytes
 
 FAMILIES = "crates/bonk-core/src/vault/families.json"
 TRUSTED_KEYS = "crates/bonk-catalog/src/manifest/trusted-keys.txt"
-# SubjectPublicKeyInfo header of an Ed25519 public key, RFC 8410.
 ED25519_SPKI = bytes.fromhex("302a300506032b6570032100")
 HEX_KEY = re.compile(r"[0-9a-f]{64}")
 

@@ -20,7 +20,6 @@ BUILD = ROOT / "scripts/grub-build.sh"
 KEY = ROOT / "keys/grub-signer.asc"
 PUBLISHED = "https://catalog.bonk-os.app/v2/"
 ARCHIVE = re.compile(r"grub-(\d+\.\d+(?:\.\d+)?)\.tar\.xz(?![.\w])")
-# Removable-media names: the firmware of each processor loads its own.
 ARCHITECTURES = {"x86_64": "BOOTX64.EFI", "aarch64": "BOOTAA64.EFI", "riscv64": "BOOTRISCV64.EFI"}
 BIOS = {"boot": "bios/boot.img", "core": "bios/core.img"}
 LISTING_LIMIT = 4 << 20
@@ -127,7 +126,6 @@ def prepare(output, previous, published=PUBLISHED, build=None):
             (build or run_build)(output / entry["source"]["path"], arch, output / item["path"])
         (build or run_build)(output / entry["source"]["path"], "bios", output / folder / "bios")
     except (OSError, GrubError, subprocess.CalledProcessError) as error:
-        # A mirror outage must not take GRUB out of the catalog: the last published one stays.
         if not previous:
             raise
         print(f"GRUB {source['version']} not built, previous one kept: {error}", file=sys.stderr)

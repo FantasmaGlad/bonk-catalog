@@ -8,7 +8,6 @@ from pathlib import Path
 PINNED_KEYS = Path(__file__).resolve().parents[2] / "keys" / "publishers"
 
 
-# Keys read from the publisher during this run; never written to the repository.
 FETCHED_KEYS = Path(tempfile.mkdtemp(prefix="bonk-keys-"))
 atexit.register(shutil.rmtree, FETCHED_KEYS, ignore_errors=True)
 

@@ -11,7 +11,6 @@ from unittest import mock
 from catalog import build, network
 from fixtures import SOURCE
 
-# A failed read is tried again at once in tests, not after the real pause.
 build.RETRY_PAUSE = 0
 
 

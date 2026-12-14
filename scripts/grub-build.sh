@@ -25,7 +25,6 @@ source_dir=$(find "$work" -mindepth 1 -maxdepth 1 -type d)
   make install > "$work/install.log" 2>&1 || { tail -n 40 "$work/install.log"; exit 1; }
 )
 if [ "$platform" = pc ]; then
-  # boot.img goes into the MBR and loads core.img from the sectors after the partition table, as Bonk lays them.
   mkdir -p "$output"
   cp "$work/prefix/lib/grub/i386-pc/boot.img" "$output/boot.img"
   "$work/prefix/bin/grub-mkimage" -O i386-pc -d "$work/prefix/lib/grub/i386-pc" -c "$early" -p /boot/grub \
@@ -33,7 +32,6 @@ if [ "$platform" = pc ]; then
     search search_fs_file search_label echo test regexp ls cat all_video sleep halt reboot probe chain boot
   exit 0
 fi
-# Everything the vault menu needs, so the drive works without any other GRUB file.
 "$work/prefix/bin/grub-mkstandalone" -O "$format" -o "$output" \
   --modules="part_msdos part_gpt fat exfat search search_fs_file configfile normal" \
   --install-modules="part_msdos part_gpt fat exfat iso9660 udf loopback linux normal configfile search search_fs_file search_label echo test regexp ls cat all_video gfxterm font efi_gop chain boot sleep halt reboot probe" \

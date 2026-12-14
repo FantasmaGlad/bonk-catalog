@@ -5,7 +5,6 @@ import time
 from catalog.network import SourceError, request
 
 
-# A slow mirror fails its own source, kept from the last catalog, instead of the whole publication.
 DOWNLOAD_SECONDS = 60 * 60
 
 
@@ -79,7 +78,6 @@ def hash_url(url, algorithm=None, expected=None):
             digest.update(chunk)
             if check:
                 check.update(chunk)
-    # A connection closed early ends the stream without error: an OSError gets the network retry.
     if announced and received != int(announced):
         raise ConnectionError(f"{url}: download cut at {received} of {announced} bytes")
     if check and check.hexdigest() != expected:

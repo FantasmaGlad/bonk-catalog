@@ -1,5 +1,3 @@
-# Runs on the GitLab copy of this repository: it still fails, and GitLab sends a failure mail, when
-# GitHub has stopped the scheduled publication.
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"

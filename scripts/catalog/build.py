@@ -21,22 +21,18 @@ SCHEMA_VERSION = 2
 LIFETIME_SECONDS = 14 * 24 * 3600
 
 
-# Past a month without one good read, the address has moved: the entry leaves rather than show a dead link.
 STALE_DAYS = 30
 
 
 WORKERS = 8
 
 
-# A publisher sees at most this many of its sources read at once.
 PER_HOST = 2
 
 
-# Whole images downloaded to compute a hash in one publication; at most an hour each.
 COMPUTE_LIMIT = 8
 
 
-# Publisher servers drop requests now and then: a network error is tried once more after this pause.
 RETRY_PAUSE = 20
 
 
@@ -113,7 +109,6 @@ def build(sources, families, icon_hashes, previous, now, compute=hash_url, proof
         with slots(source):
             return resolve_with_retry(source, kept.get(source["id"]), reads, budget)
 
-    # Each source waits on its publisher's servers: read them side by side, in the sources' order.
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(attempt, sources))
     for source, (image, error) in zip(sources, results):
@@ -127,7 +122,6 @@ def build(sources, families, icon_hashes, previous, now, compute=hash_url, proof
         failures += [failure] if failure else []
     catalog = {
         "schema_version": SCHEMA_VERSION,
-        # The clock only moves forward between runs: a mirror cannot pass off an older file.
         "sequence": now,
         "expires_unix": now + LIFETIME_SECONDS,
         "families": [family_entry(family, icon_hashes) for family in families],
