@@ -29,8 +29,6 @@ def verify_signed(data, signature, signer, keys=keyring.PINNED_KEYS):
             (folder / "sums.sig").write_bytes(signature)
             command += [str(folder / "sums.sig"), str(folder / "sums")]
         status = subprocess.run(command, capture_output=True)
-        # User ids in the status lines need not be UTF-8; VALIDSIG <signing key> ... <primary key> is ASCII, and
-        # either key may be the pinned one.
         valid = any(
             line.split()[2] == signer or line.split()[-1] == signer
             for line in status.stdout.decode("ascii", "replace").splitlines()

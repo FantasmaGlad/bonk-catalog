@@ -22,7 +22,6 @@ def size_label(size):
 
 def status(image):
     state, checked = image.get("status", "unknown"), image.get("checked")
-    # Checked at publication, whose date heads the page: repeating it on every row only widens the table.
     if state == "online":
         return "online"
     return f"{state}, last read {checked}" if checked else state

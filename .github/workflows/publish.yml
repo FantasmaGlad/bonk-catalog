@@ -4,7 +4,6 @@ on:
   pull_request:
   push:
     branches: [main]
-  # Rolling distributions (openSUSE) delete the previous snapshot as soon as they publish the next one.
   schedule:
     - cron: "23 4,10,16,22 * * *"
   workflow_dispatch:
@@ -42,7 +41,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/generate.py --no-compute --bonk "$RUNNER_TEMP/bonk" --output "$RUNNER_TEMP/site/v2"
-      # One entry Bonk refuses makes it refuse the whole catalog: the published reader decides before signing.
       - name: Read the catalog with the published Bonk
         if: github.event_name == 'pull_request'
         env:
@@ -72,7 +70,6 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: check
     runs-on: ubuntu-24.04
-    # A new Windows image is downloaded whole to compute its hash.
     timeout-minutes: 240
     permissions:
       contents: read
@@ -83,7 +80,6 @@ jobs:
       - name: GRUB build tools
         continue-on-error: true
         run: bash scripts/grub-tools.sh
-      # Written by the weekly bench only, on its own branch; absent before its first run.
       - name: Bench proofs
         run: |
           status=0
@@ -108,7 +104,6 @@ jobs:
           --proofs "$RUNNER_TEMP/boot.json"
           --coverage "$RUNNER_TEMP/vault.json"
           --bonk "$RUNNER_TEMP/bonk"
-      # One entry Bonk refuses makes it refuse the whole catalog: the published reader decides before signing.
       - name: Read the catalog with the published Bonk
         env:
           GH_TOKEN: ${{ github.token }}
@@ -163,8 +158,6 @@ jobs:
           python3 scripts/report_issue.py report/failures.json
           python3 scripts/report_issue.py report/updates.json "New versions outside the catalog"
 
-  # The key never meets the job that reads publishers' pages: this job runs no code of the repository and
-  # receives catalog.json only; its environment gives the key to main alone.
   sign:
     name: sign
     if: github.event_name != 'pull_request'
@@ -247,7 +240,6 @@ jobs:
     permissions:
       deployments: write
     steps:
-      # The API lists deployments newest first.
       - name: Keep the three latest deployments of each environment
         shell: bash
         env:

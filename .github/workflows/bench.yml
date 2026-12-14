@@ -60,7 +60,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The bench of the published release, as the users' Bonk writes the image.
       - name: Bonk boot bench
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,7 +81,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf
-      # Without KVM, software emulation would exceed the timeout on a desktop image.
       - name: Open KVM to the runner
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
@@ -102,7 +100,6 @@ jobs:
           mkdir -p "$work"
           "$BONK" catalog download "$IMAGE" --cache-dir "$work/cache" --json --progress none > "$work/download.json"
           image=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["download"]["path"])' "$work/download.json")
-          # A release without `bonk info <image>` proves the boot all the same.
           "$BONK" info "$image" --json > "$work/info.json" || rm -f "$work/info.json"
           "$BONK" write --simulate "$work/drive.img" --image "$IMAGE" --cache-dir "$work/cache" --yes --progress none
           read -r -a options <<< "$OPTIONS"
@@ -162,14 +159,12 @@ jobs:
             2) echo '{}' > "$RUNNER_TEMP/previous.json" ;;
             *) exit "$status" ;;
           esac
-      # Each ISO is read by range requests: only its directories and boot images travel.
       - name: Vault families of each published ISO
         working-directory: scripts
         env:
           BONK: ${{ steps.bonk.outputs.bonk }}
         run: |
           curl -fsS --retry 5 --retry-all-errors -o "$RUNNER_TEMP/catalog.json" https://catalog.bonk-os.app/v2/catalog.json
-          # Saves the signed catalog: bonk info then reads the vault families it serves, not only its own.
           "$BONK" catalog list > /dev/null
           python3 vault_coverage.py --catalog "$RUNNER_TEMP/catalog.json" --bonk "$BONK" \
             --previous "$RUNNER_TEMP/previous.json" --date "$(date -u +%F)" --out "$RUNNER_TEMP/vault.json"
@@ -220,7 +215,6 @@ jobs:
           python3 bench.py proofs --bench ../sources/bench.json --results ../results \
             --previous "$RUNNER_TEMP/previous.json" --run "$RUN" --date "$(date -u +%F)" \
             --out "$RUNNER_TEMP/boot.json" --failures "$RUNNER_TEMP/failures.json"
-      # Its own branch: main asks for a review and a check that a workflow's commit never triggers.
       - name: Write to the proofs branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -248,7 +242,6 @@ jobs:
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "chore(proofs): record bench boots and vault coverage"
           git -C "$folder" push -q origin HEAD:proofs
-      # A push made with the workflow token starts no workflow: the copy to GitLab is asked for here.
       - name: Copy to GitLab
         env:
           GH_TOKEN: ${{ github.token }}

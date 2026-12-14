@@ -1,6 +1,5 @@
 name: workflow-security
 
-# actionlint is a required check: every pull request reports it, skipped when .github is untouched.
 on:
   pull_request:
   push:

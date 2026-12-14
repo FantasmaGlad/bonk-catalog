@@ -4,7 +4,6 @@ import re
 FAMILY_OPTIONAL = ("parent", "homepage", "icon_source", "uses", "ram_mb", "ram_source", "not_affiliated_with")
 
 
-# Closed lists: clients translate these names, so a typo would show as a raw identifier.
 DESKTOPS = (
     "gnome", "kde", "xfce", "cinnamon", "mate", "lxqt", "lxde", "budgie", "cosmic", "pantheon",
     "deepin", "enlightenment", "i3", "sway", "pixel", "unity", "ukui", "none", "choice",
@@ -67,7 +66,6 @@ def source_errors(families, sources, taxonomy):
             if key in source and source[key] not in allowed:
                 errors.append(f"{where}: unknown {key} {source[key]}")
         errors += memory_errors(where, source)
-        # Bonk reads these as booleans: a quoted "true" would leave the image unwritable.
         for key in ("vault", "hybrid"):
             if key in source and not isinstance(source[key], bool):
                 errors.append(f"{where}: {key} must be true or false")

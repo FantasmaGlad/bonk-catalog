@@ -53,12 +53,9 @@ def read_address(source, fetch):
     matches = list(re.finditer(source["pattern"], text, re.DOTALL))
     if not matches:
         raise SourceError(f"no address matches {source['pattern']}")
-    # `newest` picks the highest version of a listing that keeps every release; `newest_by` names the groups
-    # to sort by, in order, when the version alone does not order them.
     order = source.get("newest_by", ["version"])
     match = max(matches, key=lambda m: [version_key(m[group] or "") for group in order]) if source.get("newest") else matches[0]
     groups = match.groupdict()
-    # A share that names its files by number (kDrive) gives the address and the hash file from the listing.
     if "url_template" in source:
         url = source["url_template"].format(**{key: quote(value) if value else value for key, value in groups.items()})
     else:
@@ -71,7 +68,6 @@ def read_address(source, fetch):
 
 
 def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
-    # Some publishers name the hash file after the image without its extension, or keep it in another folder.
     hash_base = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
     if groups.get("sha256"):
         sha256 = groups["sha256"].lower()
@@ -185,7 +181,6 @@ def resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, ve
     elif previous.get("url") == url and previous.get("size_bytes") == size:
         sha256 = previous["sha256"]
     else:
-        # Only a SHA-512 list (Kicksecure): the SHA-256 is computed while checking it.
         sha256 = compute(url, "sha512", published)
     image.update(
         version=source.get("version", version), released=released, url=url, sha256=sha256, size_bytes=size

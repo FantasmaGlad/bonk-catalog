@@ -19,7 +19,6 @@ class SourceError(Exception):
 
 def request(url, method="GET"):
     headers = {"User-Agent": USER_AGENT}
-    # Without a token GitHub allows 60 API calls an hour per address, shared by every runner on it.
     token = os.environ.get("GH_TOKEN")
     if token and url.startswith("https://api.github.com/"):
         headers["Authorization"] = f"Bearer {token}"

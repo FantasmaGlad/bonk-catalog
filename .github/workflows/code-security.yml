@@ -1,7 +1,5 @@
 name: code-security
 
-# The signing and publication scripts handle keys and remote data: every pull request is analyzed, and the weekly
-# run keeps main's analysis current, the base pull requests are compared with.
 on:
   pull_request:
   schedule:

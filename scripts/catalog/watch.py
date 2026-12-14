@@ -32,12 +32,10 @@ def newer_releases(sources, fetch=fetch_text):
     groups = {}
     for source in sources:
         match = DATED_BASE.match(source.get("base", ""))
-        # An archive keeps an old release on purpose: newer ones are the current channels' business.
         if not match or source.get("channel") == "archive" or not ("sums" in source or "sums_pattern" in source):
             continue
         parent, version, rest = match.groups()
         key = (parent, rest, source.get("sums") or with_release(source["sums_pattern"], version, "{}"))
-        # The parent folder is read where the listing is readable: a redirecting host may list nothing.
         index = DATED_BASE.match(source.get("listing", "")) or match
         group = groups.setdefault(
             key, {"family": source["family"], "versions": [], "sample": (source, version), "index": index[1]}
@@ -61,7 +59,6 @@ def newer_releases(sources, fetch=fetch_text):
         source, old = group["sample"]
         tracked = newest[group["family"]]
         for version in sorted(listed, key=version_key):
-            # A folder named by the major release already follows its point releases (AlmaLinux `10/`).
             if series(version) <= tracked or (len(tracked) == 1 and series(version)[0] == tracked[0]):
                 continue
             try:
