@@ -55,12 +55,18 @@ class Windows(unittest.TestCase):
             ("https://t/T.ISO", HASH_A, 5, "2026-09-17"),
         )
 
-    def test_a_direct_address_leaving_https_or_iso_is_refused(self):
+    def test_a_direct_address_leading_out_of_iso_is_refused(self):
         source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t/T.ISO"}
-        for final in ("http://t/T.ISO", "https://t/T.zip"):
-            with mock.patch.object(sources, "request", return_value=self.response(final)):
-                with self.assertRaisesRegex(network.SourceError, "leads to"):
-                    sources.resolve(source, compute=lambda _: HASH_A)
+        with mock.patch.object(sources, "request", return_value=self.response("https://t/T.zip")):
+            with self.assertRaisesRegex(network.SourceError, "leads to"):
+                sources.resolve(source, compute=lambda _: HASH_A)
+
+    def test_a_direct_address_out_of_https_is_refused_without_connection(self):
+        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "http://t/T.ISO"}
+        with mock.patch.object(network.urllib.request.OpenerDirector, "open") as opened:
+            with self.assertRaisesRegex(network.SourceError, "http://t/T.ISO: not https"):
+                sources.resolve(source, compute=lambda _: HASH_A)
+        opened.assert_not_called()
 
     def test_a_file_without_size_or_date_is_refused(self):
         answer = self.response("https://software-static.download.prss.microsoft.com/x/w.iso")

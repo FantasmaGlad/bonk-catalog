@@ -2,7 +2,7 @@ import hashlib
 import re
 import time
 
-from catalog.network import SourceError, request, require_https
+from catalog.network import SourceError, request, require_complete
 
 
 DOWNLOAD_SECONDS = 60 * 60
@@ -68,8 +68,6 @@ def hash_url(url, algorithm=None, expected=None):
     received = 0
     deadline = time.monotonic() + DOWNLOAD_SECONDS
     with request(url) as response:
-        require_https(url, response)
-        announced = response.headers.get("Content-Length")
         while chunk := response.read(1 << 20):
             if time.monotonic() > deadline:
                 raise ConnectionError(f"{url}: still downloading after {DOWNLOAD_SECONDS // 60} minutes")
@@ -77,8 +75,7 @@ def hash_url(url, algorithm=None, expected=None):
             digest.update(chunk)
             if check:
                 check.update(chunk)
-    if announced and received != int(announced):
-        raise ConnectionError(f"{url}: download cut at {received} of {announced} bytes")
+        require_complete(url, response, received)
     if check and check.hexdigest() != expected:
         raise SourceError(f"{url}: does not match the publisher's {algorithm}")
     return digest.hexdigest()

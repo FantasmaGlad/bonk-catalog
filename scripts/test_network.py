@@ -7,7 +7,7 @@ import unittest
 import urllib.request
 from unittest import mock
 
-from catalog import build, network
+from catalog import build, hashes, network
 from fixtures import SOURCE
 
 
@@ -25,16 +25,12 @@ class Answer(socketserver.StreamRequestHandler):
         self.wfile.write(self.server.answers[path])
 
 
-class PlainTcpForHttps(urllib.request.HTTPSHandler):
-    def __init__(self, port):
-        super().__init__()
-        self.port = port
+def plain_to(port):
+    class PlainConnection(http.client.HTTPConnection):
+        def __init__(self, host, context=None, **options):
+            super().__init__("127.0.0.1", port, **options)
 
-    def https_open(self, req):
-        return self.do_open(self.connect, req)
-
-    def connect(self, host, **options):
-        return http.client.HTTPConnection("127.0.0.1", self.port, **options)
+    return PlainConnection
 
 
 def ok(body):
@@ -56,9 +52,10 @@ class LocalServer(unittest.TestCase):
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
         self.port = self.server.server_address[1]
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), PlainTcpForHttps(self.port))
-        urllib.request.install_opener(opener)
-        self.addCleanup(urllib.request.install_opener, None)
+        for patch in (mock.patch.object(http.client, "HTTPSConnection", plain_to(self.port)),
+                      mock.patch.object(urllib.request, "getproxies", return_value={})):
+            patch.start()
+            self.addCleanup(patch.stop)
 
     def serve(self, **answers):
         self.server.answers.update({"/" + path: answer for path, answer in answers.items()})
@@ -75,10 +72,39 @@ class Reading(LocalServer):
         with self.assertRaisesRegex(ConnectionError, r"malformed HTTP response \(IncompleteRead\)"):
             network.fetch_text("https://h.test/page")
 
-    def test_a_redirect_out_of_https_is_refused(self):
+    def test_a_redirect_out_of_https_is_refused_by_every_read(self):
         self.serve(page=moved(f"http://127.0.0.1:{self.port}/plain"), plain=ok(b"listing"))
-        with self.assertRaisesRegex(network.SourceError, r"https://h\.test/page: redirected out of https"):
+        for read in (network.fetch_text, network.reachable, network.head, hashes.hash_url):
+            with self.subTest(read=read.__name__):
+                with self.assertRaisesRegex(network.SourceError, r"https://h\.test/page: redirected out of https"):
+                    read("https://h.test/page")
+
+    def test_a_redirect_through_plain_http_is_refused_before_it_is_followed(self):
+        hop = f"http://127.0.0.1:{self.port}/hop"
+        self.serve(page=moved(hop), hop=moved("https://h.test/final"), final=ok(b"listing"))
+        with self.assertRaisesRegex(network.SourceError, f"redirected out of https to {hop}"):
             network.fetch_text("https://h.test/page")
+        self.assertEqual([path for path, _ in self.server.seen], ["/page"])
+
+    def test_a_plain_http_address_is_refused(self):
+        self.serve(page=ok(b"listing"))
+        with self.assertRaisesRegex(network.SourceError, rf"http://127\.0\.0\.1:{self.port}/page: not https"):
+            network.fetch_text(f"http://127.0.0.1:{self.port}/page")
+        self.assertEqual(self.server.seen, [])
+
+    def test_a_body_cut_before_its_announced_length_is_a_network_error(self):
+        self.serve(page=b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nonly ten b")
+        with self.assertRaisesRegex(ConnectionError, r"https://h\.test/page: download cut at 10 of 100 bytes"):
+            network.fetch_text("https://h.test/page")
+
+    def test_a_chunked_body_with_a_stray_length_is_read_whole(self):
+        self.serve(page=b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nContent-Length: 3\r\n\r\n5\r\nwhole\r\n0\r\n\r\n")
+        self.assertEqual(network.fetch_text("https://h.test/page"), "whole")
+
+    def test_an_invalid_address_is_a_source_error(self):
+        with self.assertRaisesRegex(network.SourceError, r"https://h\.test/a b: invalid address"):
+            network.fetch_text("https://h.test/a b")
+        self.assertEqual(self.server.seen, [])
 
     def test_a_text_larger_than_the_limit_is_refused(self):
         self.serve(page=ok(b"x" * (network.TEXT_LIMIT + 1)))
@@ -101,6 +127,13 @@ class Reading(LocalServer):
         self.assertEqual((first, asked.get("Authorization")), ("/repos/o/r/releases/latest", "Bearer test-token"))
         self.assertEqual((second, followed["Host"]), ("/asset", "objects.example.test"))
         self.assertNotIn("Authorization", followed)
+
+    def test_the_github_token_follows_a_redirect_within_the_github_api(self):
+        self.serve(**{"repos/o/r/releases/latest": moved("https://api.github.com/repositories/1/releases/latest"),
+                      "repositories/1/releases/latest": ok(b"{}")})
+        with mock.patch.dict(os.environ, {"GH_TOKEN": "test-token"}):
+            self.assertEqual(network.fetch_bytes("https://api.github.com/repos/o/r/releases/latest"), b"{}")
+        self.assertEqual([headers.get("Authorization") for _, headers in self.server.seen], ["Bearer test-token"] * 2)
 
 
 class Publication(LocalServer):
@@ -125,6 +158,14 @@ class Publication(LocalServer):
         self.serve(catalog=BAD_STATUS)
         self.assertIsNone(build.previous_catalog(["https://c.test/catalog"], []))
         self.assertEqual(len(self.server.seen), 2)
+
+    def test_a_source_with_an_invalid_address_fails_at_once(self):
+        resolve = lambda source, fetch, **_: {"id": source["id"], "url": fetch("https://h.test/a b")}
+        with mock.patch.object(build, "resolve", side_effect=resolve), mock.patch.object(build.time, "sleep") as sleep:
+            catalog, failures = build.build([SOURCE], [], {}, {}, 100)
+        self.assertEqual(catalog["images"], [])
+        self.assertIn("invalid address", failures[0]["error"])
+        sleep.assert_not_called()
 
     def test_a_previous_catalog_redirected_out_of_https_is_not_trusted(self):
         self.serve(**{"catalog": moved(f"http://127.0.0.1:{self.port}/plain"), "plain": ok(b"{}"), "catalog.sig": ok(b"s")})

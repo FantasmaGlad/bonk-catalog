@@ -39,7 +39,7 @@ class HashUrl(unittest.TestCase):
         body.geturl.return_value = final_url
         body.headers = {"Content-Length": length} if length else {}
         body.read.side_effect = [b"data", b""]
-        return mock.patch.object(network.urllib.request, "urlopen", return_value=body)
+        return mock.patch.object(network.urllib.request.OpenerDirector, "open", return_value=body)
 
     def test_a_file_is_hashed_and_checked_against_the_publisher_hash(self):
         sha1 = "a17c9aaa61e80a1bf71d0d850af4e5baa9800bbd"
@@ -68,10 +68,11 @@ class HashUrl(unittest.TestCase):
         with self.served("https://h/a.iso", length=None):
             self.assertEqual(len(hashes.hash_url("https://h/a.iso")), 64)
 
-    def test_a_file_redirected_out_of_https_is_not_hashed(self):
-        with self.served("http://mirror/a.iso"):
-            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
-                hashes.hash_url("https://h/a.iso")
+    def test_a_file_out_of_https_is_not_hashed(self):
+        with self.served("http://mirror/a.iso") as opened:
+            with self.assertRaisesRegex(network.SourceError, "not https"):
+                hashes.hash_url("http://mirror/a.iso")
+        opened.assert_not_called()
 
 
 if __name__ == "__main__":
