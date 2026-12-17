@@ -1,5 +1,6 @@
 import html
 import time
+from urllib.parse import unquote
 
 from catalog.coverage import is_iso
 
@@ -37,7 +38,7 @@ def vault_cell(image, names):
 def image_row(image, names):
     e = html.escape
     link = image.get("url") or image.get("official_page", "")
-    label = link.rsplit("/", 1)[-1] or link
+    label = unquote(link.rsplit("/", 1)[-1]) or link
     size = size_label(image["size_bytes"]) if "size_bytes" in image else ""
     return (
         f'<tr><td><a href="{e(image["homepage"])}">{e(image["name"])}</a></td>'
@@ -112,7 +113,7 @@ def index_page(catalog, updates=()):
 <dt>Published</dt><dd>{day(catalog["sequence"])}</dd>
 <dt>Expires</dt><dd>{day(catalog["expires_unix"])}</dd>
 <dt>Content</dt><dd>{len(catalog["images"])} images, {len(catalog["families"])} systems</dd>
-<dt>Vault</dt><dd>{recognized} of {isos} ISO images start from a Bonk vault (structure read by the published Bonk at each weekly bench)</dd>
+<dt>Vault</dt><dd>{recognized} of {isos} ISO images start from a Bonk vault (structure read weekly by the published Bonk)</dd>
 <dt>Links</dt><dd>{sum(i.get("status") == "online" for i in catalog["images"])} online, {sum(i.get("status") == "stale" for i in catalog["images"])} stale (checked at each daily run)</dd>
 </dl>
 </section>

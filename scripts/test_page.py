@@ -39,6 +39,15 @@ class Page(unittest.TestCase):
         self.assertIn("ubuntu 26.10", catalog_page.index_page(catalog, [update]))
 
 
+class FileLabels(unittest.TestCase):
+    def test_shows_the_decoded_file_name_and_keeps_the_encoded_link(self):
+        image = {"id": "t", "name": "T", "arch": "x86_64", "version": "1", "homepage": "https://example.org/",
+                 "url": "https://example.org/tiny10%20x64%2023h2.iso"}
+        row = catalog_page.image_row(image, {})
+        self.assertIn('href="https://example.org/tiny10%20x64%2023h2.iso"', row)
+        self.assertIn(">tiny10 x64 23h2.iso</a>", row)
+
+
 class VaultRate(unittest.TestCase):
     def test_the_rate_counts_the_isos_of_the_catalog(self):
         images = [
