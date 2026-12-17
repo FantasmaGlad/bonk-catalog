@@ -27,7 +27,7 @@ class Answer(socketserver.StreamRequestHandler):
 
 def plain_to(port):
     class PlainConnection(http.client.HTTPConnection):
-        def __init__(self, host, context=None, **options):
+        def __init__(self, host, context=None, check_hostname=None, **options):
             super().__init__("127.0.0.1", port, **options)
 
     return PlainConnection
@@ -94,8 +94,13 @@ class Reading(LocalServer):
 
     def test_a_body_cut_before_its_announced_length_is_a_network_error(self):
         self.serve(page=b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nonly ten b")
-        with self.assertRaisesRegex(ConnectionError, r"https://h\.test/page: download cut at 10 of 100 bytes"):
+        with self.assertRaisesRegex(ConnectionError, r"https://h\.test/page: download cut, 90 announced bytes missing"):
             network.fetch_text("https://h.test/page")
+
+    def test_an_unreadable_length_is_read_to_the_end(self):
+        for length in (b"abc", b"4x", b"10, 10", b"-5"):
+            self.serve(page=b"HTTP/1.1 200 OK\r\nContent-Length: " + length + b"\r\nConnection: close\r\n\r\nwhole")
+            self.assertEqual(network.fetch_text("https://h.test/page"), "whole", length)
 
     def test_a_chunked_body_with_a_stray_length_is_read_whole(self):
         self.serve(page=b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nContent-Length: 3\r\n\r\n5\r\nwhole\r\n0\r\n\r\n")

@@ -33,11 +33,11 @@ class ListingOrder(unittest.TestCase):
 
 class HashUrl(unittest.TestCase):
     @staticmethod
-    def served(final_url, length="4"):
+    def served(final_url, missing=0):
         body = mock.MagicMock()
         body.__enter__.return_value = body
         body.geturl.return_value = final_url
-        body.headers = {"Content-Length": length} if length else {}
+        body.length = missing
         body.read.side_effect = [b"data", b""]
         return mock.patch.object(network.urllib.request.OpenerDirector, "open", return_value=body)
 
@@ -53,8 +53,8 @@ class HashUrl(unittest.TestCase):
                 hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
 
     def test_a_download_cut_short_is_a_network_error_not_a_wrong_hash(self):
-        with self.served("https://h/a.iso", length="1396197376"):
-            with self.assertRaisesRegex(ConnectionError, "cut at 4 of 1396197376 bytes"):
+        with self.served("https://h/a.iso", missing=1396197372):
+            with self.assertRaisesRegex(ConnectionError, "cut, 1396197372 announced bytes missing"):
                 hashes.hash_url("https://h/a.iso", "sha1", "0" * 40)
 
     def test_a_download_past_its_deadline_is_a_network_error(self):
@@ -65,7 +65,7 @@ class HashUrl(unittest.TestCase):
                 hashes.hash_url("https://h/a.iso")
 
     def test_a_download_without_length_is_hashed_as_served(self):
-        with self.served("https://h/a.iso", length=None):
+        with self.served("https://h/a.iso", missing=None):
             self.assertEqual(len(hashes.hash_url("https://h/a.iso")), 64)
 
     def test_a_file_out_of_https_is_not_hashed(self):

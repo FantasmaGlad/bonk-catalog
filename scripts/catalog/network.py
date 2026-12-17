@@ -51,11 +51,9 @@ def request(url, method="GET"):
         raise ConnectionError(f"{url}: malformed HTTP response ({type(error).__name__})") from error
 
 
-def require_complete(url, response, received):
-    announced = response.headers.get("Content-Length")
-    chunked = response.headers.get("Transfer-Encoding", "").lower() == "chunked"
-    if announced and not chunked and received != int(announced):
-        raise ConnectionError(f"{url}: download cut at {received} of {announced} bytes")
+def require_complete(url, response):
+    if response.length:
+        raise ConnectionError(f"{url}: download cut, {response.length} announced bytes missing")
 
 
 def fetch_bytes(url, limit=TEXT_LIMIT):
@@ -63,7 +61,7 @@ def fetch_bytes(url, limit=TEXT_LIMIT):
         data = response.read() if limit is None else response.read(limit + 1)
         if limit is not None and len(data) > limit:
             raise SourceError(f"{url}: larger than {limit} bytes")
-        require_complete(url, response, len(data))
+        require_complete(url, response)
     return data
 
 

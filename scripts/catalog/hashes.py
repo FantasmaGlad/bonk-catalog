@@ -65,17 +65,15 @@ def hash_url(url, algorithm=None, expected=None):
     """The file's SHA-256, while checking the weaker or longer hash its publisher lists, if any."""
     digest = hashlib.sha256()
     check = hashlib.new(algorithm) if algorithm else None
-    received = 0
     deadline = time.monotonic() + DOWNLOAD_SECONDS
     with request(url) as response:
         while chunk := response.read(1 << 20):
             if time.monotonic() > deadline:
                 raise ConnectionError(f"{url}: still downloading after {DOWNLOAD_SECONDS // 60} minutes")
-            received += len(chunk)
             digest.update(chunk)
             if check:
                 check.update(chunk)
-        require_complete(url, response, received)
+        require_complete(url, response)
     if check and check.hexdigest() != expected:
         raise SourceError(f"{url}: does not match the publisher's {algorithm}")
     return digest.hexdigest()
