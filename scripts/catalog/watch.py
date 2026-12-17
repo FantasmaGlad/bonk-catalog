@@ -53,7 +53,7 @@ def newer_releases(sources, fetch=fetch_text):
             if index not in listings:
                 listings[index] = set(LISTED_VERSION.findall(fetch(index)))
             listed = listings[index]
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, SourceError) as error:
             print(f"{index}: release listing unreadable: {error}", file=sys.stderr)
             continue
         source, old = group["sample"]

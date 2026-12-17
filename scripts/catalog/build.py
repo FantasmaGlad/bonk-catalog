@@ -68,7 +68,7 @@ def previous_catalog(urls, keys):
                 print(f"no previous catalog at {url}: {error}", file=sys.stderr)
                 if retry:
                     time.sleep(RETRY_PAUSE)
-            except ValueError as error:
+            except (SourceError, ValueError) as error:
                 print(f"previous catalog at {url} ignored: {error}", file=sys.stderr)
                 break
     return None if urls else {}

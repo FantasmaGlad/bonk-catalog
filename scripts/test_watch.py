@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
-from catalog import watch
+from catalog import network, watch
 from fixtures import SOURCE
 
 
@@ -61,6 +61,12 @@ class Newer(unittest.TestCase):
     def test_an_unreadable_listing_reports_nothing(self):
         def fetch(url):
             raise OSError("down")
+
+        self.assertEqual(watch.newer_releases(self.sources(), fetch), [])
+
+    def test_a_listing_refused_by_the_network_layer_reports_nothing(self):
+        def fetch(url):
+            raise network.SourceError(f"{url}: redirected out of https")
 
         self.assertEqual(watch.newer_releases(self.sources(), fetch), [])
 

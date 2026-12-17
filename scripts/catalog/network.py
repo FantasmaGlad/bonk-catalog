@@ -1,3 +1,5 @@
+import contextlib
+import http.client
 import os
 import threading
 import urllib.request
@@ -17,18 +19,33 @@ class SourceError(Exception):
     pass
 
 
+@contextlib.contextmanager
 def request(url, method="GET"):
-    headers = {"User-Agent": USER_AGENT}
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
     token = os.environ.get("GH_TOKEN")
     if token and url.startswith("https://api.github.com/"):
-        headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, method=method, headers=headers)
-    return urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS)
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as response:
+            yield response
+    except http.client.HTTPException as error:
+        raise ConnectionError(f"{url}: malformed HTTP response ({type(error).__name__})") from error
+
+
+def require_https(url, response):
+    if not response.geturl().startswith("https://"):
+        raise SourceError(f"{url}: redirected out of https")
 
 
 def fetch_bytes(url, limit=TEXT_LIMIT):
     with request(url) as response:
-        return response.read(limit)
+        require_https(url, response)
+        if limit is None:
+            return response.read()
+        data = response.read(limit + 1)
+    if len(data) > limit:
+        raise SourceError(f"{url}: larger than {limit} bytes")
+    return data
 
 
 def fetch_text(url):
@@ -55,15 +72,13 @@ class Memo:
 
 def reachable(url):
     with request(url) as response:
-        if not response.geturl().startswith("https://"):
-            raise SourceError(f"{url}: redirected out of https")
+        require_https(url, response)
 
 
 def head(url):
     """Size and date of a file; the final address must still be https after redirects."""
     with request(url, "HEAD") as response:
-        if not response.geturl().startswith("https://"):
-            raise SourceError(f"{url}: redirected out of https")
+        require_https(url, response)
         size = int(response.headers.get("Content-Length") or 0)
         modified = response.headers.get("Last-Modified")
     if size <= 0:

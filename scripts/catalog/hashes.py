@@ -2,7 +2,7 @@ import hashlib
 import re
 import time
 
-from catalog.network import SourceError, request
+from catalog.network import SourceError, request, require_https
 
 
 DOWNLOAD_SECONDS = 60 * 60
@@ -68,8 +68,7 @@ def hash_url(url, algorithm=None, expected=None):
     received = 0
     deadline = time.monotonic() + DOWNLOAD_SECONDS
     with request(url) as response:
-        if not response.geturl().startswith("https://"):
-            raise SourceError(f"{url}: redirected out of https")
+        require_https(url, response)
         announced = response.headers.get("Content-Length")
         while chunk := response.read(1 << 20):
             if time.monotonic() > deadline:
