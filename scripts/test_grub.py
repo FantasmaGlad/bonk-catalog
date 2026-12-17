@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 import grub
+from catalog import network
 
 LISTING = """
 <a href="grub-2.12.tar.xz">grub-2.12.tar.xz</a>
@@ -170,6 +171,26 @@ class Archive(unittest.TestCase):
             with self.assertRaises(grub.GrubError):
                 grub.fetch_archive(source, Path(tempfile.mkdtemp()))
         verify.assert_not_called()
+
+    def test_a_mirror_refused_by_the_network_layer_gives_way_to_the_next(self):
+        source = {"archive": "grub-2.14.tar.xz", "mirrors": ["https://a/", "https://b/"],
+                  "sha256": hashlib.sha256(b"tar").hexdigest(), "signer": "X"}
+
+        def served(url, limit=None):
+            if url.startswith("https://a/"):
+                raise network.SourceError(f"{url}: redirected out of https")
+            return b"sig" if url.endswith(".sig") else b"tar"
+
+        work = Path(tempfile.mkdtemp())
+        with mock.patch.object(grub, "fetch_bytes", side_effect=served), \
+                mock.patch.object(grub, "verify_signature"):
+            grub.fetch_archive(source, work)
+        self.assertEqual((work / "grub-2.14.tar.xz").read_bytes(), b"tar")
+
+    def test_a_published_file_refused_by_the_network_layer_is_a_grub_error(self):
+        with mock.patch.object(grub, "fetch_bytes", side_effect=network.SourceError("https://x/: larger than 4 bytes")):
+            with self.assertRaisesRegex(grub.GrubError, "larger than 4 bytes"):
+                grub.download("https://x/")
 
 
 class Watch(unittest.TestCase):

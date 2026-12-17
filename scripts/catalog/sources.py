@@ -27,7 +27,7 @@ def resolve_computed(source, image, previous, compute):
         modified = response.headers.get("Last-Modified")
     host = urlsplit(url).hostname or ""
     trusted_host = "fwlink" not in source or host == "microsoft.com" or host.endswith(".microsoft.com")
-    if not url.startswith("https://") or not trusted_host or not url.lower().endswith(".iso"):
+    if not trusted_host or not url.lower().endswith(".iso"):
         raise SourceError(f"{link}: leads to {url}")
     if size <= 0 or not modified:
         raise SourceError(f"{url}: no size or date")

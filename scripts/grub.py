@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 from catalog.hashes import version_key
-from catalog.network import fetch_bytes
+from catalog.network import SourceError, fetch_bytes
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "sources/grub.json"
@@ -30,7 +30,10 @@ class GrubError(Exception):
 
 
 def download(url, limit=None):
-    return fetch_bytes(url, limit)
+    try:
+        return fetch_bytes(url, limit)
+    except SourceError as error:
+        raise GrubError(str(error)) from error
 
 
 def sha256(data):
@@ -66,7 +69,7 @@ def fetch_archive(source, work):
         try:
             archive = download(mirror + source["archive"])
             signature = download(mirror + source["archive"] + ".sig")
-        except OSError as error:
+        except (OSError, GrubError) as error:
             errors.append(f"{mirror}: {error}")
             continue
         if sha256(archive) != source["sha256"]:

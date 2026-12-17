@@ -1,3 +1,5 @@
+import contextlib
+import http.client
 import os
 import threading
 import urllib.request
@@ -13,22 +15,54 @@ USER_AGENT = "bonk-catalog"
 TEXT_LIMIT = 4 << 20
 
 
+GITHUB_API = "https://api.github.com/"
+
+
 class SourceError(Exception):
     pass
 
 
+class HttpsRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            fp.close()
+            raise SourceError(f"{req.full_url}: redirected out of https to {newurl}")
+        follow = super().redirect_request(req, fp, code, msg, headers, newurl)
+        token = req.unredirected_hdrs.get("Authorization")
+        if token and newurl.startswith(GITHUB_API):
+            follow.add_unredirected_header("Authorization", token)
+        return follow
+
+
+@contextlib.contextmanager
 def request(url, method="GET"):
-    headers = {"User-Agent": USER_AGENT}
+    if not url.startswith("https://"):
+        raise SourceError(f"{url}: not https")
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
     token = os.environ.get("GH_TOKEN")
-    if token and url.startswith("https://api.github.com/"):
-        headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, method=method, headers=headers)
-    return urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS)
+    if token and url.startswith(GITHUB_API):
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.build_opener(HttpsRedirects).open(req, timeout=TIMEOUT_SECONDS) as response:
+            yield response
+    except http.client.InvalidURL as error:
+        raise SourceError(f"{url}: invalid address ({error})") from error
+    except http.client.HTTPException as error:
+        raise ConnectionError(f"{url}: malformed HTTP response ({type(error).__name__})") from error
+
+
+def require_complete(url, response):
+    if response.length:
+        raise ConnectionError(f"{url}: download cut, {response.length} announced bytes missing")
 
 
 def fetch_bytes(url, limit=TEXT_LIMIT):
     with request(url) as response:
-        return response.read(limit)
+        data = response.read() if limit is None else response.read(limit + 1)
+        if limit is not None and len(data) > limit:
+            raise SourceError(f"{url}: larger than {limit} bytes")
+        require_complete(url, response)
+    return data
 
 
 def fetch_text(url):
@@ -54,16 +88,13 @@ class Memo:
 
 
 def reachable(url):
-    with request(url) as response:
-        if not response.geturl().startswith("https://"):
-            raise SourceError(f"{url}: redirected out of https")
+    with request(url):
+        pass
 
 
 def head(url):
     """Size and date of a file; the final address must still be https after redirects."""
     with request(url, "HEAD") as response:
-        if not response.geturl().startswith("https://"):
-            raise SourceError(f"{url}: redirected out of https")
         size = int(response.headers.get("Content-Length") or 0)
         modified = response.headers.get("Last-Modified")
     if size <= 0:

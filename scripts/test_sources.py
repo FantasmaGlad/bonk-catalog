@@ -18,13 +18,11 @@ class Resolving(unittest.TestCase):
         with self.assertRaises(network.SourceError):
             sources.resolve({**SOURCE, "base": "http://example.org/"}, None, None)
 
-    def test_an_official_page_redirected_out_of_https_is_refused(self):
-        answer = mock.MagicMock()
-        answer.__enter__.return_value = answer
-        answer.geturl.return_value = "http://h/p"
-        with mock.patch.object(network, "request", return_value=answer):
-            with self.assertRaisesRegex(network.SourceError, "redirected out of https"):
-                network.reachable("https://h/p")
+    def test_an_official_page_out_of_https_is_refused(self):
+        with mock.patch.object(network.urllib.request.OpenerDirector, "open") as opened:
+            with self.assertRaisesRegex(network.SourceError, "not https"):
+                network.reachable("http://h/p")
+        opened.assert_not_called()
 
     def test_official_page_is_checked_not_downloaded(self):
         source = {
