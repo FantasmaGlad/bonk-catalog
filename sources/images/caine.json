@@ -5,13 +5,10 @@
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://www.caine-live.net/",
-  "page": "https://www.caine-live.net/page5/page5.html",
-  "pattern": "(?P<url>https://www\\.caine-live\\.net/Downloads/caine(?P<version>[\\d.]+)\\.iso)\"",
-  "hash_replace": [
-   "/Downloads/",
-   "/page5/"
-  ],
-  "hash_suffix": ".sha256.txt",
+  "page": "https://www.caine-live.net/download.html",
+  "pattern": "<h2>CAINE (?P<version>[\\d.]+)[^<]*</h2>\\s*<p class=\"buttons\"><a class=\"button\" href=\"(?P<url>https://[^\"]+/(?P<file>caine[\\w.]+\\.iso))\">",
+  "hash_template": "https://www.caine-live.net/Downloads/{file}.sha256.txt",
+  "note": "CAINE 15.0 is a beta.",
   "desktop": "mate",
   "kind": "live",
   "media": "usb"

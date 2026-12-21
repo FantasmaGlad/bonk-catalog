@@ -10,7 +10,7 @@ body {
   color: #000;
   background: #fff;
 }
-main { flex: 1; width: 100%; max-width: 72rem; }
+main { flex: 1; width: 100%; max-width: 90rem; }
 h1 { margin: 0 0 0.3em; font-size: 1.7rem; line-height: 1.15; letter-spacing: -0.01em; }
 h2 { margin: 1.6em 0 0.3em; font-size: 1rem; font-weight: 700; }
 p { margin: 0.3em 0; }
@@ -20,7 +20,7 @@ a:hover { text-decoration-thickness: 2px; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.2em; row-gap: 0.15em; margin: 0.3em 0; }
 dt { font-weight: 600; }
 dd { margin: 0; }
-ul { margin: 0.3em 0; padding-left: 1.1em; }
+ul { margin: 0.3em 0; padding: 0; list-style: none; }
 footer { margin-top: 1.4em; font-size: 0.85em; }
 footer p { margin: 0; }
 @media (min-width: 901px) {
@@ -37,11 +37,25 @@ footer p { margin: 0; }
 }
 table { width: 100%; border-collapse: collapse; margin: 0.3em 0; }
 th, td { padding: 0.1em 1.2em 0.1em 0; text-align: left; vertical-align: top; white-space: nowrap; }
-td.file { width: 100%; max-width: 0; }
-td.file a { display: block; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 900px) {
-  table, tbody, tr, td { display: block; }
+td[data-label="Edition"], td[data-label="Status"], td[data-label="Starts from"] { white-space: normal; }
+td[data-label="Starts from"] { min-width: 14em; }
+td[data-label="Download"] { width: 100%; max-width: 0; }
+td[data-label="Download"] a { display: block; overflow: hidden; text-overflow: ellipsis; }
+.note { display: block; max-width: 24em; font-size: 0.85em; white-space: normal; }
+@media (min-width: 1101px) {
+  table { font-size: min(1em, 1.15vw); }
+}
+@media (max-width: 1100px) {
+  table, tbody { display: block; }
   thead { display: none; }
-  tr { margin-bottom: 0.6em; }
-  td.file { max-width: none; }
+  tr { display: flex; flex-wrap: wrap; column-gap: 1em; margin-bottom: 0.9em; }
+  td { padding: 0; white-space: normal; overflow-wrap: anywhere; }
+  td:empty { display: none; }
+  td::before { content: attr(data-label) ": "; font-size: 0.85em; }
+  td[data-label="System"], td[data-label="Download"] { width: 100%; max-width: none; }
+  td[data-label="System"] { font-weight: 700; }
+  td[data-label="System"]::before { content: none; }
+  td[data-label="Download"] a { display: inline; }
+  td[data-label="Starts from"] { min-width: 0; }
+  .note { max-width: none; font-weight: 400; }
 }

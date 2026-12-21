@@ -4,6 +4,12 @@ import re
 FAMILY_OPTIONAL = ("parent", "homepage", "icon_source", "uses", "ram_mb", "ram_source", "not_affiliated_with")
 
 
+CHANNELS = ("lts", "stable", "end_of_life", "archive")
+
+
+UNSUPPORTED = ("end_of_life", "archive")
+
+
 DESKTOPS = (
     "gnome", "kde", "xfce", "cinnamon", "mate", "lxqt", "lxde", "budgie", "cosmic", "pantheon",
     "deepin", "enlightenment", "i3", "sway", "pixel", "unity", "ukui", "none", "choice",
@@ -62,9 +68,11 @@ def source_errors(families, sources, taxonomy):
         where = f"image {source['id']}"
         if source["family"] not in known:
             errors.append(f"{where}: unknown family {source['family']}")
-        for key, allowed in (("desktop", DESKTOPS), ("kind", KINDS), ("media", MEDIA)):
+        for key, allowed in (("channel", CHANNELS), ("desktop", DESKTOPS), ("kind", KINDS), ("media", MEDIA)):
             if key in source and source[key] not in allowed:
                 errors.append(f"{where}: unknown {key} {source[key]}")
+        if source.get("channel") in UNSUPPORTED and not source.get("note"):
+            errors.append(f"{where}: channel {source['channel']} needs a note")
         errors += memory_errors(where, source)
         for key in ("vault", "hybrid"):
             if key in source and not isinstance(source[key], bool):

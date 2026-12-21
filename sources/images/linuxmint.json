@@ -1,5 +1,33 @@
 [
  {
+  "id": "linuxmint-27-${desktop}-x86_64",
+  "name": "Linux Mint",
+  "channel": "stable",
+  "arch": "x86_64",
+  "homepage": "https://linuxmint.com/",
+  "base": "https://mirrors.edge.kernel.org/linuxmint/stable/27/",
+  "pattern": "linuxmint-(27)-${desktop}-64bit\\.iso",
+  "edition": "${desktop}",
+  "sums": "sha256sum.txt",
+  "kind": "live",
+  "media": "usb",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
+  "variants": [
+   {
+    "desktop": "cinnamon"
+   },
+   {
+    "desktop": "mate"
+   },
+   {
+    "desktop": "xfce"
+   }
+  ]
+ },
+ {
   "id": "linuxmint-22.3-cinnamon-x86_64",
   "name": "Linux Mint",
   "channel": "stable",
