@@ -322,11 +322,20 @@ class Read(unittest.TestCase):
         with self.assertRaises(network.SourceError):
             self.resolve({"page": "https://h/p", "pattern": r"https://h/a-(?P<version>\d+)\.iso", "hash_suffix": ".sha256"}, pages.__getitem__)
 
+    def test_a_file_without_the_image_name_is_read_only_when_it_is_a_bare_hash(self):
+        address = {"page": "https://h/p", "pattern": r"https://h/a-(?P<version>\d+)\.iso", "hash_suffix": ".sums"}
+        pages = {"https://h/p": "https://h/a-7.iso"}
+        bare = self.resolve(address, (pages | {"https://h/a-7.iso.sums": f"{HASH_A}\n"}).__getitem__)
+        self.assertEqual(bare["sha256"], HASH_A)
+        for text in (f"{HASH_A}  other file.iso", f"b-7.iso: {HASH_A}"):
+            with self.subTest(text), self.assertRaises(network.SourceError):
+                self.resolve(address, (pages | {"https://h/a-7.iso.sums": text}).__getitem__)
+
     def test_a_hash_published_for_another_file_is_refused(self):
         pages = {"https://h/p": "https://h/a-7.iso", "https://h/a-7.iso.sums": f"# sha256sum:\n{HASH_A}  b-7.iso\n"}
         address = {"page": "https://h/p", "pattern": r"https://h/a-(?P<version>\d+)\.iso"}
         for extra in ({"hash_suffix": ".sums"}, {"hash_template": "https://h/a-{version}.iso.sums"}):
-            with self.subTest(extra), self.assertRaisesRegex(network.SourceError, "is for b-7.iso, not for a-7.iso"):
+            with self.subTest(extra), self.assertRaisesRegex(network.SourceError, r"does not name a-7\.iso: .*b-7\.iso"):
                 self.resolve(address | extra, pages.__getitem__)
 
     def test_a_bare_hash_is_the_one_of_the_image_it_sits_next_to(self):

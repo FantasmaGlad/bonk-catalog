@@ -4,7 +4,8 @@ import concurrent.futures
 
 
 def is_iso(image):
-    return image.get("url", "").split("?", 1)[0].lower().endswith(".iso")
+    name = image.get("file_name") or image.get("url", "").split("?", 1)[0]
+    return name.lower().endswith(".iso")
 
 
 def measure(images, info, workers=8):

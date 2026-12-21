@@ -104,6 +104,8 @@ class Rows(unittest.TestCase):
     def test_an_entry_without_a_file_or_a_medium_leads_to_its_publisher(self):
         page = {key: value for key, value in IMAGE.items() if key != "url"} | {"official_page": "https://h/get"}
         self.assertEqual(cells(page)["Starts from"], "USB drive")
+        named = dict(IMAGE, url="https://h.org/download?id=7", file_name="a.iso")
+        self.assertIn("disc", cells(named)["Starts from"])
         del page["media"]
         self.assertEqual(cells(page)["Starts from"], "publisher's page only")
 

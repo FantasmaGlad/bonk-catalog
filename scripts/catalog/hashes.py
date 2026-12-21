@@ -92,7 +92,6 @@ def first_hash(text, length, name=None):
 
 
 def published_sha256(text, name):
-    others = {} if lines_naming(text, name) else parse_sums(text)
-    if others:
-        raise SourceError(f"the publisher's hash is for {', '.join(sorted(others))}, not for {name}")
+    if not lines_naming(text, name) and not re.fullmatch(r"\s*[0-9a-fA-F]{64}\s*", text):
+        raise SourceError(f"the publisher's hash file does not name {name}: {' '.join(text.split())[:120]}")
     return first_hash(text, 64, name)
