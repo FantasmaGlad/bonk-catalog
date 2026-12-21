@@ -161,6 +161,7 @@
   "pattern": "openSUSE-Leap-(15\\.6)-DVD-x86_64-Build[\\d.]+-Media\\.iso",
   "edition": "dvd",
   "sums": "openSUSE-Leap-15.6-DVD-x86_64-Build710.3-Media.iso.sha256",
+  "note": "openSUSE Leap 15.6 support ended on 30 April 2026.",
   "desktop": "choice",
   "kind": "installer",
   "media": "usb",

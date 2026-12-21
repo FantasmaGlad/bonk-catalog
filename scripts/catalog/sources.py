@@ -3,7 +3,9 @@ from datetime import date
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote, urlsplit
 
-from catalog.hashes import find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, version_key
+from catalog.hashes import (
+    find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, published_sha256, version_key,
+)
 from catalog.network import SourceError, fetch_bytes, fetch_text, head, reachable, request
 from catalog.signatures import signed_text, verify_signed
 
@@ -68,6 +70,7 @@ def read_address(source, fetch):
 
 
 def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
+    name = url.rsplit("/", 1)[-1]
     hash_base = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
     if groups.get("sha256"):
         sha256 = groups["sha256"].lower()
@@ -75,22 +78,22 @@ def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
             raise SourceError(f"{url}: published SHA-256 is not 64 hexadecimal digits")
         return sha256
     if "hash_template" in source:
-        return first_hash(fetch(source["hash_template"].format(**groups)), 64, groups.get("file"))
+        return published_sha256(fetch(source["hash_template"].format(**groups)), groups.get("file") or name)
     if "hash_suffix" in source:
-        return first_hash(fetch(hash_base + source["hash_suffix"]), 64, url.rsplit("/", 1)[-1])
+        return published_sha256(fetch(hash_base + source["hash_suffix"]), name)
     if known:
         return known
     if groups.get("sha1"):
         return compute(url, "sha1", groups["sha1"].lower())
     if "verify_suffix" in source:
-        named = re.search(r"sha(?:1|512)|md5", source["verify_suffix"].lower())
+        named = re.search(r"sha(?:1|256|512)|md5", source["verify_suffix"].lower())
         if not named:
             raise SourceError(f"{source['verify_suffix']}: no known hash algorithm in the name")
         algorithm = named[0]
-        lengths = {"md5": 32, "sha1": 40, "sha512": 128}
+        lengths = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
         address = hash_base + source["verify_suffix"]
         text = signed_text(source, address, fetch_raw, verify) if "signature" in source else fetch(address)
-        expected = first_hash(text, lengths[algorithm], url.rsplit("/", 1)[-1])
+        expected = first_hash(text, lengths[algorithm], name)
         return compute(url, algorithm, expected)
     return compute(url)
 

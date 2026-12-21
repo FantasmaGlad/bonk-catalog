@@ -112,6 +112,7 @@
   "homepage": "https://www.microsoft.com/windows/",
   "official_page": "https://www.microsoft.com/software-download/windows10",
   "kind": "installer",
-  "media": "usb"
+  "media": "usb",
+  "note": "Windows 10 support ended on 14 October 2025."
  }
 ]

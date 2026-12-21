@@ -79,10 +79,20 @@ def hash_url(url, algorithm=None, expected=None):
     return digest.hexdigest()
 
 
+def lines_naming(text, name):
+    return [line for line in text.splitlines() if name and re.search(rf"[\s(/*]{re.escape(name)}(?:[\s)]|$)", line)]
+
+
 def first_hash(text, length, name=None):
-    """The hash on the line naming the file when the publisher lists several, else the first one."""
-    lines = [line for line in text.splitlines() if name and re.search(rf"[\s(/*]{re.escape(name)}(?:[\s)]|$)", line)]
+    lines = lines_naming(text, name)
     found = re.findall(rf"\b[0-9a-fA-F]{{{length}}}\b", "\n".join(lines) or text)
     if not found or (not lines and len(set(found)) > 1):
         raise SourceError(f"no hash for {name} in the publisher's file")
     return found[0].lower()
+
+
+def published_sha256(text, name):
+    others = {} if lines_naming(text, name) else parse_sums(text)
+    if others:
+        raise SourceError(f"the publisher's hash is for {', '.join(sorted(others))}, not for {name}")
+    return first_hash(text, 64, name)

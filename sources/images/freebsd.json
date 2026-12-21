@@ -135,6 +135,7 @@
   "pattern": "FreeBSD-(14\\.3)-RELEASE-amd64-disc1\\.iso",
   "edition": "disc1",
   "sums": "CHECKSUM.SHA256-FreeBSD-14.3-RELEASE-amd64",
+  "note": "FreeBSD 14.3 support ended on 30 June 2026.",
   "desktop": "none",
   "kind": "installer",
   "media": "usb",

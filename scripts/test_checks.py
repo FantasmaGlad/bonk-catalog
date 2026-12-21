@@ -68,6 +68,17 @@ class SourceErrors(unittest.TestCase):
         self.assertEqual(len(self.errors({"ram_mb": 1024})), 1)
         self.assertEqual(len(self.errors(image={"ram_mb": "1 GB", "ram_source": "https://x.org/"})), 1)
 
+    def test_a_version_past_its_support_needs_a_note(self):
+        for channel in ("end_of_life", "archive"):
+            with self.subTest(channel):
+                self.assertEqual(self.errors(image={"channel": channel, "note": "Support ended on 31 August 2026."}), [])
+                self.assertEqual(self.errors(image={"channel": channel}),
+                                 [f"image {SOURCE['id']}: channel {channel} needs a note"])
+        self.assertEqual(self.errors(image={"channel": "stable"}), [])
+
+    def test_a_channel_bonk_does_not_read_is_refused(self):
+        self.assertEqual(self.errors(image={"channel": "alpha"}), [f"image {SOURCE['id']}: unknown channel alpha"])
+
     def test_an_image_of_an_unknown_family_is_refused(self):
         errors = checks.source_errors([self.FAMILY], [SOURCE], self.TAXONOMY)
         self.assertEqual(errors, ["image ubuntu-26.04-desktop-x86_64: unknown family ubuntu"])

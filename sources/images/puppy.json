@@ -37,7 +37,7 @@
   "pattern": "href=\"(?P<url>Trixiepup64_Legacy-(?P<version>[\\d.]+)\\.iso)\"",
   "url_prefix": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-trixie/TrixiePup64/11.4/legacy/",
   "edition": "TrixiePup64 Legacy",
-  "hash_suffix": ".sha256.txt",
+  "verify_suffix": ".sha256.txt",
   "kind": "live",
   "media": "usb"
  }
