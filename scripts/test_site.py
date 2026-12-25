@@ -22,6 +22,21 @@ class Site(unittest.TestCase):
             self.assertIn(f"Sitemap: {canonical}sitemap.xml\n", (site / "robots.txt").read_text())
             self.assertIn(f"<loc>{canonical}</loc>", (site / "sitemap.xml").read_text())
 
+    def test_a_shared_link_shows_the_title_the_description_and_a_published_image(self):
+        root = Path(generate.__file__).resolve().parent.parent
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "v2"
+            output.mkdir()
+            generate.write_site(root, output, CATALOG, [], [])
+            page = (output.parent / "index.html").read_text()
+            tags = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)">', page))
+            self.assertEqual(tags["og:title"], re.search("<title>(.*?)</title>", page)[1])
+            self.assertEqual(tags["og:description"], tags["description"])
+            self.assertEqual(tags["og:url"], re.search(r'rel="canonical" href="([^"]+)"', page)[1])
+            self.assertEqual(tags["twitter:card"], "summary_large_image")
+            name = tags["og:image"].removeprefix(tags["og:url"])
+            self.assertEqual((output.parent / name).read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+
     def test_nothing_is_generated_when_the_previous_catalog_cannot_be_read(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "v2"
