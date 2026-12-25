@@ -176,6 +176,28 @@ def facts(catalog):
     return f"<section>\n<h2>API</h2>\n<dl>\n{items}\n</dl>\n</section>"
 
 
+TITLE = "Bonk image catalog"
+SUMMARY = "Signed list of bootable images, linked to their publishers or to mirrors the publishers name."
+ADDRESS = "https://catalog.bonk-os.app/"
+PREVIEW = {
+    "og:type": "website",
+    "og:site_name": "Bonk",
+    "og:title": TITLE,
+    "og:description": SUMMARY,
+    "og:url": ADDRESS,
+    "og:locale": "en_US",
+    "og:image": f"{ADDRESS}share.png",
+    "og:image:type": "image/png",
+    "og:image:width": "1280",
+    "og:image:height": "640",
+    "og:image:alt": TITLE,
+}
+
+
+def preview_tags():
+    return "\n".join(f'<meta property="{name}" content="{html.escape(value)}">' for name, value in PREVIEW.items())
+
+
 def index_page(catalog, updates=()):
     sections = "\n".join(base_sections(catalog))
     return f"""<!doctype html>
@@ -183,9 +205,11 @@ def index_page(catalog, updates=()):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bonk image catalog</title>
-<meta name="description" content="Signed list of bootable images, linked to their publishers or to mirrors the publishers name.">
-<link rel="canonical" href="https://catalog.bonk-os.app/">
+<title>{TITLE}</title>
+<meta name="description" content="{SUMMARY}">
+<link rel="canonical" href="{ADDRESS}">
+{preview_tags()}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo.png">
 <link rel="stylesheet" href="/site.css">
 </head>
