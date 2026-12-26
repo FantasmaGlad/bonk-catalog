@@ -73,7 +73,7 @@
   "arch": "x86_64",
   "homepage": "https://www.microsoft.com/evalcenter/",
   "fwlink": 2345730,
-  "note": "90-day evaluation; hash computed from Microsoft's file, none is published",
+  "note": "180-day evaluation; hash computed from Microsoft's file, none is published",
   "kind": "installer",
   "media": "usb"
  },
@@ -86,7 +86,7 @@
   "arch": "x86_64",
   "homepage": "https://www.microsoft.com/evalcenter/",
   "fwlink": 2195280,
-  "note": "90-day evaluation; hash computed from Microsoft's file, none is published",
+  "note": "180-day evaluation; hash computed from Microsoft's file, none is published",
   "kind": "installer",
   "media": "usb"
  },
