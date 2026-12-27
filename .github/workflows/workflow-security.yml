@@ -33,11 +33,13 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          if [ "$EVENT" != pull_request ] || gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' | grep -q '^\.github/'; then
-            echo "workflows=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "workflows=false" >> "$GITHUB_OUTPUT"
+          workflows=true
+          if [ "$EVENT" = pull_request ]; then
+            files=$(gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | .filename, .previous_filename // empty')
+            test -n "$files"
+            grep -q '^\.github/' <<< "$files" || workflows=false
           fi
+          echo "workflows=$workflows" >> "$GITHUB_OUTPUT"
 
   actionlint:
     name: actionlint
