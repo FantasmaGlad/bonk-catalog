@@ -224,7 +224,7 @@ def index_page(catalog, updates=()):
 {sections}
 </main>
 <footer>
-<p><a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://bonk-os.app/images/">Systems</a> · <a href="https://packages.bonk-os.app">packages</a> · <a href="https://security.bonk-os.app">security</a> · <a href="https://github.com/FantasmaGlad/bonk-catalog">GitHub</a></p>
+<p><a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://bonk-os.app/images/">Systems</a> · <a href="https://packages.bonk-os.app">packages</a> · <a href="https://security.bonk-os.app">security</a> · <a href="https://discord.bonk-os.app">discord</a> · <a href="https://github.com/FantasmaGlad/bonk-catalog">GitHub</a></p>
 </footer>
 </body>
 </html>
