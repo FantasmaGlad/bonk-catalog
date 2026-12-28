@@ -38,7 +38,7 @@ GRUB is built from the signed GNU archive named in [`sources/grub.json`](sources
 
 ## License
 
-View-only, all rights reserved: [LICENSE](LICENSE). Logos are trademarks of their owners, used to identify their systems.
+MIT: [LICENSE](LICENSE). The keys in `keys/publishers/` belong to their publishers. Logos are trademarks of their owners, used to identify their systems.
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 

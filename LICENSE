@@ -1,91 +1,21 @@
-Bonk View-Only License
+MIT License
 
-Copyright (c) 2026 Fantasma Glad. All rights reserved.
+Copyright (c) 2026 FantasmaGlad
 
-This repository (the "Repository") contains the source code, scripts, data
-sources and documentation of the catalog published at https://catalog.bonk-
-os.app. It is made public so that it can be read, and for no other purpose.
-The Repository is not free software and is not open source software: no
-license, express or implied, is granted except as stated below.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-1. Permitted Use
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    (a) You may view and read the Repository on GitHub for personal purposes,
-        including information and evaluation of the work.
-
-    (b) You may also download and read the signed catalog published at
-        https://catalog.bonk-os.app, directly or through the Bonk software.
-
-2. Restrictions
-
-    Except as expressly permitted in Section 1, and without the prior written
-    permission of the copyright holder, you may not:
-
-    (a) copy, reproduce or download the Repository, in whole or in part,
-        beyond what is strictly necessary to view it;
-    (b) use the Repository, including running, building, deploying or hosting
-        it, making it available as a service, or incorporating it into any
-        other project;
-    (c) modify, adapt, translate or create derivative works of the Repository;
-    (d) distribute, publish, communicate to the public, lend, rent, sell or
-        sublicense the Repository, in whole or in part, whether or not for a
-        fee;
-    (e) use the name, visual identity, text, structure or design of the
-        Repository for another site or product, or in any way likely to cause
-        confusion with Bonk, bonk-os.app or catalog.bonk-os.app;
-    (f) remove or alter any copyright, ownership or license notice.
-
-3. GitHub Terms of Service
-
-    The rights granted to users of GitHub by the GitHub Terms of Service, such
-    as viewing and forking within GitHub, apply only to the extent those terms
-    require. They grant no right to use the Repository outside GitHub.
-
-4. Security Research
-
-    Good-faith security research conducted within the scope and rules
-    published at https://security.bonk-os.app does not violate this license.
-
-5. Third-Party Components
-
-    The Repository contains or uses components owned by third parties,
-    including libraries, trademarks and logos. They remain subject to their
-    own licenses and owners. This license grants and removes no right in them.
-
-6. The Bonk Software
-
-    The Bonk software (https://github.com/FantasmaGlad/Bonk) is a separate
-    project released under the MIT License. This license does not apply to it,
-    and the MIT License does not apply to the Repository.
-
-7. Contributions
-
-    Contributions are accepted only with the prior written agreement of the
-    copyright holder, which sets their terms, including the assignment of
-    rights in the contribution.
-
-8. Disclaimer of Warranty
-
-    THE REPOSITORY IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-    OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
-
-9. Limitation of Liability
-
-    TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE
-    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE VIEWING
-    OF THE REPOSITORY OR FROM ANY USE NOT PERMITTED BY THIS LICENSE.
-
-10. Termination
-
-    Any breach of this license immediately terminates the permissions granted
-    in Section 1, without prejudice to any other remedy.
-
-11. Governing Law
-
-    This license is governed by the laws of France.
-
-12. Contact
-
-    To request any other use, write to security@bonk-os.app describing the
-    intended use. A permission is valid only if given in writing.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
