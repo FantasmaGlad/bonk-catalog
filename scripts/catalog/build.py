@@ -59,10 +59,14 @@ def signed(manifest, signature, keys):
         )
 
 
+class BadSignature(ValueError):
+    pass
+
+
 def signed_catalog(url, keys):
     manifest = fetch_bytes(url)
     if not signed(manifest, fetch_bytes(url + ".sig"), keys):
-        raise ValueError("bad signature")
+        raise BadSignature("bad signature")
     return json.loads(manifest)
 
 
@@ -72,7 +76,7 @@ def previous_catalog(urls, keys):
         for retry in (True, False):
             try:
                 return signed_catalog(url, keys)
-            except OSError as error:
+            except (OSError, BadSignature) as error:
                 print(f"no previous catalog at {url}: {error}", file=sys.stderr)
                 if retry:
                     time.sleep(RETRY_PAUSE)
@@ -140,7 +144,11 @@ def build(sources, families, icon_hashes, previous, now, compute=hash_url, proof
             return published(source, known, now, facts, reads, budget)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        outcomes = list(pool.map(attempt, sources))
+        outcome_of = {}
+        for served in (False, True):
+            group = [source for source in sources if (source["id"] in images) == served]
+            outcome_of.update(zip((source["id"] for source in group), pool.map(attempt, group)))
+    outcomes = [outcome_of[source["id"]] for source in sources]
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "sequence": now,

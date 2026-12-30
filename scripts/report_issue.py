@@ -8,6 +8,9 @@ TITLE = "Catalog sources failing"
 MISMATCH_TITLE = "Catalog hashes not matching the publisher"
 MISMATCH = ("does not match", "not signed by")
 OUTAGE_DAYS = 3
+BODY_LIMIT = 65536
+LINE_LIMIT = 1000
+CUT = "{} more, not shown: an issue holds 65536 characters."
 
 
 def gh(*args, stdin=None):
@@ -16,12 +19,23 @@ def gh(*args, stdin=None):
     ).stdout
 
 
+def line_of(item):
+    if "error" in item:
+        line = f"- `{item['id']}` : {item['error']}"
+    else:
+        line = f"- `{item['family']} {item['version']}` : {item['where']}"
+    return line if len(line) <= LINE_LIMIT else line[:LINE_LIMIT] + " [cut]"
+
+
 def body_of(items):
-    return "\n".join(
-        f"- `{item['id']}` : {item['error']}" if "error" in item
-        else f"- `{item['family']} {item['version']}` : {item['where']}"
-        for item in items
-    )
+    lines = [line_of(item) for item in items]
+    if len("\n".join(lines)) <= BODY_LIMIT:
+        return "\n".join(lines)
+    shown, room = 0, BODY_LIMIT - len(CUT.format(len(lines))) - 1
+    while len(lines[shown]) < room:
+        room -= len(lines[shown]) + 1
+        shown += 1
+    return "\n".join([*lines[:shown], CUT.format(len(lines) - shown)])
 
 
 def names_in(body):
@@ -55,8 +69,8 @@ def sync(title, items):
 def update(number, body, items):
     if (body or "").replace("\r\n", "\n").strip() != body_of(items):
         gh("issue", "edit", number, "--body-file", "-", stdin=body_of(items))
-    known = names_in(body)
-    added = [item for item in items if not names_in(body_of([item])) <= known]
+    added_names = names_in(body_of(items)) - names_in(body)
+    added = [item for item in items if names_in(line_of(item)) & added_names]
     if added:
         gh("issue", "comment", number, "--body-file", "-", stdin=body_of(added))
 
