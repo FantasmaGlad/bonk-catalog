@@ -69,6 +69,7 @@ class SignedElsewhere(unittest.TestCase):
             "latest": "https://l/leap.iso",
             "pattern": "(?P<url>https://\\S+\\.iso)",
             "verify_suffix": ".sha512",
+            "version": "1",
             "signature": {"suffix": ".asc", "signer": "F" * 40},
         }
         raw = {"https://l/leap-1.iso.sha512": b"sums", "https://l/leap-1.iso.sha512.asc": b"sig"}

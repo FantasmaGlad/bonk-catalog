@@ -42,6 +42,7 @@ class HashUrl(unittest.TestCase):
         body.__enter__.return_value = body
         body.geturl.return_value = final_url
         body.length = missing
+        body.headers = {}
         body.read.side_effect = [b"data", b""]
         return mock.patch.object(network.urllib.request.OpenerDirector, "open", return_value=body)
 

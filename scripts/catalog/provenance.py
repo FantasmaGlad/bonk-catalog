@@ -12,9 +12,9 @@ def hash_addresses(source):
         return [start]
     if "hash_template" in source:
         return [start, source["hash_template"]]
-    if "hash_replace" in source:
-        return [start, source["hash_replace"][1]]
-    return [start, source.get("url_prefix") or source.get("url_template") or start]
+    image = source.get("url_prefix") or source.get("url_template") or start
+    written = source.get("hash_replace", ("", ""))[1]
+    return [start, written if written.startswith("https://") else image]
 
 
 def site_errors(source, sites):

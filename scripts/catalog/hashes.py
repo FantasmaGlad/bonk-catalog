@@ -3,10 +3,14 @@ import hashlib
 import re
 import time
 
-from catalog.network import SourceError, request, require_complete, require_same_site
+from catalog.network import SourceError, request, require_complete, require_file, require_same_site
 
 
 DOWNLOAD_SECONDS = 60 * 60
+
+
+class WrongFile(SourceError):
+    pass
 
 
 SUMS_LINE = re.compile(r"^([0-9a-fA-F]{128}|[0-9a-fA-F]{64})\s+\*?(\S+)$")
@@ -73,6 +77,7 @@ def hash_url(url, algorithm=None, expected=None, signed=None):
     with signed or contextlib.nullcontext(), request(url) as response:
         if len(readers) == 1:
             require_same_site(url, response)
+        require_file(url, response)
         while chunk := response.read(1 << 20):
             if time.monotonic() > deadline:
                 raise ConnectionError(f"{url}: still downloading after {DOWNLOAD_SECONDS // 60} minutes")
@@ -82,7 +87,7 @@ def hash_url(url, algorithm=None, expected=None, signed=None):
         if signed:
             signed.require_valid(url)
     if check and check.hexdigest() != expected:
-        raise SourceError(f"{url}: does not match the publisher's {algorithm}")
+        raise WrongFile(f"{url}: does not match the publisher's {algorithm}")
     return digest.hexdigest()
 
 

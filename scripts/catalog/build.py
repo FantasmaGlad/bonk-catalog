@@ -4,13 +4,15 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 from catalog.checks import FAMILY_OPTIONAL
 from catalog.coverage import vault_of
+from catalog.deadlines import spent
 from catalog.hashes import hash_url
-from catalog.kept import changed_file, lower_version, unresolved
-from catalog.limits import ComputeBudget, Deferred, HostSlots
+from catalog.kept import Outcome, changed_file, held, lower_version, still_withdrawn, unresolved
+from catalog.limits import ComputeBudget, Deferred, HostSlots, HostTime, source_host
 from catalog.network import Memo, SourceError, fetch_bytes, fetch_text
 from catalog.sources import resolve
 
@@ -30,7 +32,13 @@ WORKERS = 8
 PER_HOST = 2
 
 
+READ_SECONDS = 20 * 60
+
+
 COMPUTE_LIMIT = 8
+
+
+COMPUTE_PER_HOST = 4
 
 
 RETRY_PAUSE = 20
@@ -79,7 +87,7 @@ def resolve_with_retry(source, previous, reads, compute):
         try:
             return resolve(source, fetch=reads[0], fetch_raw=reads[1], previous=previous, compute=compute), None
         except OSError as error:
-            if not retry:
+            if not retry or spent():
                 return None, error
             time.sleep(RETRY_PAUSE)
         except (SourceError, ValueError) as error:
@@ -87,18 +95,31 @@ def resolve_with_retry(source, previous, reads, compute):
     raise AssertionError("unreachable")
 
 
-def settled(source, result, old, now, facts):
+def settled(source, result, known, now, facts, compute):
+    old, gone = known
     image, error = result
     if isinstance(error, Deferred):
         print(f"DEFERRED {source['id']}: {error}", file=sys.stderr)
-    changed = changed_file(image, old) if image and "url" in image else None
-    if changed:
-        image, error = None, changed
+    if image and "url" in image:
+        error = changed_file(image, old)
+        if not error:
+            error, gone = still_withdrawn(image, gone, compute)
+        image = None if error else image
     lower = lower_version(source, image, old) if image else None
     if image and not lower:
-        return online(image, now, facts), None
-    entry, failure = unresolved(source["id"], lower or error, old, now)
-    return entry or (online(image, now, facts) if image else None), failure
+        return Outcome(online(image, now, facts))
+    outcome = unresolved(source["id"], lower or error, (old, gone), now)
+    if image and not outcome.entry:
+        return Outcome(online(image, now, facts), outcome.failure)
+    return outcome
+
+
+def published(source, known, now, facts, reads, compute):
+    try:
+        return settled(source, resolve_with_retry(source, known[0], reads, compute), known, now, facts, compute)
+    except Exception as error:
+        traceback.print_exception(error)
+        return held(source["id"], SourceError(f"unexpected {type(error).__name__}: {error}"), known, now)
 
 
 def online(image, now, facts):
@@ -109,24 +130,27 @@ def online(image, now, facts):
 
 def build(sources, families, icon_hashes, previous, now, compute=hash_url, proofs=None, coverage=None):
     facts = proofs or {}, coverage or {}
-    kept = {image["id"]: image for image in previous.get("images", [])}
-    reads, slots, budget = (Memo(fetch_text), Memo(fetch_bytes)), HostSlots(PER_HOST), ComputeBudget(compute, COMPUTE_LIMIT)
+    images, withdrawn = ({entry["id"]: entry for entry in previous.get(key, [])} for key in ("images", "withdrawn"))
+    reads, budget = (Memo(fetch_text), Memo(fetch_bytes)), ComputeBudget(compute, COMPUTE_LIMIT, COMPUTE_PER_HOST)
+    slots, reading = HostSlots(PER_HOST), HostTime(READ_SECONDS)
 
     def attempt(source):
-        with slots(source):
-            old = kept.get(source["id"])
-            return settled(source, resolve_with_retry(source, old, reads, budget), old, now, facts)
+        known = images.get(source["id"]), withdrawn.get(source["id"])
+        with slots(source), reading(source_host(source)):
+            return published(source, known, now, facts, reads, budget)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        results = list(pool.map(attempt, sources))
+        outcomes = list(pool.map(attempt, sources))
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "sequence": now,
         "expires_unix": now + LIFETIME_SECONDS,
         "families": [family_entry(family, icon_hashes) for family in families],
-        "images": [entry for entry, _ in results if entry],
+        "images": [outcome.entry for outcome in outcomes if outcome.entry],
     }
-    return catalog, [failure for _, failure in results if failure]
+    if gone := [outcome.withdrawn for outcome in outcomes if outcome.withdrawn]:
+        catalog["withdrawn"] = gone
+    return catalog, [outcome.failure for outcome in outcomes if outcome.failure]
 
 
 def boot_of(proofs, image_id):

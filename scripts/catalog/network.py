@@ -1,10 +1,12 @@
 import contextlib
 import http.client
 import os
+import re
 import threading
 import urllib.request
 from email.utils import parsedate_to_datetime
 
+from catalog.deadlines import BoundedHttps, next_wait
 from catalog.sites import same_site
 
 
@@ -15,6 +17,9 @@ USER_AGENT = "bonk-catalog"
 
 
 TEXT_LIMIT = 4 << 20
+
+
+DOCUMENT = re.compile(r"(?:text/(?:html|xml)|application/(?:[\w.-]+\+)?(?:json|xml)|application/xhtml\+xml)\b", re.IGNORECASE)
 
 
 GITHUB_API = "https://api.github.com/"
@@ -36,6 +41,16 @@ class HttpsRedirects(urllib.request.HTTPRedirectHandler):
         return follow
 
 
+def opened(url, req):
+    try:
+        opener = urllib.request.build_opener(HttpsRedirects, BoundedHttps)
+        return opener.open(req, timeout=next_wait(TIMEOUT_SECONDS))
+    except OSError:
+        raise
+    except (ValueError, http.client.InvalidURL) as error:
+        raise SourceError(f"{url}: invalid address ({error})") from error
+
+
 @contextlib.contextmanager
 def request(url, method="GET"):
     if not url.startswith("https://"):
@@ -45,10 +60,8 @@ def request(url, method="GET"):
     if token and url.startswith(GITHUB_API):
         req.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.build_opener(HttpsRedirects).open(req, timeout=TIMEOUT_SECONDS) as response:
+        with opened(url, req) as response:
             yield response
-    except http.client.InvalidURL as error:
-        raise SourceError(f"{url}: invalid address ({error})") from error
     except http.client.HTTPException as error:
         raise ConnectionError(f"{url}: malformed HTTP response ({type(error).__name__})") from error
 
@@ -101,18 +114,27 @@ def reachable(url):
         pass
 
 
-def is_web_page(response):
-    return (response.headers.get("Content-Type") or "").lower().startswith("text/html")
+def is_document(response):
+    return bool(DOCUMENT.match(response.headers.get("Content-Type") or ""))
+
+
+def require_file(url, response):
+    if is_document(response):
+        raise SourceError(f"{url}: a web page instead of a file")
+
+
+def announced_size(response):
+    length = response.headers.get("Content-Length") or ""
+    return int(length) if re.fullmatch(r"[0-9]{1,18}", length) else 0
 
 
 def head(url):
     """Size and date of a file; the final address must still be https after redirects."""
     with request(url, "HEAD") as response:
-        size = int(response.headers.get("Content-Length") or 0)
+        require_file(url, response)
+        size = announced_size(response)
         modified = response.headers.get("Last-Modified")
-        if is_web_page(response):
-            raise SourceError(f"{url}: a web page instead of a file")
-    if size <= 0:
+    if not size:
         raise SourceError(f"{url}: no size")
     if not modified:
         raise SourceError(f"{url}: no date")

@@ -12,7 +12,7 @@
    "signer": "B74EA2162376765BEAC3AE4345F4C354638D1F29",
    "key_sources": [
     "https://neon.kde.org/download",
-    "https://invent.kde.org/utilities/isoimagewriter/-/blob/master/signing-keys/neon-signing-key.gpg"
+    "https://invent.kde.org/utilities/isoimagewriter/-/raw/master/signing-keys/neon-signing-key.gpg"
    ]
   },
   "note": "Hash computed from the publisher's file and checked against its signature.",

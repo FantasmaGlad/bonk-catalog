@@ -105,7 +105,7 @@ class Sha512(unittest.TestCase):
         self.assertEqual(image["sha256"], HASH_A)
 
     def test_an_unchanged_file_keeps_its_computed_hash(self):
-        previous = {"url": "https://k/18.2/k-18.2.iso", "size_bytes": 5, "sha256": HASH_B}
+        previous = {"url": "https://k/18.2/k-18.2.iso", "size_bytes": 5, "sha256": HASH_B, "checked_with": f"sha512:{'c' * 128}"}
         image = sources.resolve(
             self.SOURCE,
             fetch=lambda _: f"{'c' * 128}  k-18.2.iso",
@@ -210,7 +210,7 @@ class Read(unittest.TestCase):
         image = self.resolve(
             source,
             lambda _: page,
-            previous={"url": "https://h/t-0m41.1.iso", "size_bytes": 5, "sha256": HASH_B},
+            previous={"url": "https://h/t-0m41.1.iso", "size_bytes": 5, "sha256": HASH_B, "checked_with": "sha1:3688c1ec893f61c3a5ebc54aa3896545f4db270f"},
             compute=lambda *args: seen.append(args) or HASH_A,
         )
         self.assertEqual((image["sha256"], seen), (HASH_B, []))

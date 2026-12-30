@@ -61,6 +61,14 @@ class Windows(unittest.TestCase):
             with self.assertRaisesRegex(network.SourceError, "leads to"):
                 sources.resolve(source, compute=lambda _: HASH_A)
 
+    def test_a_direct_address_answered_by_another_site_is_refused(self):
+        source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "https://t.test/T.ISO"}
+        with mock.patch.object(sources, "request", return_value=self.response("https://other.net/T.ISO")):
+            with self.assertRaisesRegex(network.SourceError, "https://t.test/T.ISO: leads to https://other.net/T.ISO"):
+                sources.resolve(source, compute=lambda _: HASH_A)
+        with mock.patch.object(sources, "request", return_value=self.response("https://cdn.t.test/T.ISO")):
+            self.assertEqual(sources.resolve(source, compute=lambda _: HASH_A)["url"], "https://cdn.t.test/T.ISO")
+
     def test_a_direct_address_out_of_https_is_refused_without_connection(self):
         source = {key: value for key, value in self.SOURCE.items() if key != "fwlink"} | {"direct": "http://t/T.ISO"}
         with mock.patch.object(network.urllib.request.OpenerDirector, "open") as opened:

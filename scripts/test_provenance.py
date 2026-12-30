@@ -36,6 +36,12 @@ class HashSites(unittest.TestCase):
             {"page": "https://system.org/get", "pattern": PAGE, "url_prefix": "https://mirror.net/1/", "verify_suffix": ".md5"},
             {"page": "https://system.org/get", "pattern": PAGE, "url_prefix": "https://mirror.net/1/"},
             {"page": "https://system.org/get", "pattern": PAGE, "hash_template": "https://mirror.net/{version}.sha256"},
+            {"page": "https://system.org/get", "pattern": PAGE, "url_prefix": "https://dl.system.org/",
+             "hash_replace": ["dl.system.org", "https://mirror.net"], "hash_suffix": ".sha256"},
+            {"page": "https://system.org/get", "pattern": PAGE, "url_prefix": "https://mirror.net/1/",
+             "hash_replace": ["[^/]+$", ""], "verify_suffix": "MD5"},
+            {"page": "https://system.org/get", "pattern": PAGE, "url_prefix": "https://mirror.net/1/",
+             "hash_replace": ["/(x)$", "/sums/\\1"], "hash_suffix": ".sha256"},
             {"direct": "https://mirror.net/a.iso"},
         ):
             self.assertEqual(self.errors(**source), ["image r: unsigned hash read on mirror.net, not on the publisher's site"], source)

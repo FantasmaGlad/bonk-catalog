@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Build the signed image catalog from the official sources.
 
-Each source names a publisher's directory and its published hash file: links and hashes are read
-from there, never typed by hand. A source that fails keeps its last published entry and is
-reported, so one publisher's outage neither removes an image nor publishes an unverified link.
+Each source names where a publisher lists its image: the link and the hash are read there, never typed by
+hand. When the publisher gives no SHA-256, it is computed from the file, checked with the signature or the
+other hash the publisher gives, if any, and computed again when one of these, the address or the size
+changes. A publisher that serves no direct file is listed with its download page.
+
+A source that fails is reported and keeps its last published entry, marked stale, for thirty days at most.
+The entry leaves at once when its server answers twice that the file is gone, or serves a file of another
+size. An image so changed returns with a new hash, or once its file is proved to give the published one. A
+failure of one publisher never stops the reading of the others.
 """
 
 import argparse
@@ -24,6 +30,7 @@ from catalog.build import build, previous_catalog
 from catalog.checks import source_errors
 from catalog.hashes import hash_url
 from catalog.image_sources import image_sources
+from catalog.keyring import expiring_keys
 from catalog.page import index_page
 from catalog.proofs import checked_coverage, checked_proofs
 from catalog.provenance import provenance_errors
@@ -136,7 +143,7 @@ def main():
         (lambda *_, **__: "0" * 64) if args.no_compute else hash_url,
         *proofs,
     )
-    failures += proof_failures
+    failures += proof_failures + expiring_keys()
     catalog["taxonomy"] = taxonomy
     catalog["vault_families"] = vault_families
     if args.grub:

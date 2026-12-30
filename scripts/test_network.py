@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import contextlib
 import http.client
 import os
 import socketserver
@@ -22,12 +23,15 @@ class Answer(socketserver.StreamRequestHandler):
             lines.append(line.decode("latin-1").rstrip("\r\n"))
         path = lines[0].split()[1]
         self.server.seen.append((path, dict(line.split(": ", 1) for line in lines[1:])))
-        self.wfile.write(self.server.answers[path])
+        answer = self.server.answers[path]
+        with contextlib.suppress(OSError):
+            answer(self.wfile) if callable(answer) else self.wfile.write(answer)
 
 
 def plain_to(port):
     class PlainConnection(http.client.HTTPConnection):
         def __init__(self, host, context=None, check_hostname=None, **options):
+            http.client.HTTPConnection(host).host.encode("idna")
             super().__init__("127.0.0.1", port, **options)
 
     return PlainConnection
@@ -42,6 +46,7 @@ def moved(location):
 
 
 BAD_STATUS = b"NOT-HTTP garbage\r\n\r\n"
+STRANGE_LOCATIONS = ("https://[", f"https://{'a' * 64}.test/", "https://h.test:port/")
 
 
 class LocalServer(unittest.TestCase):
@@ -110,6 +115,24 @@ class Reading(LocalServer):
         with self.assertRaisesRegex(network.SourceError, r"https://h\.test/a b: invalid address"):
             network.fetch_text("https://h.test/a b")
         self.assertEqual(self.server.seen, [])
+
+    def test_a_redirect_that_leads_nowhere_is_a_source_error(self):
+        for location in STRANGE_LOCATIONS:
+            self.serve(page=moved(location))
+            with self.subTest(location), self.assertRaisesRegex(network.SourceError, r"https://h\.test/page: invalid address"):
+                network.fetch_text("https://h.test/page")
+
+    def test_a_document_in_place_of_a_file_has_no_size(self):
+        for kind in ("application/xhtml+xml", "application/json", "application/problem+json; charset=utf-8", "text/xml"):
+            self.serve(iso=f"HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nContent-Length: 9\r\nLast-Modified: Thu, 17 Sep 2026 10:00:00 GMT\r\n\r\n".encode())
+            with self.subTest(kind), self.assertRaisesRegex(network.SourceError, "a web page instead of a file"):
+                network.head("https://h.test/iso")
+
+    def test_an_announced_length_that_is_not_a_file_size_is_refused(self):
+        for length in (b"\xb2", b"-5", b"0", b"9" * 30, b""):
+            self.serve(iso=b"HTTP/1.1 200 OK\r\nContent-Length: " + length + b"\r\nLast-Modified: Thu, 17 Sep 2026 10:00:00 GMT\r\n\r\n")
+            with self.subTest(length), self.assertRaisesRegex(network.SourceError, "https://h.test/iso: no size"):
+                network.head("https://h.test/iso")
 
     def test_a_text_larger_than_the_limit_is_refused(self):
         self.serve(page=ok(b"x" * (network.TEXT_LIMIT + 1)))

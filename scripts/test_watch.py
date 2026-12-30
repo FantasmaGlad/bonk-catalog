@@ -150,6 +150,17 @@ class PagesAndLatest(unittest.TestCase):
         images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "12.9"}]
         self.assertEqual([u["version"] for u in updates([source], pages, images)], ["13.1"])
 
+    def test_a_preview_the_pattern_lets_through_is_never_reported(self):
+        images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "12.9"}, {"id": "r", "family": "f", "version": "12.9"}]
+        listed = dict(SOURCE, base="https://p/current/", pattern=r"d-(12\.\d+)[\w-]*\.iso")
+        page = dict(BARE_SOURCE, page="https://p/images/", url_prefix="https://p/images/", pattern=r'"(?P<url>d-(?P<version>12\.\d+)[\w-]*\.iso)"')
+        for preview in ("beta", "rc1", "alpha2", "testing"):
+            names = ("d-12.9.iso", f"d-13.0-{preview}.iso")
+            pages = {"https://p/current/SHA256SUMS": sums(*names), "https://p/images/": "".join(f'"{name}"' for name in names)}
+            self.assertEqual(updates([listed, page], pages, images), [], preview)
+        pages = {"https://p/current/SHA256SUMS": sums("d-13.0-dvd.iso"), "https://p/images/": '"d-13.0-dvd.iso"'}
+        self.assertEqual([u["version"] for u in updates([listed, page], pages, images)], ["13.0", "13.0"])
+
 
 class NewerNamed(unittest.TestCase):
     SOURCE = {

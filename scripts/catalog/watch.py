@@ -1,10 +1,15 @@
 import re
 import sys
+import traceback
 
 from catalog.hashes import parse_sums, version_key
 from catalog.kept import release_numbers
+from catalog.limits import HostTime, source_host
 from catalog.network import Memo, SourceError, fetch_text
 from catalog.sources import resolve
+
+
+WATCH_SECONDS = 5 * 60
 
 
 ADDRESSES = ("listing", "base", "url_template", "url_prefix", "page", "latest")
@@ -125,45 +130,55 @@ def groups_of(sources):
     return groups, tracked
 
 
-def newer_folders(sources, fetch, probe):
-    groups, tracked = groups_of(sources)
-    listings = {}
+def newer_folders(source, folder, tracked, fetch, listings, probe):
+    parent, before, old, after = folder
+    word = re.search(r"[A-Za-z]*$", before)[0]
+    for version in folder_releases(source, folder, tracked[(source["family"], before, after)], fetch, listings):
+        candidate = moved(source, old, version, word)
+        try:
+            image = probe(candidate)
+        except (OSError, ValueError, SourceError):
+            continue
+        if not PRERELEASE.search(image["url"].rsplit("/", 1)[-1]):
+            named = image["version"] if re.search(r"\d", before) else version
+            yield {"family": source["family"], "version": named, "where": f"{parent}{before}{version}{after}/"}
+
+
+def newer_names(source, image, versions, fetch):
+    for version in named_releases(source, image, fetch):
+        if tuple(release_numbers(version)) not in versions[source["family"]]:
+            yield {"family": source["family"], "version": version, "where": source.get("page") or source["base"]}
+
+
+def readings(sources, images, fetch, probe):
+    (groups, tracked), listings = groups_of(sources), {}
     for source, folder in groups.values():
-        parent, before, old, after = folder
-        word = re.search(r"[A-Za-z]*$", before)[0]
-        for version in folder_releases(source, folder, tracked[(source["family"], before, after)], fetch, listings):
-            candidate = moved(source, old, version, word)
-            try:
-                image = probe(candidate)
-            except (OSError, ValueError, SourceError):
-                continue
-            if not PRERELEASE.search(image["url"].rsplit("/", 1)[-1]):
-                named = image["version"] if re.search(r"\d", before) else version
-                yield {"family": source["family"], "version": named, "where": f"{parent}{before}{version}{after}/"}
-
-
-def newer_names(sources, images, fetch):
-    published_by = {image["id"]: image for image in images}
-    versions = {}
+        yield source, newer_folders(source, folder, tracked, fetch, listings, probe)
+    published_by, versions = {image["id"]: image for image in images}, {}
     for image in images:
         versions.setdefault(image["family"], set()).add(tuple(release_numbers(image.get("version", ""))))
     for source in followed_sources(sources):
         image = published_by.get(source["id"])
-        if not image or "version" not in image:
-            continue
-        try:
-            names = named_releases(source, image, fetch)
-        except (OSError, ValueError, SourceError):
-            continue
-        for version in names:
-            if tuple(release_numbers(version)) not in versions[source["family"]]:
-                yield {"family": source["family"], "version": version, "where": source.get("page") or source["base"]}
+        if image and "version" in image:
+            yield source, newer_names(source, image, versions, fetch)
+
+
+def answers(source, reading, time_of):
+    try:
+        with time_of(source_host(source)):
+            return list(reading)
+    except (OSError, ValueError, SourceError) as error:
+        print(f"{source['id']}: releases not read: {error}", file=sys.stderr)
+    except Exception as error:
+        traceback.print_exception(error)
+    return []
 
 
 def newer_releases(sources, images=(), fetch=None, probe=published):
-    fetch = fetch or Memo(fetch_text)
+    fetch, time_of = fetch or Memo(fetch_text), HostTime(WATCH_SECONDS)
     skipped, found = skipped_versions(sources), []
-    for update in (*newer_folders(sources, fetch, probe), *newer_names(sources, images, fetch)):
-        if update not in found and update["version"] not in skipped[update["family"]]:
-            found.append(update)
+    for source, reading in readings(sources, images, fetch, probe):
+        for update in answers(source, reading, time_of):
+            if update not in found and update["version"] not in skipped[update["family"]]:
+                found.append(update)
     return found

@@ -39,6 +39,42 @@ class PageHashes(unittest.TestCase):
         self.resolve(source, pages, previous=dict(known, sha256=HASH_B), compute=compute)
         self.assertEqual(asked, [("https://mirror/z-18.2.iso", "sha256", HASH_A)] * 2)
 
+    def test_a_kept_hash_is_checked_again_once_its_publisher_lists_another(self):
+        page = {
+            "page": "https://p/get", "url_template": "https://mirror/{file}",
+            "pattern": r"(?P<file>m-(?P<version>\d+)\.iso)\.sha512: (?P<sha512>[0-9a-f]{128})",
+        }
+        beside = {"page": "https://p/get", "pattern": r"https://p/m-(?P<version>\d+)\.iso", "verify_suffix": ".md5"}
+        listed = {"base": "https://p/", "sums": "SUMS", "pattern": r"m-(\d+)\.iso"}
+        for source, pages_of, digits in (
+            (page, lambda digest: {"https://p/get": f"m-10.iso.sha512: {digest}"}, 128),
+            (beside, lambda digest: {"https://p/get": "https://p/m-10.iso", "https://p/m-10.iso.md5": f"{digest}  m-10.iso"}, 32),
+            (listed, lambda digest: {"https://p/SUMS": f"{digest}  m-10.iso"}, 128),
+        ):
+            asked = []
+            compute = lambda *args: asked.append(args) or HASH_B
+            first = self.resolve(source, pages_of("c" * digits), compute=compute)
+            for digest, downloads in (("c", 1), ("d", 2)):
+                image = self.resolve(source, pages_of(digest * digits), previous=first, compute=compute)
+                self.assertEqual((image["sha256"], len(asked)), (HASH_B, downloads), source)
+            self.assertEqual(asked[-1][2], "d" * digits)
+            unproved = {key: value for key, value in first.items() if key != "checked_with"}
+            self.resolve(source, pages_of("c" * digits), previous=unproved, compute=compute)
+            self.assertEqual(len(asked), 3)
+
+    def test_a_kept_hash_is_checked_again_once_the_image_has_another_signature(self):
+        source = {
+            "page": "https://p/list", "url_prefix": "https://p/", "pattern": r"(?P<url>n-(?P<version>\d+)\.iso)",
+            "signature": {"image_suffix": ".sig", "signer": SIGNER},
+        }
+        asked = []
+        compute = lambda url, signed: asked.append(signed.signature) or HASH_A
+        raw = {"https://p/list": b"n-7.iso", "https://p/n-7.iso.sig": b"sig"}
+        first = self.resolve(source, raw=raw, compute=compute)
+        self.resolve(source, raw=raw, previous=first, compute=compute)
+        self.resolve(source, raw=raw | {"https://p/n-7.iso.sig": b"new"}, previous=first, compute=compute)
+        self.assertEqual(asked, [b"sig", b"new"])
+
     def test_the_signature_of_the_image_itself_is_checked_while_computing(self):
         source = {
             "page": "https://p/list", "url_prefix": "https://p/", "pattern": r"(?P<url>n-(?P<version>\d+)\.iso)",
