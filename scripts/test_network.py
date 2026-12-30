@@ -124,6 +124,11 @@ class Reading(LocalServer):
         self.serve(archive=ok(b"x" * (network.TEXT_LIMIT + 1)))
         self.assertEqual(len(network.fetch_bytes("https://h.test/archive", None)), network.TEXT_LIMIT + 1)
 
+    def test_a_web_page_in_place_of_a_file_has_no_size(self):
+        self.serve(iso=b"HTTP/1.1 200 OK\r\nContent-Type: Text/HTML\r\nContent-Length: 9\r\nLast-Modified: Thu, 17 Sep 2026 10:00:00 GMT\r\n\r\n")
+        with self.assertRaisesRegex(network.SourceError, r"https://h\.test/iso: a web page instead of a file"):
+            network.head("https://h.test/iso")
+
     def test_the_github_token_is_not_sent_to_the_redirect_target(self):
         self.serve(**{"repos/o/r/releases/latest": moved("https://objects.example.test/asset"), "asset": ok(b"{}")})
         with mock.patch.dict(os.environ, {"GH_TOKEN": "test-token"}):

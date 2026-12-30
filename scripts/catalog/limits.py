@@ -45,9 +45,9 @@ class ComputeBudget:
         self.lock = threading.Lock()
         self.used = 0
 
-    def __call__(self, url, *args):
+    def __call__(self, url, *args, **options):
         with self.lock:
             if self.used >= self.limit:
                 raise Deferred(f"{url}: hash budget of {self.limit} downloads reached, left to the next publication")
             self.used += 1
-        return self.compute(url, *args)
+        return self.compute(url, *args, **options)

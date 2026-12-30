@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
+import hashlib
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalog import fedora, keyring, network, signatures
+from catalog import fedora, hashes, keyring, network, signatures
 from fixtures import HASH_A, HASH_B
 
 
@@ -77,6 +79,64 @@ class RealSignatures(GpgHome):
         (self.keys / f"{other}.asc").write_bytes((self.keys / f"{self.primary}.asc").read_bytes())
         with self.assertRaises(network.SourceError):
             signatures.verify_signed(self.clearsign("x\n"), None, other, keys=self.keys)
+
+
+class SpentKeys(GpgHome):
+    DATA = f"{HASH_A}  a.iso\n".encode()
+
+    def signed_by(self, name, expiry, *signing):
+        self.gpg("--quick-gen-key", name, "ed25519", "sign", expiry, *signing)
+        listing = self.gpg("--with-colons", "--list-keys", name).stdout
+        signer = next(line.split(":")[9] for line in listing.splitlines() if line.startswith("fpr"))
+        return signer, self.gpg("--local-user", signer, "--detach-sign", data=self.DATA, text=False).stdout
+
+    def pin(self, signer):
+        (self.keys / f"{signer}.asc").write_bytes(self.gpg("--armor", "--export", signer, text=False).stdout)
+
+    def test_a_signature_by_a_revoked_key_is_refused(self):
+        signer, signature = self.signed_by("Revoked <r@example.org>", "never")
+        self.pin(signer)
+        self.assertEqual(signatures.verify_signed(self.DATA, signature, signer, keys=self.keys), self.DATA)
+        certificate = (self.home / "openpgp-revocs.d" / f"{signer}.rev").read_text().replace(":-----BEGIN", "-----BEGIN")
+        self.gpg("--import", data=certificate)
+        self.pin(signer)
+        with self.assertRaisesRegex(network.SourceError, f"not signed by {signer}: REVKEYSIG"):
+            signatures.verify_signed(self.DATA, signature, signer, keys=self.keys)
+
+    def test_a_signature_by_an_expired_key_is_refused(self):
+        signer, signature = self.signed_by("Expired <x@example.org>", "seconds=1")
+        self.pin(signer)
+        time.sleep(2)
+        with self.assertRaisesRegex(network.SourceError, f"not signed by {signer}: EXPKEYSIG"):
+            signatures.verify_signed(self.DATA, signature, signer, keys=self.keys)
+
+
+class SignedImages(GpgHome):
+    IMAGE = b"image" * 300000
+
+    def download(self, image, signature, signer=None):
+        body = mock.MagicMock()
+        body.__enter__.return_value = body
+        body.geturl.return_value = "https://mirror.other.net/a.iso"
+        body.length = 0
+        body.read.side_effect = [image[:1 << 20], image[1 << 20:], b""]
+        signed = signatures.SignedDownload(signature, signer or self.primary, keys=self.keys)
+        with mock.patch.object(network.urllib.request.OpenerDirector, "open", return_value=body):
+            return hashes.hash_url("https://h/a.iso", signed=signed)
+
+    def test_an_image_is_hashed_while_its_own_signature_is_checked(self):
+        signature = self.gpg("--detach-sign", data=self.IMAGE, text=False).stdout
+        self.assertEqual(self.download(self.IMAGE, signature), hashlib.sha256(self.IMAGE).hexdigest())
+
+    def test_an_armored_signature_of_an_image_is_read(self):
+        signature = self.gpg("--armor", "--detach-sign", data=self.IMAGE, text=False).stdout
+        self.assertEqual(self.download(self.IMAGE, signature), hashlib.sha256(self.IMAGE).hexdigest())
+
+    def test_another_image_or_a_broken_signature_is_refused(self):
+        signature = self.gpg("--detach-sign", data=self.IMAGE, text=False).stdout
+        for image, given in ((self.IMAGE + b"x", signature), (self.IMAGE, b"not a signature")):
+            with self.assertRaisesRegex(network.SourceError, f"https://h/a.iso: not signed by {self.primary}"):
+                self.download(image, given)
 
 
 class FedoraKeys(GpgHome):

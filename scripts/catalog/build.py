@@ -1,4 +1,3 @@
-import calendar
 import concurrent.futures
 import json
 import subprocess
@@ -10,6 +9,7 @@ from pathlib import Path
 from catalog.checks import FAMILY_OPTIONAL
 from catalog.coverage import vault_of
 from catalog.hashes import hash_url
+from catalog.kept import changed_file, lower_version, unresolved
 from catalog.limits import ComputeBudget, Deferred, HostSlots
 from catalog.network import Memo, SourceError, fetch_bytes, fetch_text
 from catalog.sources import resolve
@@ -19,9 +19,6 @@ SCHEMA_VERSION = 2
 
 
 LIFETIME_SECONDS = 14 * 24 * 3600
-
-
-STALE_DAYS = 30
 
 
 RUN_HOURS = 6
@@ -90,60 +87,50 @@ def resolve_with_retry(source, previous, reads, compute):
     raise AssertionError("unreachable")
 
 
-def unresolved(source_id, error, old, now):
-    """What stays of a source not read this time: its last entry, and the failure to report."""
+def settled(source, result, old, now, facts):
+    image, error = result
     if isinstance(error, Deferred):
-        print(f"DEFERRED {source_id}: {error}", file=sys.stderr)
-        return (dict(old, status="stale") if old else None), None
-    age = stale_days(old, now) if old else 0
-    if old and age > STALE_DAYS:
-        return None, {"id": source_id, "error": f"{error}; removed after {age} days without a good read"}
-    return (dict(old, status="stale") if old else None), {"id": source_id, "error": str(error)}
+        print(f"DEFERRED {source['id']}: {error}", file=sys.stderr)
+    changed = changed_file(image, old) if image and "url" in image else None
+    if changed:
+        image, error = None, changed
+    lower = lower_version(source, image, old) if image else None
+    if image and not lower:
+        return online(image, now, facts), None
+    entry, failure = unresolved(source["id"], lower or error, old, now)
+    return entry or (online(image, now, facts) if image else None), failure
+
+
+def online(image, now, facts):
+    proofs, coverage = facts
+    today = time.strftime("%Y-%m-%d", time.gmtime(now))
+    return dict(image, status="online", checked=today, **boot_of(proofs, image["id"]), **vault_of(coverage, image["id"]))
 
 
 def build(sources, families, icon_hashes, previous, now, compute=hash_url, proofs=None, coverage=None):
-    proofs, coverage = proofs or {}, coverage or {}
+    facts = proofs or {}, coverage or {}
     kept = {image["id"]: image for image in previous.get("images", [])}
-    images, failures = [], []
-    today = time.strftime("%Y-%m-%d", time.gmtime(now))
     reads, slots, budget = (Memo(fetch_text), Memo(fetch_bytes)), HostSlots(PER_HOST), ComputeBudget(compute, COMPUTE_LIMIT)
 
     def attempt(source):
         with slots(source):
-            return resolve_with_retry(source, kept.get(source["id"]), reads, budget)
+            old = kept.get(source["id"])
+            return settled(source, resolve_with_retry(source, old, reads, budget), old, now, facts)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=WORKERS) as pool:
         results = list(pool.map(attempt, sources))
-    for source, (image, error) in zip(sources, results):
-        if image is not None:
-            images.append(
-                dict(image, status="online", checked=today, **boot_of(proofs, source["id"]), **vault_of(coverage, source["id"]))
-            )
-            continue
-        entry, failure = unresolved(source["id"], error, kept.get(source["id"]), now)
-        images += [entry] if entry else []
-        failures += [failure] if failure else []
     catalog = {
         "schema_version": SCHEMA_VERSION,
         "sequence": now,
         "expires_unix": now + LIFETIME_SECONDS,
         "families": [family_entry(family, icon_hashes) for family in families],
-        "images": images,
+        "images": [entry for entry, _ in results if entry],
     }
-    return catalog, failures
+    return catalog, [failure for _, failure in results if failure]
 
 
 def boot_of(proofs, image_id):
     return {"boot": proofs[image_id]} if image_id in proofs else {}
-
-
-def stale_days(image, now):
-    """Days since the last good read; an entry without that date counts from today."""
-    try:
-        checked = calendar.timegm(time.strptime(image["checked"], "%Y-%m-%d"))
-    except (KeyError, ValueError):
-        return 0
-    return int((now - checked) // 86400)
 
 
 def family_entry(family, icon_hashes):

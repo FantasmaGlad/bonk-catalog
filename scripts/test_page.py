@@ -5,7 +5,8 @@ from pathlib import Path
 
 from catalog import checks
 from catalog import page as catalog_page
-from catalog.build import RUN_HOURS, STALE_DAYS
+from catalog.build import RUN_HOURS
+from catalog.kept import STALE_DAYS
 from fixtures import SOURCE
 
 ROOT = Path(__file__).resolve().parents[1]

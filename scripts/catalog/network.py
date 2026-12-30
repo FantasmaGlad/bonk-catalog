@@ -5,6 +5,8 @@ import threading
 import urllib.request
 from email.utils import parsedate_to_datetime
 
+from catalog.sites import same_site
+
 
 TIMEOUT_SECONDS = 60
 
@@ -56,8 +58,15 @@ def require_complete(url, response):
         raise ConnectionError(f"{url}: download cut, {response.length} announced bytes missing")
 
 
-def fetch_bytes(url, limit=TEXT_LIMIT):
+def require_same_site(url, response):
+    if not same_site(url, response.geturl()):
+        raise SourceError(f"{url}: answered by {response.geturl()}, another site, without a signature")
+
+
+def fetch_bytes(url, limit=TEXT_LIMIT, unsigned=False):
     with request(url) as response:
+        if unsigned:
+            require_same_site(url, response)
         data = response.read() if limit is None else response.read(limit + 1)
         if limit is not None and len(data) > limit:
             raise SourceError(f"{url}: larger than {limit} bytes")
@@ -66,7 +75,7 @@ def fetch_bytes(url, limit=TEXT_LIMIT):
 
 
 def fetch_text(url):
-    return fetch_bytes(url).decode("utf-8", "replace")
+    return fetch_bytes(url, unsigned=True).decode("utf-8", "replace")
 
 
 class Memo:
@@ -92,11 +101,17 @@ def reachable(url):
         pass
 
 
+def is_web_page(response):
+    return (response.headers.get("Content-Type") or "").lower().startswith("text/html")
+
+
 def head(url):
     """Size and date of a file; the final address must still be https after redirects."""
     with request(url, "HEAD") as response:
         size = int(response.headers.get("Content-Length") or 0)
         modified = response.headers.get("Last-Modified")
+        if is_web_page(response):
+            raise SourceError(f"{url}: a web page instead of a file")
     if size <= 0:
         raise SourceError(f"{url}: no size")
     if not modified:

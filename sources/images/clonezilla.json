@@ -22,6 +22,14 @@
   "base": "https://free.nchc.org.tw/clonezilla-live/alternative/stable/",
   "pattern": "clonezilla-live-(\\d{8}-[a-z]+)-amd64\\.iso",
   "sums": "SHA256SUMS",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "54C0821A48715DAFD61BFCAF667857D045599AFD",
+   "key_sources": [
+    "https://clonezilla.org/gpg-verify.php",
+    "https://drbl.org/GPG-KEY-DRBL"
+   ]
+  },
   "edition": "alternative",
   "desktop": "none",
   "media": "usb",

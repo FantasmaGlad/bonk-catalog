@@ -6,9 +6,18 @@
   "arch": "x86_64",
   "homepage": "https://parrotsec.org/",
   "edition": "home",
-  "latest": "https://deb.parrot.sh/parrot/iso/7.4/Parrot-home-7.4_amd64.iso",
-  "pattern": "(?P<url>https://\\S+Parrot-home-(?P<version>[\\d.]+)_amd64\\.iso)",
-  "note": "Hash computed from the publisher's file.",
+  "folders": "https://deb.parrot.sh/parrot/iso/",
+  "folder_pattern": "\\d+\\.\\d+(?:\\.\\d+)*",
+  "pattern": "Parrot-home-([\\d.]+)_amd64\\.iso",
+  "sums_pattern": "signed-hashes\\.txt",
+  "signature": {
+   "clearsigned": true,
+   "signer": "B711822346552E4D92DA02DF7A8286AF0E81EE4A",
+   "key_sources": [
+    "https://parrotsec.org/docs/configuration/hash-and-key-verification/",
+    "https://deb.parrot.sh/parrot/misc/parrotsec.gpg"
+   ]
+  },
   "kind": "live",
   "media": "usb"
  }

@@ -46,11 +46,6 @@
     "desktop": "none"
    },
    {
-    "edition": "minimalgui",
-    "arch": "i686",
-    "file_arch": "i686-pae"
-   },
-   {
     "edition": "minimalcli",
     "arch": "i686",
     "file_arch": "i686-pae",

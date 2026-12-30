@@ -9,6 +9,14 @@
   "pattern": ".*href=\"(?P<url>Qubes-R(?P<version>4\\.\\d+\\.\\d+)-x86_64\\.iso)\"",
   "url_prefix": "https://mirrors.edge.kernel.org/qubes/iso/",
   "hash_suffix": ".DIGESTS",
+  "signature": {
+   "suffix": ".asc",
+   "signer": "F3FA3F99D6281F7B3A3E5E871C3D9B627F3FADA4",
+   "key_sources": [
+    "https://keys.qubes-os.org/keys/qubes-release-4.3-signing-key.asc",
+    "https://github.com/QubesOS/qubes-secpack/blob/main/keys/release-keys/qubes-release-4.3-signing-key.asc"
+   ]
+  },
   "desktop": "xfce",
   "kind": "installer",
   "media": "usb"

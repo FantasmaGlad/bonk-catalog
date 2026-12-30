@@ -13,6 +13,10 @@ class Parsing(unittest.TestCase):
             hashes.parse_sums(text), {"a.iso": HASH_A, "b.iso": HASH_B, "c.iso": HASH_A}
         )
 
+    def test_a_sha256_is_kept_when_the_same_file_lists_a_sha512(self):
+        for text in (f"{HASH_A}  a.iso\n{'c' * 128}  a.iso\n", f"{'c' * 128}  a.iso\n{HASH_A}  a.iso\n"):
+            self.assertEqual(hashes.parse_sums(text), {"a.iso": HASH_A})
+
     def test_highest_version_is_numeric_not_textual(self):
         listed = {"x-9.iso": HASH_A, "x-10.iso": HASH_B, "other.iso": HASH_A}
         self.assertEqual(hashes.pick_file(listed, r"x-(\d+)\.iso"), ("x-10.iso", "10", HASH_B))

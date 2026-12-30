@@ -5,10 +5,9 @@
   "channel": "stable",
   "arch": "x86_64",
   "homepage": "https://www.slax.org/",
-  "page": "https://ftp.sh.cvut.cz/slax/Slax-2026/",
-  "pattern": ".*href=\"(?P<url>slax-(?P<version>[\\d.]+)-64bit-\\d+\\.iso)\"",
-  "url_prefix": "https://ftp.sh.cvut.cz/slax/Slax-2026/",
-  "hash_suffix": ".sha256sum.txt",
+  "page": "https://www.slax.org/get-iso.php",
+  "pattern": "href=\"(?P<url>/download/slax-(?P<version>[\\d.]+)-64bit-\\d+\\.iso)\".*?<code>(?P<sha256>[0-9a-f]{64})</code>",
+  "url_prefix": "https://www.slax.org",
   "kind": "live",
   "media": "usb"
  }

@@ -6,18 +6,13 @@
   "arch": "x86_64",
   "homepage": "https://zorin.com/os/",
   "edition": "core",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>18(?:\\.\\d+)?)-Core-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "note": "Hash computed from the publisher's mirror file.",
+  "page": "https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/",
+  "pattern": "Zorin OS (?P<version>18(?:\\.\\d+)*) Core 64-bit:</strong>\\s*<code>(?P<sha256>[0-9a-f]{64})</code>",
+  "url_template": "https://mirrors.edge.kernel.org/zorinos-isos/18/Zorin-OS-{version}-Core-64-bit.iso",
+  "hash_names_no_file": true,
   "desktop": "gnome",
   "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
+  "media": "usb"
  },
  {
   "id": "zorin-18-education-x86_64",
@@ -26,18 +21,13 @@
   "arch": "x86_64",
   "homepage": "https://zorin.com/os/",
   "edition": "education",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>18(?:\\.\\d+)?)-Education-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "note": "Hash computed from the publisher's mirror file.",
+  "page": "https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/",
+  "pattern": "Zorin OS (?P<version>18(?:\\.\\d+)*) Education 64-bit:</strong>\\s*<code>(?P<sha256>[0-9a-f]{64})</code>",
+  "url_template": "https://mirrors.edge.kernel.org/zorinos-isos/18/Zorin-OS-{version}-Education-64-bit.iso",
+  "hash_names_no_file": true,
   "desktop": "gnome",
   "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
+  "media": "usb"
  },
  {
   "id": "zorin-18-lite-x86_64",
@@ -46,77 +36,12 @@
   "arch": "x86_64",
   "homepage": "https://zorin.com/os/",
   "edition": "lite",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>18(?:\\.\\d+)?)-Lite-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/18/",
-  "note": "Hash computed from the publisher's mirror file.",
+  "page": "https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/",
+  "pattern": "Zorin OS (?P<version>18(?:\\.\\d+)*) Lite 64-bit:</strong>\\s*<code>(?P<sha256>[0-9a-f]{64})</code>",
+  "url_template": "https://mirrors.edge.kernel.org/zorinos-isos/18/Zorin-OS-{version}-Lite-64-bit.iso",
+  "hash_names_no_file": true,
   "desktop": "xfce",
   "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
- },
- {
-  "id": "zorin-17-core-x86_64",
-  "name": "Zorin OS",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://zorin.com/os/",
-  "edition": "core",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>17(?:\\.\\d+)?)-Core-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "note": "Hash computed from the publisher's mirror file.",
-  "desktop": "gnome",
-  "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
- },
- {
-  "id": "zorin-17-education-x86_64",
-  "name": "Zorin OS",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://zorin.com/os/",
-  "edition": "education",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>17(?:\\.\\d+)?)-Education-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "note": "Hash computed from the publisher's mirror file.",
-  "desktop": "gnome",
-  "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
- },
- {
-  "id": "zorin-17-lite-x86_64",
-  "name": "Zorin OS",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://zorin.com/os/",
-  "edition": "lite",
-  "page": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "pattern": "href=\"(?P<url>Zorin-OS-(?P<version>17(?:\\.\\d+)?)-Lite-64-bit(?:-r(?P<revision>\\d+))?\\.iso)\"",
-  "url_prefix": "https://mirrors.edge.kernel.org/zorinos-isos/17/",
-  "note": "Hash computed from the publisher's mirror file.",
-  "desktop": "xfce",
-  "kind": "live",
-  "media": "usb",
-  "newest": true,
-  "newest_by": [
-   "version",
-   "revision"
-  ]
+  "media": "usb"
  }
 ]

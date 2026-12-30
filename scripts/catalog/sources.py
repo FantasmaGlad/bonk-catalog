@@ -7,7 +7,7 @@ from catalog.hashes import (
     find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, published_sha256, version_key,
 )
 from catalog.network import SourceError, fetch_bytes, fetch_text, head, reachable, request
-from catalog.signatures import signed_text, verify_signed
+from catalog.signatures import SignedDownload, signed_text, signer_of, verify_signed
 
 
 IMAGE_KEPT = (
@@ -69,33 +69,47 @@ def read_address(source, fetch):
     return url, groups
 
 
+def page_sha256(source, url, groups, known, compute):
+    sha256 = groups["sha256"].lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha256):
+        raise SourceError(f"{url}: published SHA-256 is not 64 hexadecimal digits")
+    if not source.get("hash_names_no_file") or known == sha256:
+        return sha256
+    return compute(url, "sha256", sha256)
+
+
+def checked_download(source, url, groups, address, sums, compute, fetch_raw):
+    signature = source.get("signature", {})
+    if "image_suffix" in signature:
+        signed = SignedDownload(fetch_raw(address + signature["image_suffix"]), signer_of(signature))
+        return compute(url, signed=signed)
+    for algorithm in ("sha512", "sha1"):
+        if groups.get(algorithm):
+            return compute(url, algorithm, groups[algorithm].lower())
+    if "verify_suffix" not in source:
+        return compute(url)
+    named = re.search(r"sha(?:1|256|512)|md5", source["verify_suffix"].lower())
+    if not named:
+        raise SourceError(f"{source['verify_suffix']}: no known hash algorithm in the name")
+    lengths = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
+    expected = first_hash(sums(address + source["verify_suffix"]), lengths[named[0]], url.rsplit("/", 1)[-1])
+    return compute(url, named[0], expected)
+
+
 def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
     name = url.rsplit("/", 1)[-1]
-    hash_base = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
+    address = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
+
+    def sums(where):
+        return signed_text(source, where, fetch_raw, verify) if "signature" in source else fetch(where)
+
     if groups.get("sha256"):
-        sha256 = groups["sha256"].lower()
-        if not re.fullmatch(r"[0-9a-f]{64}", sha256):
-            raise SourceError(f"{url}: published SHA-256 is not 64 hexadecimal digits")
-        return sha256
+        return page_sha256(source, url, groups, known, compute)
     if "hash_template" in source:
-        return published_sha256(fetch(source["hash_template"].format(**groups)), groups.get("file") or name)
+        return published_sha256(sums(source["hash_template"].format(**groups)), groups.get("file") or name)
     if "hash_suffix" in source:
-        return published_sha256(fetch(hash_base + source["hash_suffix"]), name)
-    if known:
-        return known
-    if groups.get("sha1"):
-        return compute(url, "sha1", groups["sha1"].lower())
-    if "verify_suffix" in source:
-        named = re.search(r"sha(?:1|256|512)|md5", source["verify_suffix"].lower())
-        if not named:
-            raise SourceError(f"{source['verify_suffix']}: no known hash algorithm in the name")
-        algorithm = named[0]
-        lengths = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
-        address = hash_base + source["verify_suffix"]
-        text = signed_text(source, address, fetch_raw, verify) if "signature" in source else fetch(address)
-        expected = first_hash(text, lengths[algorithm], name)
-        return compute(url, algorithm, expected)
-    return compute(url)
+        return published_sha256(sums(address + source["hash_suffix"]), name)
+    return known or checked_download(source, url, groups, address, sums, compute, fetch_raw)
 
 
 def file_name(source, url, groups):
@@ -177,7 +191,7 @@ def resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, ve
     else:
         text = fetch(base + sums)
     name, version, published = pick_file(parse_sums(text), source["pattern"])
-    url = base + name
+    url = source.get("download_base", base) + name
     size, released = stat(url)
     if len(published) == 64:
         sha256 = published
@@ -201,6 +215,8 @@ def resolve(
         if key in source
     }
     previous = previous or {}
+    if "signature" in source:
+        fetch = lambda address: fetch_raw(address).decode("utf-8", "replace")
     if "official_page" in source:
         return resolve_official(source, image, reach)
     if "fwlink" in source or "direct" in source:

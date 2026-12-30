@@ -57,6 +57,14 @@ class Listing(unittest.TestCase):
         image = sources.resolve(source, fetch=pages.__getitem__, stat=lambda _: (5, "2026-01-02"))
         self.assertEqual(image["url"], "https://mirror/f-1.iso")
 
+    def test_the_image_may_be_offered_from_the_mirrors_of_the_publisher(self):
+        source = dict(SOURCE, download_base="https://mirrors.example.org/26.04/")
+        listing = f"{HASH_A} *ubuntu-26.04.1-desktop-amd64.iso"
+        asked = []
+        image = sources.resolve(source, fetch=lambda url: asked.append(url) or listing, stat=lambda _: (5, "2026-01-02"))
+        self.assertEqual(asked, ["https://example.org/26.04/SHA256SUMS"])
+        self.assertEqual(image["url"], "https://mirrors.example.org/26.04/ubuntu-26.04.1-desktop-amd64.iso")
+
 
 class Folders(unittest.TestCase):
     SOURCE = {
