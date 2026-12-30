@@ -9,6 +9,14 @@
   "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-amd64\\.iso",
   "edition": "installer",
   "sums": "SHA256SUMS",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "827C8569F2518CC677FECA1AED65462EC8D5E4C5",
+   "key_sources": [
+    "https://www.kali.org/docs/introduction/download-official-kali-linux-images/",
+    "https://archive.kali.org/archive-key.asc"
+   ]
+  },
   "desktop": "choice",
   "kind": "installer",
   "media": "usb"
@@ -23,6 +31,14 @@
   "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-netinst-amd64\\.iso",
   "edition": "netinst",
   "sums": "SHA256SUMS",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "827C8569F2518CC677FECA1AED65462EC8D5E4C5",
+   "key_sources": [
+    "https://www.kali.org/docs/introduction/download-official-kali-linux-images/",
+    "https://archive.kali.org/archive-key.asc"
+   ]
+  },
   "desktop": "choice",
   "kind": "netinst",
   "media": "usb"
@@ -37,6 +53,14 @@
   "pattern": "kali-linux-(\\d{4}\\.\\d+)-installer-arm64\\.iso",
   "edition": "installer",
   "sums": "SHA256SUMS",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "827C8569F2518CC677FECA1AED65462EC8D5E4C5",
+   "key_sources": [
+    "https://www.kali.org/docs/introduction/download-official-kali-linux-images/",
+    "https://archive.kali.org/archive-key.asc"
+   ]
+  },
   "desktop": "choice",
   "kind": "installer",
   "media": "usb"
@@ -49,6 +73,14 @@
   "base": "https://cdimage.kali.org/current/",
   "pattern": "kali-linux-(\\d{4}\\.\\d+)-${file}\\.iso",
   "sums": "SHA256SUMS",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "827C8569F2518CC677FECA1AED65462EC8D5E4C5",
+   "key_sources": [
+    "https://www.kali.org/docs/introduction/download-official-kali-linux-images/",
+    "https://archive.kali.org/archive-key.asc"
+   ]
+  },
   "desktop": "choice",
   "media": "usb",
   "variants": [
@@ -83,10 +115,6 @@
    {
     "slug": "raspberry-pi",
     "edition": "Raspberry Pi"
-   },
-   {
-    "slug": "pinebook",
-    "edition": "Pinebook"
    },
    {
     "slug": "pinebook-pro",

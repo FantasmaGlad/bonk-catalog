@@ -1,11 +1,16 @@
+import contextlib
 import hashlib
 import re
 import time
 
-from catalog.network import SourceError, request, require_complete
+from catalog.network import SourceError, request, require_complete, require_file, require_same_site
 
 
 DOWNLOAD_SECONDS = 60 * 60
+
+
+class WrongFile(SourceError):
+    pass
 
 
 SUMS_LINE = re.compile(r"^([0-9a-fA-F]{128}|[0-9a-fA-F]{64})\s+\*?(\S+)$")
@@ -19,7 +24,9 @@ def parse_sums(text):
     for line in text.splitlines():
         line = line.strip()
         if match := SUMS_LINE.match(line):
-            found[match[2].removeprefix("./")] = match[1].lower()
+            name, published = match[2].removeprefix("./"), match[1].lower()
+            if len(published) == 64 or name not in found:
+                found[name] = published
         elif match := SUMS_BSD.match(line):
             found[match[1]] = match[2].lower()
     return found
@@ -61,21 +68,26 @@ def newest_folder(source, fetch):
     raise SourceError(f"{parent}: no folder holds a file matching {source['sums_pattern']}")
 
 
-def hash_url(url, algorithm=None, expected=None):
-    """The file's SHA-256, while checking the weaker or longer hash its publisher lists, if any."""
+def hash_url(url, algorithm=None, expected=None, signed=None):
+    """The file's SHA-256, while checking the weaker or longer hash its publisher lists, or its signature, if any."""
     digest = hashlib.sha256()
     check = hashlib.new(algorithm) if algorithm else None
+    readers = [reader for reader in (digest, check, signed) if reader is not None]
     deadline = time.monotonic() + DOWNLOAD_SECONDS
-    with request(url) as response:
+    with signed or contextlib.nullcontext(), request(url) as response:
+        if len(readers) == 1:
+            require_same_site(url, response)
+        require_file(url, response)
         while chunk := response.read(1 << 20):
             if time.monotonic() > deadline:
                 raise ConnectionError(f"{url}: still downloading after {DOWNLOAD_SECONDS // 60} minutes")
-            digest.update(chunk)
-            if check:
-                check.update(chunk)
+            for reader in readers:
+                reader.update(chunk)
         require_complete(url, response)
+        if signed:
+            signed.require_valid(url)
     if check and check.hexdigest() != expected:
-        raise SourceError(f"{url}: does not match the publisher's {algorithm}")
+        raise WrongFile(f"{url}: does not match the publisher's {algorithm}")
     return digest.hexdigest()
 
 

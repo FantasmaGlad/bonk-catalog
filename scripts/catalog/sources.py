@@ -1,3 +1,5 @@
+import functools
+import hashlib
 import re
 from datetime import date
 from email.utils import parsedate_to_datetime
@@ -6,14 +8,22 @@ from urllib.parse import quote, urlsplit
 from catalog.hashes import (
     find_in_listing, first_hash, hash_url, newest_folder, parse_sums, pick_file, published_sha256, version_key,
 )
-from catalog.network import SourceError, fetch_bytes, fetch_text, head, reachable, request
-from catalog.signatures import signed_text, verify_signed
+from catalog.network import (
+    SourceError, announced_size, fetch_bytes, fetch_text, head, reachable, request, require_file,
+)
+from catalog.signatures import SignedDownload, signed_text, signer_of, verify_signed
+from catalog.sites import same_site
 
 
 IMAGE_KEPT = (
     "id", "family", "name", "channel", "arch", "homepage", "edition", "note", "usb_boot", "vault", "hybrid",
     "desktop", "kind", "media", "ram_mb", "ram_source",
 )
+
+
+def kept_hash(previous, url, size, reference=None):
+    now = {"url": url, "size_bytes": size, "checked_with": reference}
+    return previous.get("sha256") if all(previous.get(key) == value for key, value in now.items()) else None
 
 
 def resolve_computed(source, image, previous, compute):
@@ -24,22 +34,20 @@ def resolve_computed(source, image, previous, compute):
     else:
         link = f"https://go.microsoft.com/fwlink/?linkid={source['fwlink']}&clcid=0x409&culture=en-us&country=us"
     with request(link, "HEAD") as response:
-        url = response.geturl()
-        size = int(response.headers.get("Content-Length") or 0)
+        url, size = response.geturl(), announced_size(response)
         modified = response.headers.get("Last-Modified")
+        require_file(link, response)
     host = urlsplit(url).hostname or ""
-    trusted_host = "fwlink" not in source or host == "microsoft.com" or host.endswith(".microsoft.com")
-    if not trusted_host or not url.lower().endswith(".iso"):
+    microsoft = host == "microsoft.com" or host.endswith(".microsoft.com")
+    if not (microsoft if "fwlink" in source else same_site(link, url)) or not url.lower().endswith(".iso"):
         raise SourceError(f"{link}: leads to {url}")
-    if size <= 0 or not modified:
+    if not size or not modified:
         raise SourceError(f"{url}: no size or date")
-    known = previous.get("url") == url and previous.get("size_bytes") == size
-    sha256 = previous["sha256"] if known else compute(url)
     image.update(
         version=source["version"],
         released=parsedate_to_datetime(modified).date().isoformat(),
         url=url,
-        sha256=sha256,
+        sha256=kept_hash(previous, url, size) or compute(url),
         size_bytes=size,
     )
     return image
@@ -69,33 +77,53 @@ def read_address(source, fetch):
     return url, groups
 
 
+def page_sha256(source, url, groups, known, compute):
+    sha256 = groups["sha256"].lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", sha256):
+        raise SourceError(f"{url}: published SHA-256 is not 64 hexadecimal digits")
+    if not source.get("hash_names_no_file") or known == sha256:
+        return sha256
+    return compute(url, "sha256", sha256)
+
+
+def checked_hash(url, known, compute, reference, *check, **signed):
+    return {"sha256": known(reference) or compute(url, *check, **signed), "checked_with": reference}
+
+
+def computed_hash(source, url, groups, address, sums, known, compute, fetch_raw):
+    signature = source.get("signature", {})
+    if "image_suffix" in signature:
+        given = fetch_raw(address + signature["image_suffix"])
+        reference = f"signature:{hashlib.sha256(given).hexdigest()}"
+        return checked_hash(url, known, compute, reference, signed=SignedDownload(given, signer_of(signature)))
+    for algorithm in ("sha512", "sha1"):
+        if groups.get(algorithm):
+            expected = groups[algorithm].lower()
+            return checked_hash(url, known, compute, f"{algorithm}:{expected}", algorithm, expected)
+    if "verify_suffix" not in source:
+        return {"sha256": known() or compute(url)}
+    named = re.search(r"sha(?:1|256|512)|md5", source["verify_suffix"].lower())
+    if not named:
+        raise SourceError(f"{source['verify_suffix']}: no known hash algorithm in the name")
+    lengths = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
+    expected = first_hash(sums(address + source["verify_suffix"]), lengths[named[0]], url.rsplit("/", 1)[-1])
+    return checked_hash(url, known, compute, f"{named[0]}:{expected}", named[0], expected)
+
+
 def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
     name = url.rsplit("/", 1)[-1]
-    hash_base = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
+    address = re.sub(*source["hash_replace"], url) if "hash_replace" in source else url
+
+    def sums(where):
+        return signed_text(source, where, fetch_raw, verify) if "signature" in source else fetch(where)
+
     if groups.get("sha256"):
-        sha256 = groups["sha256"].lower()
-        if not re.fullmatch(r"[0-9a-f]{64}", sha256):
-            raise SourceError(f"{url}: published SHA-256 is not 64 hexadecimal digits")
-        return sha256
+        return {"sha256": page_sha256(source, url, groups, known(), compute)}
     if "hash_template" in source:
-        return published_sha256(fetch(source["hash_template"].format(**groups)), groups.get("file") or name)
+        return {"sha256": published_sha256(sums(source["hash_template"].format(**groups)), groups.get("file") or name)}
     if "hash_suffix" in source:
-        return published_sha256(fetch(hash_base + source["hash_suffix"]), name)
-    if known:
-        return known
-    if groups.get("sha1"):
-        return compute(url, "sha1", groups["sha1"].lower())
-    if "verify_suffix" in source:
-        named = re.search(r"sha(?:1|256|512)|md5", source["verify_suffix"].lower())
-        if not named:
-            raise SourceError(f"{source['verify_suffix']}: no known hash algorithm in the name")
-        algorithm = named[0]
-        lengths = {"md5": 32, "sha1": 40, "sha256": 64, "sha512": 128}
-        address = hash_base + source["verify_suffix"]
-        text = signed_text(source, address, fetch_raw, verify) if "signature" in source else fetch(address)
-        expected = first_hash(text, lengths[algorithm], name)
-        return compute(url, algorithm, expected)
-    return compute(url)
+        return {"sha256": published_sha256(sums(address + source["hash_suffix"]), name)}
+    return computed_hash(source, url, groups, address, sums, known, compute, fetch_raw)
 
 
 def file_name(source, url, groups):
@@ -129,15 +157,13 @@ def resolve_read(source, image, previous, fetch, stat, compute, fetch_raw=fetch_
             raise SourceError(f"{groups['released']!r}: not a date")
     if groups.get("size"):
         size_bytes = int(groups["size"])
-    unchanged = previous.get("url") == url and previous.get("size_bytes") == size_bytes
-    known = previous["sha256"] if unchanged else None
-    sha256 = read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify)
+    known = functools.partial(kept_hash, previous, url, size_bytes)
     image.update(
         version=source.get("version", groups.get("version")),
         released=released,
         url=url,
-        sha256=sha256,
         size_bytes=size_bytes,
+        **read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify),
         **file_name(source, url, groups),
     )
     return image
@@ -177,17 +203,22 @@ def resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, ve
     else:
         text = fetch(base + sums)
     name, version, published = pick_file(parse_sums(text), source["pattern"])
-    url = base + name
+    url = source.get("download_base", base) + name
     size, released = stat(url)
-    if len(published) == 64:
-        sha256 = published
-    elif previous.get("url") == url and previous.get("size_bytes") == size:
-        sha256 = previous["sha256"]
-    else:
-        sha256 = compute(url, "sha512", published)
-    image.update(
-        version=source.get("version", version), released=released, url=url, sha256=sha256, size_bytes=size
-    )
+    known = functools.partial(kept_hash, previous, url, size)
+    hashed = {"sha256": published}
+    if len(published) != 64:
+        hashed = checked_hash(url, known, compute, f"sha512:{published}", "sha512", published)
+    image.update(version=source.get("version", version), released=released, url=url, size_bytes=size, **hashed)
+    return image
+
+
+def readable(image):
+    version = image.get("version")
+    if not version or not version.isprintable():
+        raise SourceError(f"{version!r}: not a version")
+    if not 0 < image.get("size_bytes", 1) < 10 ** 18:
+        raise SourceError(f"{image['size_bytes']} bytes: not a size")
     return image
 
 
@@ -201,10 +232,14 @@ def resolve(
         if key in source
     }
     previous = previous or {}
+    if "signature" in source:
+        fetch = lambda address: fetch_raw(address).decode("utf-8", "replace")
     if "official_page" in source:
-        return resolve_official(source, image, reach)
-    if "fwlink" in source or "direct" in source:
-        return resolve_computed(source, image, previous, compute)
-    if "page" in source or "latest" in source:
-        return resolve_read(source, image, previous, fetch, stat, compute, fetch_raw, verify)
-    return resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, verify)
+        image = resolve_official(source, image, reach)
+    elif "fwlink" in source or "direct" in source:
+        image = resolve_computed(source, image, previous, compute)
+    elif "page" in source or "latest" in source:
+        image = resolve_read(source, image, previous, fetch, stat, compute, fetch_raw, verify)
+    else:
+        image = resolve_listing(source, image, previous, fetch, stat, compute, fetch_raw, verify)
+    return readable(image)

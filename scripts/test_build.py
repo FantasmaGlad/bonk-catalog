@@ -8,10 +8,16 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from catalog import build, network
+from catalog import build, kept, network
 from fixtures import SOURCE
 
 build.RETRY_PAUSE = 0
+NO_ANSWER = mock.patch.object(kept, "request", side_effect=OSError("no network in this test"))
+
+
+def setUpModule():
+    NO_ANSWER.start()
+    unittest.addModuleCleanup(NO_ANSWER.stop)
 
 
 class Building(unittest.TestCase):

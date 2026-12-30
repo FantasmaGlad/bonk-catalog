@@ -37,6 +37,10 @@
   "pattern": "linuxmint-(22\\.3)-cinnamon-64bit\\.iso",
   "edition": "cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -51,6 +55,10 @@
   "pattern": "linuxmint-(22\\.3)-mate-64bit\\.iso",
   "edition": "mate",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "mate",
   "kind": "live",
   "media": "usb"
@@ -65,6 +73,10 @@
   "pattern": "linuxmint-(22\\.3)-xfce-64bit\\.iso",
   "edition": "xfce",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
@@ -79,6 +91,10 @@
   "pattern": "linuxmint-(22\\.2)-cinnamon-64bit\\.iso",
   "edition": "cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -93,6 +109,10 @@
   "pattern": "linuxmint-(22\\.2)-mate-64bit\\.iso",
   "edition": "mate",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "mate",
   "kind": "live",
   "media": "usb"
@@ -107,6 +127,10 @@
   "pattern": "linuxmint-(22\\.2)-xfce-64bit\\.iso",
   "edition": "xfce",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
@@ -121,6 +145,10 @@
   "pattern": "linuxmint-(22\\.1)-cinnamon-64bit\\.iso",
   "edition": "cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -135,6 +163,10 @@
   "pattern": "linuxmint-(22\\.1)-mate-64bit\\.iso",
   "edition": "mate",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "mate",
   "kind": "live",
   "media": "usb"
@@ -149,6 +181,10 @@
   "pattern": "linuxmint-(22\\.1)-xfce-64bit\\.iso",
   "edition": "xfce",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
@@ -163,6 +199,10 @@
   "pattern": "linuxmint-(22)-cinnamon-64bit\\.iso",
   "edition": "cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -177,6 +217,10 @@
   "pattern": "linuxmint-(22)-mate-64bit\\.iso",
   "edition": "mate",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "mate",
   "kind": "live",
   "media": "usb"
@@ -191,6 +235,10 @@
   "pattern": "linuxmint-(22)-xfce-64bit\\.iso",
   "edition": "xfce",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
@@ -205,6 +253,10 @@
   "pattern": "linuxmint-(21\\.3)-cinnamon-64bit\\.iso",
   "edition": "cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -219,6 +271,10 @@
   "pattern": "linuxmint-(21\\.3)-mate-64bit\\.iso",
   "edition": "mate",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "mate",
   "kind": "live",
   "media": "usb"
@@ -233,6 +289,10 @@
   "pattern": "linuxmint-(21\\.3)-xfce-64bit\\.iso",
   "edition": "xfce",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "xfce",
   "kind": "live",
   "media": "usb"
@@ -246,6 +306,10 @@
   "base": "https://mirrors.edge.kernel.org/linuxmint/hwe/",
   "pattern": "linuxmint-(22\\.3)-${desktop}-64bit-hwe-${kernel_pattern}\\.iso",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "edition": "${desktop}-hwe-${kernel}",
   "kind": "live",
   "media": "usb",
@@ -292,6 +356,10 @@
   "pattern": "linuxmint-(21\\.3)-cinnamon-64bit-edge\\.iso",
   "edition": "cinnamon-edge",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"
@@ -306,6 +374,10 @@
   "pattern": "lmde-(7)-cinnamon-64bit\\.iso",
   "edition": "lmde-cinnamon",
   "sums": "sha256sum.txt",
+  "signature": {
+   "suffix": ".gpg",
+   "signer": "27DEB15644C6B3CF3BD7D291300F846BA25BAE09"
+  },
   "desktop": "cinnamon",
   "kind": "live",
   "media": "usb"

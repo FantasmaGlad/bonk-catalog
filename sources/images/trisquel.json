@@ -1,91 +1,70 @@
 [
  {
-  "id": "trisquel-12-trisquel-x86_64",
+  "id": "trisquel-12-${edition}-${arch}",
   "name": "Trisquel",
   "channel": "stable",
-  "arch": "x86_64",
   "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>trisquel_(?P<version>12(?:\\.\\d+)*)_amd64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "trisquel",
-  "hash_suffix": ".sha256",
-  "kind": "live",
+  "page": "https://mirror.fsf.org/trisquel-images/",
+  "pattern": "href=\"(?P<url>${file}_(?P<version>12(?:\\.\\d+)*)_${file_arch}\\.iso)\"",
+  "url_prefix": "https://mirror.fsf.org/trisquel-images/",
+  "signature": {
+   "image_suffix": ".asc",
+   "signer": "D24DDAC9226D5BA5E9F3BED3F5DAAAF74AD4C938",
+   "key_sources": [
+    "https://trisquel.info/en/wiki/verify-trisquel-download",
+    "https://mirror.fsf.org/trisquel/trisquel-archive-signkey.gpg"
+   ]
+  },
+  "note": "Hash computed from the publisher's file and checked against its signature.",
   "media": "usb",
-  "desktop": "mate"
- },
- {
-  "id": "trisquel-12-triskel-x86_64",
-  "name": "Trisquel",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>triskel_(?P<version>12(?:\\.\\d+)*)_amd64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "triskel",
-  "hash_suffix": ".sha256",
-  "kind": "live",
-  "media": "usb",
-  "desktop": "kde"
- },
- {
-  "id": "trisquel-12-mini-x86_64",
-  "name": "Trisquel",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>trisquel-mini_(?P<version>12(?:\\.\\d+)*)_amd64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "mini",
-  "hash_suffix": ".sha256",
-  "kind": "live",
-  "media": "usb",
-  "desktop": "lxde"
- },
- {
-  "id": "trisquel-12-sugar-x86_64",
-  "name": "Trisquel",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>trisquel-sugar_(?P<version>12(?:\\.\\d+)*)_amd64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "sugar",
-  "hash_suffix": ".sha256",
-  "kind": "live",
-  "media": "usb"
- },
- {
-  "id": "trisquel-12-netinst-x86_64",
-  "name": "Trisquel",
-  "channel": "stable",
-  "arch": "x86_64",
-  "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>trisquel-netinst_(?P<version>12(?:\\.\\d+)*)_amd64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "netinst",
-  "hash_suffix": ".sha256",
-  "kind": "netinst",
-  "media": "usb",
-  "desktop": "choice"
- },
- {
-  "id": "trisquel-12-netinst-aarch64",
-  "name": "Trisquel",
-  "channel": "stable",
-  "arch": "aarch64",
-  "homepage": "https://trisquel.info/",
-  "page": "https://cdimage.trisquel.info/trisquel-images/",
-  "pattern": "href=\"(?P<url>trisquel-netinst_(?P<version>12(?:\\.\\d+)*)_arm64\\.iso)\"",
-  "url_prefix": "https://cdimage.trisquel.info/trisquel-images/",
-  "edition": "netinst",
-  "hash_suffix": ".sha256",
-  "kind": "netinst",
-  "media": "usb",
-  "desktop": "choice"
+  "variants": [
+   {
+    "edition": "trisquel",
+    "arch": "x86_64",
+    "file": "trisquel",
+    "file_arch": "amd64",
+    "kind": "live",
+    "desktop": "mate"
+   },
+   {
+    "edition": "triskel",
+    "arch": "x86_64",
+    "file": "triskel",
+    "file_arch": "amd64",
+    "kind": "live",
+    "desktop": "kde"
+   },
+   {
+    "edition": "mini",
+    "arch": "x86_64",
+    "file": "trisquel-mini",
+    "file_arch": "amd64",
+    "kind": "live",
+    "desktop": "lxde"
+   },
+   {
+    "edition": "sugar",
+    "arch": "x86_64",
+    "file": "trisquel-sugar",
+    "file_arch": "amd64",
+    "kind": "live"
+   },
+   {
+    "edition": "netinst",
+    "arch": "x86_64",
+    "file": "trisquel-netinst",
+    "file_arch": "amd64",
+    "kind": "netinst",
+    "desktop": "choice"
+   },
+   {
+    "edition": "netinst",
+    "arch": "aarch64",
+    "file": "trisquel-netinst",
+    "file_arch": "arm64",
+    "kind": "netinst",
+    "desktop": "choice"
+   }
+  ]
  }
 ]

@@ -2,7 +2,8 @@ import html
 import time
 from urllib.parse import unquote
 
-from catalog.build import RUN_HOURS, STALE_DAYS
+from catalog.build import RUN_HOURS
+from catalog.kept import STALE_DAYS
 from catalog.checks import UNSUPPORTED
 from catalog.coverage import is_iso
 
@@ -150,7 +151,8 @@ def links(catalog):
     return (
         f"{states.count('online')} online, {states.count('stale')} stale; read every {RUN_HOURS} hours. "
         "A stale image, marked under its link, could not be read at the last run: it keeps its last verified link "
-        f"and is removed after {STALE_DAYS} days without a good read"
+        "and is removed as soon as its publisher no longer serves the same file, "
+        f"or removed after {STALE_DAYS} days without a good read"
     )
 
 

@@ -7,12 +7,20 @@
   "homepage": "https://www.armbian.com/",
   "edition": "generic UEFI minimal",
   "page": "https://dl.armbian.com/uefi-arm64/archive/",
-  "pattern": "href=\"(?:[^\"]*/)?(?P<url>Armbian_(?P<version>[\\d.]+)_Uefi-arm64_trixie_current_[\\d.]+_minimal\\.img\\.xz)\"",
+  "pattern": "href=\"(?:[^\"]*/)?(?P<url>Armbian_(?P<version>[\\d.]+)_Uefi-arm64_trixie_current_[\\d.]+_minimal\\.iso)\"",
   "url_prefix": "https://dl.armbian.com/uefi-arm64/archive/",
   "newest": true,
-  "hash_suffix": ".sha",
+  "signature": {
+   "image_suffix": ".asc",
+   "signer": "DF00FAF1C577104B50BF1D0093D6889F9F0E78D5",
+   "key_sources": [
+    "https://docs.armbian.com/getting-started/choosing-an-image/",
+    "https://github.com/armbian/build/blob/main/extensions/armbian-live-patch.sh"
+   ]
+  },
+  "note": "Hash computed from the publisher's file and checked against its signature.",
   "desktop": "none",
-  "kind": "preinstalled",
+  "kind": "live",
   "media": "usb"
  }
 ]

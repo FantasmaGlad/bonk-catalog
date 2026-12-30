@@ -880,17 +880,6 @@
   ]
  },
  {
-  "id": "puppy",
-  "name": "Puppy Linux",
-  "category": "debian",
-  "icon": "puppy.png",
-  "homepage": "https://puppylinux-woof-ce.github.io/",
-  "icon_source": "https://ftp.nluug.nl/os/Linux/distr/puppylinux/puppy-bookwormpup/puppylogo96.png",
-  "uses": [
-   "light"
-  ]
- },
- {
   "id": "centos",
   "name": "CentOS Stream",
   "category": "fedora",
@@ -1076,18 +1065,6 @@
   ]
  },
  {
-  "id": "batocera",
-  "name": "Batocera",
-  "category": "independent",
-  "icon": "batocera.png",
-  "homepage": "https://batocera.org/",
-  "icon_source": "https://github.com/batocera-linux.png",
-  "uses": [
-   "gaming",
-   "boards"
-  ]
- },
- {
   "id": "chimera",
   "name": "Chimera Linux",
   "category": "independent",
@@ -1097,17 +1074,6 @@
   "uses": [
    "expert",
    "exotic"
-  ]
- },
- {
-  "id": "porteus",
-  "name": "Porteus",
-  "category": "independent",
-  "icon": "porteus.png",
-  "homepage": "https://www.porteus.org/",
-  "icon_source": "https://porteus.org/templates/ja_mendozite/images/logo.png",
-  "uses": [
-   "light"
   ]
  },
  {

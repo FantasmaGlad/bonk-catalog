@@ -1,0 +1,12 @@
+{
+ "archive.org": "Items uploaded by NTDEV, author of tiny10 and tiny11",
+ "basealt.ru": "BaseALT, publisher of ALT, linked by https://getalt.org/en/alt-workstation/",
+ "deepin.com": "Linked by https://www.deepin.org/en/download/",
+ "fyralabs.com": "Fyra Labs, publisher of Ultramarine Linux, linked by https://ultramarine-linux.org/download/",
+ "github.com": "Releases published by each project itself",
+ "infomaniak.com": "Share folder linked by https://www.glfos.org/release.js",
+ "kali.download": "Linked by https://www.kali.org/get-kali/",
+ "pkgbuild.com": "Arch Linux's own servers, linked by https://archlinux.org/download/",
+ "pop-os.org": "Read by https://system76.com/pop/download/",
+ "sourceforge.net": "Files published by each project itself"
+}

@@ -1,9 +1,13 @@
 import contextlib
 import http.client
 import os
+import re
 import threading
 import urllib.request
 from email.utils import parsedate_to_datetime
+
+from catalog.deadlines import BoundedHttps, next_wait
+from catalog.sites import same_site
 
 
 TIMEOUT_SECONDS = 60
@@ -13,6 +17,9 @@ USER_AGENT = "bonk-catalog"
 
 
 TEXT_LIMIT = 4 << 20
+
+
+DOCUMENT = re.compile(r"(?:text/(?:html|xml)|application/(?:[\w.-]+\+)?(?:json|xml)|application/xhtml\+xml)\b", re.IGNORECASE)
 
 
 GITHUB_API = "https://api.github.com/"
@@ -34,6 +41,16 @@ class HttpsRedirects(urllib.request.HTTPRedirectHandler):
         return follow
 
 
+def opened(url, req):
+    try:
+        opener = urllib.request.build_opener(HttpsRedirects, BoundedHttps)
+        return opener.open(req, timeout=next_wait(TIMEOUT_SECONDS))
+    except OSError:
+        raise
+    except (ValueError, http.client.InvalidURL) as error:
+        raise SourceError(f"{url}: invalid address ({error})") from error
+
+
 @contextlib.contextmanager
 def request(url, method="GET"):
     if not url.startswith("https://"):
@@ -43,10 +60,8 @@ def request(url, method="GET"):
     if token and url.startswith(GITHUB_API):
         req.add_unredirected_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.build_opener(HttpsRedirects).open(req, timeout=TIMEOUT_SECONDS) as response:
+        with opened(url, req) as response:
             yield response
-    except http.client.InvalidURL as error:
-        raise SourceError(f"{url}: invalid address ({error})") from error
     except http.client.HTTPException as error:
         raise ConnectionError(f"{url}: malformed HTTP response ({type(error).__name__})") from error
 
@@ -56,8 +71,15 @@ def require_complete(url, response):
         raise ConnectionError(f"{url}: download cut, {response.length} announced bytes missing")
 
 
-def fetch_bytes(url, limit=TEXT_LIMIT):
+def require_same_site(url, response):
+    if not same_site(url, response.geturl()):
+        raise SourceError(f"{url}: answered by {response.geturl()}, another site, without a signature")
+
+
+def fetch_bytes(url, limit=TEXT_LIMIT, unsigned=False):
     with request(url) as response:
+        if unsigned:
+            require_same_site(url, response)
         data = response.read() if limit is None else response.read(limit + 1)
         if limit is not None and len(data) > limit:
             raise SourceError(f"{url}: larger than {limit} bytes")
@@ -66,7 +88,7 @@ def fetch_bytes(url, limit=TEXT_LIMIT):
 
 
 def fetch_text(url):
-    return fetch_bytes(url).decode("utf-8", "replace")
+    return fetch_bytes(url, unsigned=True).decode("utf-8", "replace")
 
 
 class Memo:
@@ -92,12 +114,27 @@ def reachable(url):
         pass
 
 
+def is_document(response):
+    return bool(DOCUMENT.match(response.headers.get("Content-Type") or ""))
+
+
+def require_file(url, response):
+    if is_document(response):
+        raise SourceError(f"{url}: a web page instead of a file")
+
+
+def announced_size(response):
+    length = response.headers.get("Content-Length") or ""
+    return int(length) if re.fullmatch(r"[0-9]{1,18}", length) else 0
+
+
 def head(url):
     """Size and date of a file; the final address must still be https after redirects."""
     with request(url, "HEAD") as response:
-        size = int(response.headers.get("Content-Length") or 0)
+        require_file(url, response)
+        size = announced_size(response)
         modified = response.headers.get("Last-Modified")
-    if size <= 0:
+    if not size:
         raise SourceError(f"{url}: no size")
     if not modified:
         raise SourceError(f"{url}: no date")

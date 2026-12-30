@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Build the signed image catalog from the official sources.
 
-Each source names a publisher's directory and its published hash file: links and hashes are read
-from there, never typed by hand. A source that fails keeps its last published entry and is
-reported, so one publisher's outage neither removes an image nor publishes an unverified link.
+Each source names where a publisher lists its image: the link and the hash are read there, never typed by
+hand. When the publisher gives no SHA-256, it is computed from the file, checked with the signature or the
+other hash the publisher gives, if any, and computed again when one of these, the address or the size
+changes. A publisher that serves no direct file is listed with its download page.
+
+A source that fails is reported and keeps its last published entry, marked stale, for thirty days at most.
+The entry leaves at once when its server answers twice that the file is gone, or serves a file of another
+size. An image so changed returns with a new hash, or once its file is proved to give the published one. A
+failure of one publisher never stops the reading of the others.
 """
 
 import argparse
@@ -24,8 +30,10 @@ from catalog.build import build, previous_catalog
 from catalog.checks import source_errors
 from catalog.hashes import hash_url
 from catalog.image_sources import image_sources
+from catalog.keyring import expiring_keys
 from catalog.page import index_page
 from catalog.proofs import checked_coverage, checked_proofs
+from catalog.provenance import provenance_errors
 from catalog.watch import newer_releases
 
 
@@ -55,7 +63,7 @@ def add_grub(catalog, output, previous, failures):
 def write_site(root, output, catalog, sources, failures):
     """The catalog in its folder, signed later; the page and the reports at the root."""
     (output / "catalog.json").write_text(json.dumps(catalog, indent=1) + "\n")
-    updates = newer_releases(sources)
+    updates = newer_releases(sources, catalog["images"])
     (output / "updates.json").write_text(json.dumps(updates, indent=1) + "\n")
     page = index_page(catalog, updates)
     for target in (output.parent, output):
@@ -119,7 +127,9 @@ def main():
     families = json.loads((root / "sources/families.json").read_text())
     taxonomy = json.loads((root / "sources/taxonomy.json").read_text())
     bench = json.loads((root / "sources/bench.json").read_text())
-    if invalid(source_errors(families, sources, taxonomy) + list(bench_errors(bench, {source["id"] for source in sources}))):
+    hash_sites = json.loads((root / "sources/hash-sites.json").read_text())
+    errors = source_errors(families, sources, taxonomy) + provenance_errors(sources, hash_sites)
+    if invalid(errors + list(bench_errors(bench, {source["id"] for source in sources}))):
         return 1
     hashes = copy_icons(root, families, args.output)
     previous = previous_catalog(args.previous, key_files(args.bonk))
@@ -130,10 +140,10 @@ def main():
     proofs, proof_failures = bench_data(args, vault_families)
     catalog, failures = build(
         sources, families, hashes, previous, int(time.time()),
-        (lambda *_: "0" * 64) if args.no_compute else hash_url,
+        (lambda *_, **__: "0" * 64) if args.no_compute else hash_url,
         *proofs,
     )
-    failures += proof_failures
+    failures += proof_failures + expiring_keys()
     catalog["taxonomy"] = taxonomy
     catalog["vault_families"] = vault_families
     if args.grub:
