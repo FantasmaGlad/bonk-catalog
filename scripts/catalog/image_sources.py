@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Image sources: one file per family in sources/images/, named after it, read in the order of families.json.
 
 A source with `variants` stands for one image per variant: each variant's fields are added to the source, and

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 import unittest
 
 from catalog.proofs import checked_coverage, checked_proofs, coverage_errors, proof_errors

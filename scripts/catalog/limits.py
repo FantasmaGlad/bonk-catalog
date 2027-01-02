@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Load one publication puts on publishers' servers and on the runner."""
 
 import contextlib

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Shape of the bench's boot proofs and vault coverage, checked before either enters the signed catalog."""
 
 import re

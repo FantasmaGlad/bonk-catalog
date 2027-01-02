@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Usage: check_signature.py <directory written by bonk_sources.py> <catalog.json> <catalog.json.sig>
 
 Succeeds when one key that Bonk's latest release trusts signed the catalog, as Bonk itself checks it.

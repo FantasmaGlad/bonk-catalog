@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Which vault family starts each published ISO, as the published Bonk reads it without downloading it."""
 
 import concurrent.futures

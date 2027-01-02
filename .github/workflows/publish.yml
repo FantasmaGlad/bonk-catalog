@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 name: publish
 
 on:
@@ -30,6 +32,14 @@ jobs:
           persist-credentials: false
       - name: Tests
         run: python3 -m unittest discover -s scripts -v
+      - name: Install reuse
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reuse"
+          "$RUNNER_TEMP/reuse/bin/pip" install --quiet --require-hashes -r .github/pip/reuse.txt
+      - name: Check the repository against the REUSE specification
+        if: github.event_name == 'pull_request'
+        run: '"$RUNNER_TEMP/reuse/bin/reuse" lint'
       - name: Vault families and trusted keys of Bonk's latest release
         if: github.event_name == 'pull_request'
         env:

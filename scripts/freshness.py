@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Usage: freshness.py <catalog.json address> <maximum age in seconds>
 
 Fails when the published catalog was built longer ago than the maximum age, or cannot be read.

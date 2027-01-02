@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """GRUB for the Bonk vault: verified GNU archive, built EFI image, catalog entry, and the watch for new releases."""
 
 import argparse
