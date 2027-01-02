@@ -63,8 +63,7 @@ def read_address(source, fetch):
     matches = list(re.finditer(source["pattern"], text, re.DOTALL))
     if not matches:
         raise SourceError(f"no address matches {source['pattern']}")
-    order = source.get("newest_by", ["version"])
-    match = max(matches, key=lambda m: [version_key(m[group] or "") for group in order]) if source.get("newest") else matches[0]
+    match = max(matches, key=lambda m: version_key(m["version"] or "")) if source.get("newest") else matches[0]
     groups = match.groupdict()
     if "url_template" in source:
         url = source["url_template"].format(**{key: quote(value) if value else value for key, value in groups.items()})
@@ -126,10 +125,9 @@ def read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify):
     return computed_hash(source, url, groups, address, sums, known, compute, fetch_raw)
 
 
-def file_name(source, url, groups):
-    """A share link names its file by number, a listing may name it with spaces: the download keeps the listing's
-    name, or the source's `file_name` template."""
-    named = source["file_name"].format(**groups) if "file_name" in source else groups.get("file")
+def file_name(url, groups):
+    """A share link names its file by number: the download keeps the name of the listing."""
+    named = groups.get("file")
     if not named or url.rsplit("/", 1)[-1] == named:
         return {}
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._+-]*", named):
@@ -164,7 +162,7 @@ def resolve_read(source, image, previous, fetch, stat, compute, fetch_raw=fetch_
         url=url,
         size_bytes=size_bytes,
         **read_hash(source, url, groups, known, fetch, compute, fetch_raw, verify),
-        **file_name(source, url, groups),
+        **file_name(url, groups),
     )
     return image
 
