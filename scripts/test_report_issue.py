@@ -67,6 +67,18 @@ class Issues(unittest.TestCase):
         old, new = ({"family": "m", "version": v, "where": "https://m/"} for v in ("4.1", "4.2"))
         self.assertEqual(self.synced([old, new], report_issue.body_of([old]))[-1], (("issue", "comment", "7"), report_issue.body_of([new])))
 
+    def test_a_report_too_long_for_an_issue_is_cut_and_says_so(self):
+        many = [dict(DOWN, id=f"image-{n}", error="x" * 300) for n in range(500)]
+        body = report_issue.body_of(many)
+        shown = len(report_issue.names_in(body))
+        self.assertLessEqual(len(body), 65536)
+        self.assertGreater(shown, 150)
+        self.assertTrue(body.endswith(f"\n{500 - shown} more, not shown: an issue holds 65536 characters."), body[-80:])
+        self.assertEqual([call for call, _ in self.synced(many, body)], [])
+        self.assertEqual(self.synced(many, "")[-1], (("issue", "comment", "7"), body.rsplit("\n", 1)[0]))
+        self.assertLessEqual(len(report_issue.body_of([dict(DOWN, error="y" * 10**6), DIFFERS])), 65536)
+        self.assertEqual(report_issue.names_in(report_issue.body_of([dict(DOWN, error="y" * 10**6), DIFFERS])), {"a", "b"})
+
     def test_a_publisher_out_of_reach_is_reported_from_the_third_day(self):
         items = [dict(DOWN, id=str(days), unreachable_days=days) for days in (0, 2, 3, 12)]
         self.assertEqual([item["id"] for item in report_issue.to_act_on(items + [DIFFERS])], ["3", "12", "b"])

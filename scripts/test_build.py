@@ -127,6 +127,19 @@ class Families(unittest.TestCase):
         ):
             self.assertEqual(build.previous_catalog(["https://c/"], []), {"images": []})
 
+    def test_a_pair_served_from_two_publications_is_read_once_more(self):
+        old, new = b'{"images": [1]}', b'{"images": [2]}'
+        genuine = {(old, b"old"), (new, b"new")}
+        with mock.patch.object(build, "signed", side_effect=lambda manifest, signature, _: (manifest, signature) in genuine):
+            for answers, expected in (
+                ([new, b"old", new, b"new"], {"images": [2]}),
+                ([old, b"new", new, b"new"], {"images": [2]}),
+                ([new, b"old", new, b"old"], None), ([new, b"forged", new, b"forged"], None),
+            ):
+                with mock.patch.object(build, "fetch_bytes", side_effect=answers) as fetch:
+                    self.assertEqual(build.previous_catalog(["https://c/"], []), expected, answers)
+                self.assertEqual(fetch.call_count, 4)
+
     def test_no_previous_catalog_read_is_told_apart_from_none_asked(self):
         with mock.patch.object(build, "fetch_bytes", side_effect=OSError("down")) as fetch:
             self.assertIsNone(build.previous_catalog(["https://c/"], []))

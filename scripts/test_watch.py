@@ -150,6 +150,16 @@ class PagesAndLatest(unittest.TestCase):
         images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "12.9"}]
         self.assertEqual([u["version"] for u in updates([source], pages, images)], ["13.1"])
 
+    def test_a_source_that_already_takes_the_highest_version_is_not_asked_again(self):
+        images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "2026.4"}, {"id": "r", "family": "f", "version": "26.11"}]
+        listed = dict(SOURCE, base="https://p/current/", pattern=r"k-(\d{4}\.\d+)-amd64\.iso")
+        page = dict(BARE_SOURCE, page="https://p/list/", url_prefix="https://p/list/", pattern=r'"(?P<url>a_(?P<version>[\d.]+)\.iso)"')
+        asked = []
+        fetch = lambda url: asked.append(url) or '"a_26.11.iso" "a_26.12.iso"'
+        self.assertEqual(watch.newer_releases([listed, dict(page, newest=True)], images, fetch), [])
+        self.assertEqual(asked, [])
+        self.assertEqual([u["version"] for u in watch.newer_releases([page], images, fetch)], ["26.12"])
+
     def test_a_preview_the_pattern_lets_through_is_never_reported(self):
         images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "12.9"}, {"id": "r", "family": "f", "version": "12.9"}]
         listed = dict(SOURCE, base="https://p/current/", pattern=r"d-(12\.\d+)[\w-]*\.iso")

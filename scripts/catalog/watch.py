@@ -76,6 +76,11 @@ def folder_releases(source, folder, tracked, fetch, listings):
     return [version for version in sorted(set(listed), key=version_key) if newer(version, tracked)]
 
 
+def takes_highest(source, version_pattern):
+    chosen = "page" not in source or (source.get("newest") and "newest_by" not in source)
+    return chosen and not re.search(r"\d", re.sub(r"\\.|\{[\d,]*\}", "", version_pattern))
+
+
 def named_releases(source, image, fetch):
     if {"folders", "version"} & source.keys() or not {"page", "sums"} & source.keys():
         return []
@@ -83,7 +88,10 @@ def named_releases(source, image, fetch):
     start = VERSION_GROUP.search(pattern) or re.search(r"\((?!\?)", pattern)
     if not start:
         return []
-    opened = pattern[:start.end()] + r"\d+(?:\.\d+)*" + pattern[closing(pattern, start.end()):]
+    end = closing(pattern, start.end())
+    if takes_highest(source, pattern[start.end():end]):
+        return []
+    opened = pattern[:start.end()] + r"\d+(?:\.\d+)*" + pattern[end:]
     text = fetch(source["page"] if "page" in source else source["base"] + source["sums"])
     if "page" in source:
         found = [(match[0], match["version"]) for match in re.finditer(opened, text, re.DOTALL)]

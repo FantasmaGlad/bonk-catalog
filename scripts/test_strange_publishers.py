@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+import http.client
+import socket
 import time
 import unittest
 from unittest import mock
 
-from catalog import build, hashes, kept, limits, network, sources, watch
+from catalog import build, deadlines, hashes, kept, limits, network, sources, watch
 from fixtures import BARE_SOURCE, HASH_A, SOURCE
 from test_network import STRANGE_LOCATIONS, LocalServer, moved, ok
 
@@ -99,6 +101,30 @@ class TotalTime(Strange):
         self.assertEqual(len(failures), 12)
         self.assertLessEqual(sum(path.startswith("/slow") for path, _ in self.server.seen), 2 * build.PER_HOST)
 
+    def test_a_name_with_many_silent_addresses_ends_with_the_time_of_its_publisher(self):
+        listener = socket.create_server(("127.0.0.1", 0), backlog=0)
+        self.addCleanup(listener.close)
+        port, resolved = listener.getsockname()[1], socket.getaddrinfo
+        self.addCleanup(socket.create_connection(("127.0.0.1", port)).close)
+        silent = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", port))] * 8
+        addresses = lambda host, *rest, **options: silent if host == "silent.test" else resolved(host, *rest, **options)
+        with mock.patch.object(socket, "getaddrinfo", addresses), \
+                mock.patch.object(http.client, "HTTPSConnection", http.client.HTTPConnection), \
+                limits.HostTime(1)("silent.test"), self.assertRaises(OSError):
+            started = time.monotonic()
+            network.fetch_text("https://silent.test/")
+        self.assertLess(time.monotonic() - started, 2)
+
+    def test_an_address_that_refuses_leaves_the_next_one_to_answer(self):
+        with socket.create_server(("127.0.0.1", 0)) as closed:
+            refused = closed.getsockname()
+        resolved = socket.getaddrinfo
+        two = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", port)) for port in (refused[1], self.port)]
+        addresses = lambda host, *rest, **options: two if host == "two.test" else resolved(host, *rest, **options)
+        with mock.patch.object(socket, "getaddrinfo", addresses), \
+                deadlines.first_answering(("two.test", 443), 5) as sock:
+            self.assertEqual(sock.getpeername()[1], self.port)
+
     def test_a_download_has_its_own_time_and_leaves_the_time_to_read(self):
         budget = limits.ComputeBudget(lambda url: time.sleep(0.3) or network.fetch_text("https://h.test/good"), 8, seconds=1)
         reading = limits.HostTime(0.25)
@@ -119,6 +145,17 @@ class TotalTime(Strange):
         with self.assertRaises(limits.Deferred):
             budget("https://a.test/3")
         self.assertEqual(budget("https://b.test/1"), "a" * 64)
+
+    def test_an_image_missing_from_the_catalog_is_computed_before_those_it_has(self):
+        self.serve(**{"sums": ok(f"{'c' * 128}  a-1.iso\n".encode()), "a-1.iso": ISO, "old": ISO})
+        images = [dict(SOURCE, id=f"i{n}", base=f"https://h{n}.test/", sums="sums", pattern=r"a-(\d+)\.iso") for n in range(6)]
+        previous = {"images": [{"id": f"i{n}", "url": "https://h.test/old", "size_bytes": 5, "checked": "1970-01-01"} for n in range(4)]}
+        with mock.patch.object(build, "COMPUTE_LIMIT", 3):
+            catalog, _ = build.build(images, [], {}, previous, 100, compute=lambda *_: HASH_A)
+        status = {image["id"]: image["status"] for image in catalog["images"]}
+        self.assertEqual(list(status), [image["id"] for image in images])
+        self.assertEqual((status["i4"], status["i5"]), ("online", "online"))
+        self.assertEqual(sorted(status.values()), ["online"] * 3 + ["stale"] * 3)
 
     def test_a_publication_leaves_downloads_to_the_other_publishers(self):
         listed = dict(SOURCE, pattern=r"a-(\d+)\.iso")

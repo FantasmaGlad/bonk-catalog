@@ -9,7 +9,7 @@ from fixtures import SOURCE
 from test_network import BAD_STATUS, STRANGE_LOCATIONS, LocalServer, moved, ok
 
 DAY = 86400
-OLD = {"id": SOURCE["id"], "version": "26.04.1", "url": "https://h.test/old.iso", "size_bytes": 1000, "checked": "1970-01-10"}
+OLD = {"id": SOURCE["id"], "version": "26.04.1", "url": "https://h.test/old.iso", "size_bytes": 10**9, "checked": "1970-01-10"}
 NOW = 10 * DAY
 
 
@@ -38,10 +38,10 @@ class Entries(Published):
             self.assertIn(f"no address; removed: https://h.test/old.iso: HTTP {status[:3]}", failures[0]["error"])
 
     def test_an_image_of_another_size_leaves_at_once(self):
-        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1001")})
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000000001")})
         catalog, failures = self.publish(network.SourceError("no address"))
         self.assertEqual(catalog["images"], [])
-        self.assertIn("1001 bytes instead of 1000", failures[0]["error"])
+        self.assertIn("1000000001 bytes instead of 1000000000", failures[0]["error"])
 
     def test_a_page_a_redirect_out_of_https_or_a_strange_answer_keeps_the_image_stale(self):
         for answer in (
@@ -54,6 +54,27 @@ class Entries(Published):
             catalog, failures = self.publish(network.SourceError("no address"))
             self.assertEqual(catalog["images"], [dict(OLD, status="stale")], answer)
             self.assertEqual(failures, [{"id": SOURCE["id"], "error": "no address"}], answer)
+
+    def test_a_file_too_small_to_be_the_image_keeps_it_stale(self):
+        small = dict(OLD, size_bytes=12 << 20)
+        for old, length in ((OLD, 17), (OLD, 9 * 10**6), (small, 17), (small, 200_000)):
+            for kind in ("text/plain", "application/octet-stream", ""):
+                self.serve(**{"old.iso": head("200 OK", *([f"Content-Type: {kind}"] if kind else []), f"Content-Length: {length}")})
+                catalog, failures = self.publish(network.SourceError("no address"), old=old)
+                self.assertEqual(catalog["images"], [dict(old, status="stale")], (length, kind))
+                self.assertEqual(failures, [{"id": SOURCE["id"], "error": "no address"}])
+
+    def test_a_smaller_image_still_takes_the_place_of_the_other(self):
+        self.serve(**{"old.iso": head("200 OK", "Content-Type: text/plain", "Content-Length: 20000000")})
+        catalog, failures = self.publish(network.SourceError("no address"))
+        self.assertEqual(catalog["images"], [])
+        self.assertIn("20000000 bytes instead of 1000000000", failures[0]["error"])
+
+    def test_a_message_read_as_a_new_image_does_not_replace_the_published_one(self):
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 17")})
+        catalog, failures = self.publish(image=dict(OLD, size_bytes=17, sha256="b" * 64), old=dict(OLD, sha256="a" * 64))
+        self.assertEqual(catalog["images"], [dict(OLD, sha256="a" * 64, status="stale")])
+        self.assertIn("https://h.test/old.iso: 17 bytes, too small for an image published with 1000000000", failures[0]["error"])
 
     def test_a_page_in_place_of_the_image_is_kept_thirty_days_at_most(self):
         self.serve(**{"old.iso": head("200 OK", "Content-Type: text/html")})
@@ -84,17 +105,17 @@ class Entries(Published):
             self.assertEqual(failures[0].get("unreachable_days"), days, code)
 
     def test_the_same_file_stays_stale_and_its_source_is_reported(self):
-        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000", "Content-Type: application/octet-stream")})
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000000000", "Content-Type: application/octet-stream")})
         catalog, failures = self.publish(network.SourceError("no address"))
         self.assertEqual(catalog["images"], [dict(OLD, status="stale")])
         self.assertEqual(failures, [{"id": SOURCE["id"], "error": "no address"}])
 
     def test_a_file_changed_under_the_same_address_and_hash_is_not_published(self):
-        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1001")})
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000000001")})
         old = dict(OLD, sha256="a" * 64)
-        catalog, failures = self.publish(image=dict(old, size_bytes=1001), old=old)
+        catalog, failures = self.publish(image=dict(old, size_bytes=10**9 + 1), old=old)
         self.assertEqual(catalog["images"], [])
-        self.assertIn("1001 bytes under the hash published with 1000", failures[0]["error"])
+        self.assertIn("1000000001 bytes under the hash published with 1000000000", failures[0]["error"])
 
     def test_one_missing_answer_is_asked_again_before_the_removal(self):
         answers = iter([urllib.error.HTTPError(OLD["url"], 404, "Not Found", {}, None), TimeoutError("timed out")])
@@ -109,7 +130,7 @@ class Entries(Published):
         self.assertEqual(failures, [{"id": SOURCE["id"], "error": "budget; removed: https://h.test/old.iso: HTTP 404"}])
 
     def test_an_image_waiting_for_its_hash_leaves_after_thirty_days_too(self):
-        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000")})
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000000000")})
         self.assertEqual(self.publish(limits.Deferred("budget"))[1], [])
         with mock.patch(f"{__name__}.NOW", 40 * DAY):
             catalog, failures = self.publish(limits.Deferred("budget"))
@@ -127,6 +148,12 @@ class Entries(Published):
 class Withdrawn(Published):
     HASH = hashlib.sha256(b"good").hexdigest()
     IMAGE = {"id": SOURCE["id"], "version": "26.04.1", "released": "1970-01-05", "url": "https://h.test/old.iso", "sha256": HASH}
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.object(kept, "SMALLEST_IMAGE", 1, create=True)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def next(self, catalog, size, released="1970-01-11", **changes):
         image = dict(self.IMAGE, size_bytes=size, released=released, **changes)
@@ -196,7 +223,7 @@ class LowerVersions(Published):
 
     def setUp(self):
         super().setUp()
-        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000")})
+        self.serve(**{"old.iso": head("200 OK", "Content-Length: 1000000000")})
 
     def test_a_lower_version_is_reported_and_the_published_one_kept(self):
         catalog, failures = self.publish(image=dict(self.LOWER, version="25.10"))

@@ -12,7 +12,7 @@
    "signer": "33CCB136401AFEC843A3876396A87872B7EA3737",
    "key_sources": [
     "https://grml.org/download/",
-    "https://gitlab.archlinux.org/archlinux/packaging/packages/grml-zsh-config/-/blob/main/PKGBUILD"
+    "https://keyring.debian.org/pks/lookup?op=get&search=0x33CCB136401AFEC843A3876396A87872B7EA3737"
    ]
   },
   "desktop": "none",

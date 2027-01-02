@@ -11,6 +11,9 @@ from catalog.network import SourceError, announced_size, is_document, request
 STALE_DAYS = 30
 
 
+SMALLEST_IMAGE = 1 << 20
+
+
 RETRY_PAUSE = 20
 
 
@@ -37,6 +40,10 @@ class Outcome(NamedTuple):
     withdrawn: dict | None = None
 
 
+def too_small(size, published):
+    return size != published and size < max(SMALLEST_IMAGE, (published or 0) // 100)
+
+
 def answered(address, image):
     try:
         with request(address, "HEAD") as response:
@@ -46,7 +53,7 @@ def answered(address, image):
         return Removal(f"HTTP {error.code}", False) if error.code in REMOVED else None
     except (OSError, SourceError):
         return None
-    if "url" not in image or document or size in (0, image.get("size_bytes")):
+    if "url" not in image or document or size == image.get("size_bytes") or too_small(size, image.get("size_bytes")):
         return None
     return Removal(f"{size} bytes instead of {image.get('size_bytes')}", True)
 
@@ -87,7 +94,13 @@ def lower_version(source, image, old):
 
 
 def changed_file(image, old):
-    if not old or not image.get("sha256") or image["sha256"] != old.get("sha256"):
+    if not old or not image.get("sha256"):
+        return None
+    if too_small(image["size_bytes"], old.get("size_bytes")):
+        return SourceError(
+            f"{image['url']}: {image['size_bytes']} bytes, too small for an image published with {old.get('size_bytes')}"
+        )
+    if image["sha256"] != old.get("sha256"):
         return None
     if image.get("size_bytes") == old.get("size_bytes"):
         return None

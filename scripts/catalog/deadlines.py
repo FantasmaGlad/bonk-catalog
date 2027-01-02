@@ -1,6 +1,7 @@
 import contextlib
 import http.client
 import io
+import socket
 import threading
 import time
 import urllib.request
@@ -64,8 +65,27 @@ class BoundedResponse(http.client.HTTPResponse):
         self.fp = io.BufferedReader(BoundedStream(self.fp.detach(), sock, sock.gettimeout()))
 
 
+def first_answering(address, timeout, source_address=None):
+    failure = OSError(f"{address[0]}: no address")
+    for *_, resolved in socket.getaddrinfo(*address, 0, socket.SOCK_STREAM):
+        wait = next_wait(timeout)
+        try:
+            sock = socket.create_connection(resolved[:2], wait, source_address)
+        except OSError as error:
+            failure = error
+            continue
+        try:
+            sock.settimeout(next_wait(timeout))
+        except TimeoutError:
+            sock.close()
+            raise
+        return sock
+    raise failure
+
+
 def connection(host, **options):
     opened = http.client.HTTPSConnection(host, **options)
+    opened._create_connection = first_answering
     opened.response_class = BoundedResponse
     return opened
 
