@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Usage: bonk_sources.py <owner/name of Bonk> <output directory>
 
 Reads, at the tag of Bonk's latest release, the vault families it knows and the catalog keys it trusts:

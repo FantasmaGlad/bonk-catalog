@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 # Usage: published-bonk.sh <tag>; prints the path of the Linux x86_64 bonk of that release.
 set -euo pipefail
 version=$1

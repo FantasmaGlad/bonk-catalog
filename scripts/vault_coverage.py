@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Which vault family starts each ISO of the published catalog, read by the published Bonk."""
 
 import argparse

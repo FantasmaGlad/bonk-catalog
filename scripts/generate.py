@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Build the signed image catalog from the official sources.
 
 Each source names where a publisher lists its image: the link and the hash are read there, never typed by

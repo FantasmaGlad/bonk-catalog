@@ -38,7 +38,7 @@ GRUB is built from the signed GNU archive named in [`sources/grub.json`](sources
 
 ## License
 
-MIT: [LICENSE](LICENSE). The keys in `keys/publishers/` belong to their publishers. Logos are trademarks of their owners, used to identify their systems.
+MIT: [LICENSE](LICENSE). The keys and the logos of others stay under the terms of their owners; the use of the name and the logo of Bonk as a mark is [reserved](https://github.com/FantasmaGlad/Bonk/blob/main/docs/TRADEMARK.md).
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 

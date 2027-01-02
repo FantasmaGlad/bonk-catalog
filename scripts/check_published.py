@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 """Usage: check_published.py <directory written by bonk_sources.py> <catalog.json> <catalog.json.sig> <public address>
 
 The public address serves the catalog and its signature as two files, each cached ten minutes. Waits, for a bounded
