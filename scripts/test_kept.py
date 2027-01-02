@@ -76,6 +76,15 @@ class Entries(Published):
         self.assertEqual(catalog["images"], [dict(OLD, sha256="a" * 64, status="stale")])
         self.assertIn("https://h.test/old.iso: 17 bytes, too small for an image published with 1000000000", failures[0]["error"])
 
+    def test_a_message_read_as_the_first_file_of_a_source_is_not_published(self):
+        image = dict(OLD, sha256="b" * 64)
+        for size, images in ((17, 0), ((1 << 20) - 1, 0), (1 << 20, 1)):
+            with self.subTest(size), mock.patch.object(build, "resolve", return_value=dict(image, size_bytes=size)):
+                catalog, failures = build.build([SOURCE], [], {}, {}, NOW)
+                self.assertEqual((len(catalog["images"]), len(failures)), (images, 1 - images))
+                if failures:
+                    self.assertEqual(failures[0]["error"], f"https://h.test/old.iso: {size} bytes, too small for an image")
+
     def test_a_page_in_place_of_the_image_is_kept_thirty_days_at_most(self):
         self.serve(**{"old.iso": head("200 OK", "Content-Type: text/html")})
         for day, kept_images in ((39, 1), (40, 0)):

@@ -160,6 +160,15 @@ class PagesAndLatest(unittest.TestCase):
         self.assertEqual(asked, [])
         self.assertEqual([u["version"] for u in watch.newer_releases([page], images, fetch)], ["26.12"])
 
+    def test_only_a_pattern_open_to_every_version_takes_the_highest(self):
+        page = {"page": "https://p/list/"}
+        for source, version, expected in (
+            ({}, r"[\d.]+", True), ({}, r"\d{4}\.\d+", True), ({}, r"\d{1,2}", True), ({}, r"12\.\d+", False), ({}, r"[0-9.]+", False),
+            (page, r"[\d.]+", False), (dict(page, newest=True), r"[\d.]+", True), (dict(page, newest=True), r"12\.\d+", False),
+        ):
+            with self.subTest(source=source, version=version):
+                self.assertEqual(bool(watch.takes_highest(source, version)), expected)
+
     def test_a_preview_the_pattern_lets_through_is_never_reported(self):
         images = [{"id": SOURCE["id"], "family": "ubuntu", "version": "12.9"}, {"id": "r", "family": "f", "version": "12.9"}]
         listed = dict(SOURCE, base="https://p/current/", pattern=r"d-(12\.\d+)[\w-]*\.iso")

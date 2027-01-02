@@ -213,6 +213,11 @@ class ReadOnce(unittest.TestCase):
         self.assertEqual(sorted(fetched), ["https://mirror/SHA256SUMS", "https://mirror/SHA256SUMS.gpg"])
 
 
+def computed(source, compute, **_):
+    url = "https://x/" + source["id"]
+    return {"id": source["id"], "url": url, "sha256": compute(url), "size_bytes": 10**9}
+
+
 class PublicationLoad(unittest.TestCase):
     def test_a_host_never_sees_more_than_its_slots(self):
         lock, running, peak = threading.Lock(), [0], [0]
@@ -233,12 +238,9 @@ class PublicationLoad(unittest.TestCase):
         self.assertEqual(peak[0], build.PER_HOST)
 
     def test_an_image_past_the_hash_budget_waits_without_a_failure(self):
-        def resolve(source, compute, **_):
-            return {"id": source["id"], "url": "https://x/" + source["id"], "sha256": compute("https://x/" + source["id"])}
-
         previous = {"images": [{"id": "image-2", "url": "https://x/old"}]}
         sources = [dict(SOURCE, id=f"image-{n}") for n in range(3)]
-        with mock.patch.object(build, "resolve", side_effect=resolve), mock.patch.object(
+        with mock.patch.object(build, "resolve", side_effect=computed), mock.patch.object(
             build, "COMPUTE_LIMIT", 2
         ), mock.patch.object(build, "WORKERS", 1):
             catalog, failures = build.build(sources, [], {}, previous, 100, compute=lambda url: "a" * 64)
@@ -247,11 +249,8 @@ class PublicationLoad(unittest.TestCase):
                          [("image-0", "online"), ("image-1", "online"), ("image-2", "stale")])
 
     def test_without_a_previous_catalog_an_image_past_the_budget_is_lost(self):
-        def resolve(source, compute, **_):
-            return {"id": source["id"], "url": "https://x/" + source["id"], "sha256": compute("https://x/" + source["id"])}
-
         sources = [dict(SOURCE, id=f"image-{n}") for n in range(3)]
-        with mock.patch.object(build, "resolve", side_effect=resolve), mock.patch.object(
+        with mock.patch.object(build, "resolve", side_effect=computed), mock.patch.object(
             build, "COMPUTE_LIMIT", 2
         ), mock.patch.object(build, "WORKERS", 1):
             catalog, failures = build.build(sources, [], {}, {}, 100, compute=lambda url: "a" * 64)

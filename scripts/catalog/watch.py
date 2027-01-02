@@ -77,7 +77,7 @@ def folder_releases(source, folder, tracked, fetch, listings):
 
 
 def takes_highest(source, version_pattern):
-    chosen = "page" not in source or (source.get("newest") and "newest_by" not in source)
+    chosen = "page" not in source or source.get("newest")
     return chosen and not re.search(r"\d", re.sub(r"\\.|\{[\d,]*\}", "", version_pattern))
 
 

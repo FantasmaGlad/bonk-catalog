@@ -94,17 +94,15 @@ def lower_version(source, image, old):
 
 
 def changed_file(image, old):
-    if not old or not image.get("sha256"):
+    if not image.get("sha256"):
         return None
-    if too_small(image["size_bytes"], old.get("size_bytes")):
-        return SourceError(
-            f"{image['url']}: {image['size_bytes']} bytes, too small for an image published with {old.get('size_bytes')}"
-        )
-    if image["sha256"] != old.get("sha256"):
+    size, published = image["size_bytes"], (old or {}).get("size_bytes")
+    if too_small(size, published):
+        before = f" published with {published}" if published else ""
+        return SourceError(f"{image['url']}: {size} bytes, too small for an image{before}")
+    if not old or image["sha256"] != old.get("sha256") or size == published:
         return None
-    if image.get("size_bytes") == old.get("size_bytes"):
-        return None
-    return SourceError(f"{image['url']}: {image['size_bytes']} bytes under the hash published with {old.get('size_bytes')}")
+    return SourceError(f"{image['url']}: {size} bytes under the hash published with {published}")
 
 
 def withdrawn_entry(old, replaced):

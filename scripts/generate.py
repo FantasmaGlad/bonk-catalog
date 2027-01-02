@@ -8,8 +8,9 @@ changes. A publisher that serves no direct file is listed with its download page
 
 A source that fails is reported and keeps its last published entry, marked stale, for thirty days at most.
 The entry leaves at once when its server answers twice that the file is gone, or serves a file of another
-size. An image so changed returns with a new hash, or once its file is proved to give the published one. A
-failure of one publisher never stops the reading of the others.
+size. An image so changed returns with a new hash, or once its file is proved to give the published one. An
+answer under 1 MiB, or under a hundredth of the published size, is a message and not an image: it is never
+published, and it removes nothing. A failure of one publisher never stops the reading of the others.
 """
 
 import argparse

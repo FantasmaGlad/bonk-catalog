@@ -139,15 +139,6 @@ class Read(unittest.TestCase):
         )
         self.assertEqual(image["url"], "https://h/l/a_26.8.3_x.img")
 
-    def test_newest_by_orders_a_revision_after_the_version(self):
-        listing = "".join(f'<a href="Z-{name}.iso">' for name in ("18-Core-r1", "18-Core-r3", "18.1-Core", "17.3-Core-r2", "17.3-Core"))
-        source = {"page": "https://h/l/", "url_prefix": "https://h/l/", "newest": True, "newest_by": ["version", "revision"]}
-        for release, expected in (("18", "Z-18.1-Core.iso"), ("17", "Z-17.3-Core-r2.iso")):
-            with self.subTest(release=release):
-                pattern = rf'href="(?P<url>Z-(?P<version>{release}(?:\.\d+)?)-Core(?:-r(?P<revision>\d+))?\.iso)"'
-                image = self.resolve(dict(source, pattern=pattern), lambda _: listing, compute=lambda *_: HASH_A)
-                self.assertEqual(image["url"], "https://h/l/" + expected)
-
     def test_a_share_listing_gives_the_address_and_the_hash_file_by_number(self):
         listing = '{"data":[{"id":686,"name":"G-QUAKE.iso","type":"file"},{"id":687,"name":"G-QUAKE.iso.sha256sum"}]}'
         pages = {"https://k/559": listing, "https://k/687/download": f"{HASH_A}  G-QUAKE.iso"}
@@ -172,16 +163,16 @@ class Read(unittest.TestCase):
         )
         self.assertNotIn("file_name", image)
 
-    def test_a_listed_name_with_spaces_is_encoded_and_kept_under_the_source_file_name(self):
-        listing = '"name":"tiny10 x64 23h2.iso","sha1":"' + "e" * 40 + '"'
+    def test_a_listed_part_with_spaces_is_encoded_in_the_address(self):
+        listing = '"name":"Plan 9 x64 4e.iso","sha1":"' + "e" * 40 + '"'
         image = self.resolve(
-            {"page": "https://a/m", "pattern": r'"name":"(?P<file>tiny10 x64 (?P<version>\w+)\.iso)","sha1":"(?P<sha1>\w{40})"',
-             "url_template": "https://a/d/{file}", "file_name": "tiny10-x64-{version}.iso"},
+            {"page": "https://a/m", "pattern": r'"name":"(?P<name>Plan 9 x64 (?P<version>\w+)\.iso)","sha1":"(?P<sha1>\w{40})"',
+             "url_template": "https://a/d/{name}"},
             lambda _: listing,
             compute=lambda *_: HASH_A,
         )
-        self.assertEqual(image["url"], "https://a/d/tiny10%20x64%2023h2.iso")
-        self.assertEqual(image["file_name"], "tiny10-x64-23h2.iso")
+        self.assertEqual(image["url"], "https://a/d/Plan%209%20x64%204e.iso")
+        self.assertNotIn("file_name", image)
 
     def test_a_listed_name_that_is_not_a_plain_file_name_is_refused(self):
         listing = '{"data":[{"id":686,"name":"../G.iso"}]}'
@@ -240,20 +231,6 @@ class Read(unittest.TestCase):
                     lambda _: f'href="b.iso" {written}<',
                     compute=lambda *_: HASH_A,
                 )
-
-    def test_newest_by_picks_the_latest_upload_when_names_do_not_sort(self):
-        listing = (
-            '{"name":"t_Nov25.iso","mtime":"1763000000","sha1":"' + "a" * 40 + '"},'
-            '{"name":"t_Dec25.iso","mtime":"1765000000","sha1":"' + "b" * 40 + '"},'
-            '{"name":"t_Oct25.iso","mtime":"1760000000","sha1":"' + "c" * 40 + '"}'
-        )
-        image = self.resolve(
-            {"page": "https://a/m", "pattern": r'"name":"(?P<file>t_(?P<version>[A-Z][a-z]{2}\d{2})\.iso)","mtime":"(?P<mtime>\d+)","sha1":"(?P<sha1>[0-9a-f]{40})"',
-             "url_template": "https://a/d/{file}", "newest": True, "newest_by": ["mtime"]},
-            lambda _: listing,
-            compute=lambda *_: HASH_A,
-        )
-        self.assertEqual((image["url"], image["version"]), ("https://a/d/t_Dec25.iso", "Dec25"))
 
     def test_a_published_hash_that_is_not_sha256_is_refused(self):
         with self.assertRaises(network.SourceError):

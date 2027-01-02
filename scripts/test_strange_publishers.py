@@ -31,6 +31,9 @@ class Strange(LocalServer):
             patch = mock.patch.object(module, "RETRY_PAUSE", 0)
             patch.start()
             self.addCleanup(patch.stop)
+        floor = mock.patch.object(kept, "SMALLEST_IMAGE", 1)
+        floor.start()
+        self.addCleanup(floor.stop)
         self.serve(**{"good": SUMS, "ubuntu-26.04.1-desktop-amd64.iso": ISO})
 
     def publish(self, strange, previous=()):
